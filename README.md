@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Galery 3D - Next.js + React Three Fiber
 
-## Getting Started
+Este proyecto es una galería de arte 3D interactiva desarrollada con Next.js y React Three Fiber. Permite navegar en primera persona (FPS) por una sala virtual, visualizar imágenes en las paredes y experimentar una simulación de manos tipo FPS que reaccionan al click derecho del mouse (apuntar).
 
-First, run the development server:
+## Características principales
+
+- Navegación en primera persona con controles tipo FPS (WASD + mouse).
+- Galería 3D con imágenes en las paredes (locales y desde Unsplash).
+- Simulación de manos en primera persona que reaccionan al click derecho (apuntar).
+- Cielo inmersivo y ambiente realista con luces y sombras.
+- Código modular y fácil de extender.
+
+## Instalación
+
+1. Clona el repositorio:
+
+```bash
+git clone <url-del-repo>
+cd galery
+```
+
+2. Instala las dependencias:
+
+```bash
+npm install
+# o
+yarn install
+# o
+pnpm install
+```
+
+## Ejecución en desarrollo
 
 ```bash
 npm run dev
-# or
+# o
 yarn dev
-# or
+# o
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la galería.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Uso
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Haz click en la escena para activar el control FPS.
+- Usa WASD para moverte y el mouse para mirar alrededor.
+- Haz click derecho en cualquier momento para alternar la posición de las manos (simulación de apuntar).
 
-## Learn More
+## Archivos relevantes
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/ThreeGallery.js`: Componente principal de la galería 3D.
+- `public/`: Imágenes y modelos 3D utilizados en la escena.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Requisitos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Node.js 18+
+- Navegador moderno compatible con WebGL
 
-## Deploy on Vercel
+## Créditos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Next.js](https://nextjs.org)
+- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction)
+- [drei](https://github.com/pmndrs/drei)
+- [Unsplash API](https://unsplash.com/developers)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Para dudas o mejoras, abre un issue o pull request.
