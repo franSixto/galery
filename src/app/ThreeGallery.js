@@ -116,6 +116,17 @@ function Frames() {
     <group>
       {frames.map((f, i) => (
         <group key={i} position={f.pos} rotation={f.rot}>
+          {/* Luz focal individual delante de cada cuadro */}
+          <spotLight
+            position={[0, 0, 1.2]} // Delante del cuadro
+            angle={0.35}
+            penumbra={0.6}
+            intensity={1.3}
+            distance={3.5}
+            castShadow
+            color="#fffbe6"
+            target-position={[0, 0, 0.05]}
+          />
           {/* Marco */}
           <mesh castShadow>
             <boxGeometry args={[1.6, 1.6, 0.08]} />
@@ -282,14 +293,46 @@ export default function ThreeGallery() {
         {/* Cielo inmersivo */}
         <SkyDome />
         {/* Luces */}
-        <ambientLight intensity={0.5} />
-        <directionalLight
+        <ambientLight intensity={0.5} position={[0, 2.5, 0]} />
+        <pointLight
+          position={[0, 2, -2.9]}
+          intensity={5}
+          color="#ff00ff"
+        />
+        <pointLight
+          position={[-3.8, 2, -2.9]}
+          intensity={5}
+          color="#00ffff"
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+        <pointLight
+          position={[0, 3, 0]}
+          intensity={5}
+          color="#ffffff"
+        />
+        <pointLight
+          position={[3.8, 2.3, -2.9]}
+          intensity={5}
+          color="#ff0000"
+        />
+        <pointLight
+          position={[1.8, 2.3, 2.9]}
+          intensity={5}
+          color="#0000ff"
+        />
+        <pointLight
+          position={[-1.8, 2.3, 2.9]}
+          intensity={5}
+          color="#ff0000"
+        />
+        {/* <directionalLight
           position={[0, 4, 2]}
           intensity={1.2}
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
-        />
+        /> */}
         {/* Galería */}
         <Room />
         <Frames />
