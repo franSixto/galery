@@ -30,21 +30,23 @@ export default function ControlsWrapper() {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     return () => {
-      window.removeEwventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
   }, []);
 
   // Áreas de piso alineadas con los meshes de Room.js
+  // Offset solo en los lados con paredes
+  const offset = 0.2;
   const floorAreas = [
-    // Habitación principal
-    { minX: -6, maxX: 6, minZ: -4, maxZ: 4 },
+    // Habitación principal: offset en X y en Z- (paredes), pero no en Z+ (conexión al pasillo)
+    { minX: -6 + offset, maxX: 6 - offset, minZ: -4 + offset, maxZ: 4 },
     // Pasillo
     { minX: -1, maxX: 1, minZ: 4, maxZ: 9 },
-    // Habitación 2
-    { minX: -6, maxX: 6, minZ: 8, maxZ: 16 },
+    // Habitación 2: offset en X y en Z+ (paredes), pero no en Z- (conexión al pasillo)
+    { minX: -6 + offset, maxX: 6 - offset, minZ: 8, maxZ: 16 - offset },
     // Pasillo2
-    { minX: -1, maxX: 1, minZ: 4, maxZ: 20 },
+    { minX: -1, maxX: 1, minZ: 14, maxZ: 23 },
   ];
 
   function isOnFloor(pos) {

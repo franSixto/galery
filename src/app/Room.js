@@ -36,8 +36,8 @@ export default function Room() {
   return (
     <group>
       {/* Piso */}
-      <mesh receiveShadow position={[0, -1, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[12, 8, 48, 32]} />
+      <mesh receiveShadow position={[0, -1.1, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12, 0.2, 8]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -49,10 +49,9 @@ export default function Room() {
         />
       </mesh>
       
-
-      {/* Izquierda */}
-      <mesh receiveShadow position={[-6, 0.75, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[8, 3.5, 16, 8]} />
+      {/* Fondo */}
+      <mesh receiveShadow position={[0, 0.75, -4]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12, 4, 0.2]} />
         <meshStandardMaterial
           map={wallBase}
           aoMap={wallAO}
@@ -61,23 +60,38 @@ export default function Room() {
           normalMap={wallNormal}
           roughnessMap={wallRough}
           roughness={0.7}
+        />
+      </mesh>
+      
+      {/* Izquierda */}
+      <mesh receiveShadow position={[-6.1, 0.8, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[8, 4, 0.2]} />
+        <meshStandardMaterial
+          map={wallBase}
+          aoMap={wallAO}
+          displacementMap={wallHeight}
+          normalMap={wallNormal}
+          displacementScale={0}
+          roughnessMap={wallRough}
+          roughness={0.7}          
         />
       </mesh>
       {/* Derecha */}
-      <mesh receiveShadow position={[6, 0.75, 0]} rotation={[0, -Math.PI / 2, 0]}>
-        <planeGeometry args={[8, 3.5, 16, 8]} />
+      <mesh receiveShadow position={[6.1, 0.8, 0]} rotation={[0, -Math.PI / 2, 0]}>
+        <boxGeometry args={[8, 4, 0.2]} />
         <meshStandardMaterial
           map={wallBase}
           aoMap={wallAO}
           displacementMap={wallHeight}
-          displacementScale={0.15}
           normalMap={wallNormal}
+          displacementScale={0}
           roughnessMap={wallRough}
           roughness={0.7}
         />
       </mesh>
-      <mesh receiveShadow position={[0, -1, 6.5]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[2, 5, 12, 3]} />
+      {/* Pasillo */}
+      <mesh receiveShadow position={[0, -1.1, 6.5]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[2, 0.2, 5]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -89,8 +103,21 @@ export default function Room() {
         />
       </mesh>
       {/* Room 2 */}
-      <mesh receiveShadow position={[0, -1, 12]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[12, 8, 48, 32]} />
+      <mesh receiveShadow position={[0, -1.1, 12]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12, 0.2, 8]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={0}
+        />
+      </mesh>
+      {/* Pasillo 2 */}
+      <mesh receiveShadow position={[0, -1.1, 18.5]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[2, 0.2, 5]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
