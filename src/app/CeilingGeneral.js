@@ -13,7 +13,7 @@ export default function CeilingGeneral() {
     tex.center.set(0, 0);
   });
   return (
-    <mesh position={[0, 4, 0]}>
+    <mesh position={[0, 3, 0]}>
       <boxGeometry args={[18, 0.2, 12, 48, 2, 32]} />
       <meshStandardMaterial
         map={ceilingBase}

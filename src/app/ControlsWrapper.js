@@ -9,7 +9,11 @@ export default function ControlsWrapper() {
   const controlsRef = useRef();
   const speed = 6.5;
   const [isLocked, setIsLocked] = useState(false);
-  
+  const jumpVelocity = 6.5; // Velocidad inicial del salto
+  const gravity = 18; // Gravedad (ajustable)
+  const verticalVelocity = useRef(0);
+  const isJumping = useRef(false);
+
   useEffect(() => {
     const onKeyDown = (e) => {
       switch (e.code) {
@@ -17,6 +21,12 @@ export default function ControlsWrapper() {
         case 'KeyS': move.current.backward = true; break;
         case 'KeyA': move.current.left = true; break;
         case 'KeyD': move.current.right = true; break;
+        case 'Space':
+          if (!isJumping.current) {
+            verticalVelocity.current = jumpVelocity;
+            isJumping.current = true;
+          }
+          break;
       }
     };
     const onKeyUp = (e) => {
@@ -69,13 +79,28 @@ export default function ControlsWrapper() {
     if (direction.current.length() > 0) {
       velocity.current.copy(direction.current).applyQuaternion(camera.quaternion).multiplyScalar(speed * delta);
       velocity.current.y = 0;
-      const nextPos = camera.position.clone().add(velocity.current);
-      if (isOnFloor(nextPos)) {
-        camera.position.copy(nextPos);
-      }
-      camera.position.y = 1.2;
+    } else {
+      velocity.current.set(0, 0, 0);
     }
-    if (camera.position.y !== 1.2) camera.position.y = 1.2;
+
+    // Salto y gravedad
+    camera.position.y += verticalVelocity.current * delta;
+    verticalVelocity.current -= gravity * delta;
+
+    // Movimiento horizontal
+    const nextPos = camera.position.clone().add(velocity.current);
+    nextPos.y = camera.position.y; // Mantener la altura actual para la colisión
+    if (isOnFloor(nextPos)) {
+      camera.position.x = nextPos.x;
+      camera.position.z = nextPos.z;
+    }
+
+    // Comprobar si está en el suelo
+    if (camera.position.y <= 1.2) {
+      camera.position.y = 1.2;
+      verticalVelocity.current = 0;
+      isJumping.current = false;
+    }
   });
 
   const { PointerLockControls } = require('@react-three/drei');

@@ -9,6 +9,12 @@ function CyberpunkPlatform({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
   return <primitive object={cloned} position={position} scale={scale} />;
 }
 
+function Cloud({ position = [0, 5, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF('/cumulus-clouds.glb');
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
+}
+
 export default function Room() {
   // Piso de madera
   const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
@@ -49,6 +55,11 @@ export default function Room() {
 
   return (
     <group>
+      {/* Nubes repartidas */}
+      <Cloud position={[10, -7, 0]} scale={[8, 8, 8]} />
+      <Cloud position={[18, -2, 15]} scale={[4.5, 4.5, 4.5]} rotation={[0, Math.PI / 8, 0]} />
+      <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
+      <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
       {/* Plataforma ciberpunk debajo del piso principal */}
       <CyberpunkPlatform position={[0, -1.9, 0]} scale={[3, 3, 3]} />
       {/* Plataforma ciberpunk duplicada debajo de la segunda sala */}
@@ -67,17 +78,9 @@ export default function Room() {
         />
       </mesh>
       {/* Zócalo Fondo */}
-      <mesh receiveShadow position={[0, -0.95, -3.85]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[12, 0.1, 0.03]} />
-        <meshStandardMaterial
-          map={woodBase}
-          aoMap={woodAO}
-          displacementMap={woodHeight}
-          displacementScale={0}
-          normalMap={woodNormal}
-          roughnessMap={woodRough}
-          roughness={0.2}
-        />
+      <mesh position={[0, -0.95, -4]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12.6, 0.4, 0.4]} />
+        <meshStandardMaterial color="gray" />
       </mesh>
       {/* Fondo */}
       <mesh receiveShadow position={[0, 0.8, -4]} rotation={[0, 0, 0]}>
@@ -98,16 +101,9 @@ export default function Room() {
         />
       </mesh>
       {/* Zócalo Izquierda */}
-      <mesh receiveShadow position={[5.95, -0.95, 0]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[0.03, 0.1, 8]} />
-        <meshStandardMaterial
-          map={woodBase}
-          aoMap={woodAO}
-          displacementMap={woodHeight}
-          displacementScale={0}
-          normalMap={woodNormal}
-          
-        />
+      <mesh receiveShadow position={[6.1, -0.95, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[0.4, 0.4, 8.2]} />
+        <meshStandardMaterial color="gray" />
       </mesh>
       {/* Izquierda */}
       <mesh receiveShadow position={[-6.1, 0.8, 0]} rotation={[0, Math.PI / 2, 0]}>
@@ -127,19 +123,11 @@ export default function Room() {
         />
       </mesh>
       {/* Zócalo Derecha */}
-      <mesh receiveShadow position={[-5.95, -0.95, 0]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[0.03, 0.1, 8]} />
-        <meshStandardMaterial
-          map={woodBase}
-          aoMap={woodAO}
-          displacementMap={woodHeight}
-          displacementScale={0}
-          normalMap={woodNormal}
-          roughnessMap={woodRough}
-          roughness={0.2}
-        />
+      <mesh receiveShadow position={[-6.1, -0.95, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[0.4, 0.4, 8.2]} />
+        <meshStandardMaterial color="gray" />
       </mesh>
-      {/* Derecha */}
+      {/* Pared Derecha */}
       <mesh receiveShadow position={[6.1, 0.8, 0]} rotation={[0, -Math.PI / 2, 0]}>
         <boxGeometry args={[8, 4, 0.2]} />
         <meshStandardMaterial
@@ -158,7 +146,31 @@ export default function Room() {
       </mesh>
       {/* Pasillo */}
       <mesh receiveShadow position={[0, -1.1, 6.5]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[2, 0.2, 5]} />
+        <boxGeometry args={[3, 0.2, 1]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+        />
+      </mesh>
+      <mesh receiveShadow position={[0, -1.1, 5]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[3, 0.2, 1]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+        />
+      </mesh>
+      <mesh receiveShadow position={[0, -1.1, 8]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[3, 0.2, 1]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -184,7 +196,7 @@ export default function Room() {
         />
       </mesh>
       {/* Pasillo 2 */}
-      <mesh receiveShadow position={[0, -1.1, 18.5]} rotation={[0, 0, 0]}>
+      <mesh receiveShadow position={[0, -1.1, 20]} rotation={[0, 0, 0]}>
         <boxGeometry args={[2, 0.2, 5]} />
         <meshStandardMaterial
           map={floorBase}
@@ -201,3 +213,4 @@ export default function Room() {
 }
 
 useGLTF.preload('/cyberpunk-platform.glb');
+useGLTF.preload('/cumulus-clouds.glb');

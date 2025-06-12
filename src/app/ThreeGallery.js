@@ -10,7 +10,7 @@ import CeilingGeneral from './CeilingGeneral';
 // import FPSHands from './FPSHands'; // Si lo necesitas
 
 export default function ThreeGallery() {
-  const [handsAlt, setHandsAlt] = React.useState(false);
+  // const [handsAlt, setHandsAlt] = React.useState(false);
   const [isPointerLocked, setIsPointerLocked] = React.useState(false);
   const canvasRef = React.useRef();
 
@@ -52,14 +52,15 @@ export default function ThreeGallery() {
         onCreated={handleCanvasCreated}
       >
         <SkyDome />
-        <ambientLight intensity={0.5} color={"white"} position={[0, 0, 0]} />
+        <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
         
         <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" />
-        <pointLight position={[5.5, 3, 0]} intensity={35} color="#ffffff" />
-        <pointLight position={[5, -8, 5]} intensity={55} color="blue" />
+        
+        <pointLight position={[5, 3.4, 10]} intensity={55} color="blue" />
+        <pointLight position={[-9, -5.5, 7]} intensity={55} color="red" />
         <Room />
         <Frames />
-        <CeilingGeneral />
+        {/* <CeilingGeneral /> */}
         {/* <FPSHands alternate={handsAlt} /> */}
         <ControlsWrapper />
       </Canvas>
