@@ -22,7 +22,7 @@ export default function CeilingGeneral() {
         displacementScale={0}
         normalMap={ceilingNormal}
         roughnessMap={ceilingRough}
-        roughness={0.7}
+        roughness={1}
       />
     </mesh>
   );

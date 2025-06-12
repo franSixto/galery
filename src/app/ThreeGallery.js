@@ -52,13 +52,11 @@ export default function ThreeGallery() {
         onCreated={handleCanvasCreated}
       >
         <SkyDome />
-        <ambientLight intensity={0.2} position={[0, 0, 0]} />
-        <pointLight position={[0, 2, -2.9]} intensity={5} color="#ff00ff" />
-        <pointLight position={[-5.5, 2, -3.6]} intensity={50} color="#00ffff" shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
-        <pointLight position={[0, 3, 0]} intensity={5} color="#ffffff" />
-        <pointLight position={[3.8, 2.3, -2.9]} intensity={5} color="#ff0000" />
-        <pointLight position={[1.8, 2.3, 2.9]} intensity={5} color="#0000ff" />
-        <pointLight position={[-1.8, 2.3, 2.9]} intensity={5} color="#ff0000" />
+        <ambientLight intensity={0.5} color={"white"} position={[0, 0, 0]} />
+        
+        <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" />
+        <pointLight position={[5.5, 3, 0]} intensity={35} color="#ffffff" />
+        <pointLight position={[5, -8, 5]} intensity={55} color="blue" />
         <Room />
         <Frames />
         <CeilingGeneral />

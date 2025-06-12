@@ -1,26 +1,29 @@
-import { useTexture, Text } from '@react-three/drei';
+import { useTexture, Text, useGLTF } from '@react-three/drei';
+import React from 'react';
 import * as THREE from 'three';
 
-export default function Room() {
-  // Piso
-  const floorTexture = useTexture('floor.png');
-  floorTexture.wrapS = floorTexture.wrapT = THREE.RepeatWrapping;
-  floorTexture.repeat.set(4, 4);
-  floorTexture.offset.set(0, 0);
-  floorTexture.center.set(0, 0);
+function CyberpunkPlatform({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
+  const { scene } = useGLTF('/cyberpunk-platform.glb');
+  // Clonar el objeto para permitir múltiples instancias independientes
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} />;
+}
 
-  // Paredes
-  const wallAO = useTexture('Concrete_019_AmbientOcclusion.jpg');
-  const wallBase = useTexture('Concrete_019_BaseColor.jpg');
-  const wallHeight = useTexture('Concrete_019_Height.png');
-  const wallNormal = useTexture('Concrete_019_Normal.jpg');
-  const wallRough = useTexture('Concrete_019_Roughness.jpg');
-  [wallAO, wallBase, wallHeight, wallNormal, wallRough].forEach(tex => {
+export default function Room() {
+  // Piso de madera
+  const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
+  const woodBase = useTexture('Wood_Floor_009_basecolor.png');
+  const woodHeight = useTexture('Wood_Floor_009_height.png');
+  const woodNormal = useTexture('Wood_Floor_009_normal.png');
+  const woodRough = useTexture('Wood_Floor_009_roughness.png');
+  [woodAO, woodBase, woodHeight, woodNormal, woodRough].forEach(tex => {
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 1);
+    tex.repeat.set(6, 3);
+    tex.offset.set(0, 0);
+    tex.center.set(0, 0);
   });
 
-  // Mármol para el piso
+  // Mármol para el piso de pasillos y room2
   const floorAO = useTexture('White_Marble_006_ambientOcclusion.png');
   const floorBase = useTexture('White_Marble_006_basecolor.png');
   const floorHeight = useTexture('White_Marble_006_height.png');
@@ -33,36 +36,79 @@ export default function Room() {
     tex.center.set(0, 0);
   });
 
+  // Paredes de concreto
+  const wallAO = useTexture('Concrete_019_AmbientOcclusion.jpg');
+  const wallBase = useTexture('Concrete_019_BaseColor.jpg');
+  const wallHeight = useTexture('Concrete_019_Height.png');
+  const wallNormal = useTexture('Concrete_019_Normal.jpg');
+  const wallRough = useTexture('Concrete_019_Roughness.jpg');
+  [wallAO, wallBase, wallHeight, wallNormal, wallRough].forEach(tex => {
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1, 1);
+  });
+
   return (
     <group>
-      {/* Piso */}
+      {/* Plataforma ciberpunk debajo del piso principal */}
+      <CyberpunkPlatform position={[0, -1.9, 0]} scale={[3, 3, 3]} />
+      {/* Plataforma ciberpunk duplicada debajo de la segunda sala */}
+      <CyberpunkPlatform position={[0, -1.9, 13]} scale={[3, 3, 3]} />
+      {/* Piso principal de madera */}
       <mesh receiveShadow position={[0, -1.1, 0]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 0.2, 8]} />
         <meshStandardMaterial
-          map={floorBase}
-          aoMap={floorAO}
-          displacementMap={floorHeight}
-          displacementScale={0.12}
-          normalMap={floorNormal}
-          roughnessMap={floorRough}
-          roughness={0}
+          map={woodBase}
+          aoMap={woodAO}
+          displacementMap={woodHeight}
+          displacementScale={0}
+          normalMap={woodNormal}
+          roughnessMap={woodRough}
+          roughness={0.2}
         />
       </mesh>
-      
+      {/* Zócalo Fondo */}
+      <mesh receiveShadow position={[0, -0.95, -3.85]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12, 0.1, 0.03]} />
+        <meshStandardMaterial
+          map={woodBase}
+          aoMap={woodAO}
+          displacementMap={woodHeight}
+          displacementScale={0}
+          normalMap={woodNormal}
+          roughnessMap={woodRough}
+          roughness={0.2}
+        />
+      </mesh>
       {/* Fondo */}
-      <mesh receiveShadow position={[0, 0.75, -4]} rotation={[0, 0, 0]}>
+      <mesh receiveShadow position={[0, 0.8, -4]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 4, 0.2]} />
         <meshStandardMaterial
           map={wallBase}
           aoMap={wallAO}
           displacementMap={wallHeight}
-          displacementScale={0.15}
+          displacementScale={0}
           normalMap={wallNormal}
           roughnessMap={wallRough}
-          roughness={0.7}
+          roughness={0.1}
+          transparent={true}
+          opacity={0.85}
+          metalness={0.8}
+          envMapIntensity={0.7}
+          // receiveShadow
         />
       </mesh>
-      
+      {/* Zócalo Izquierda */}
+      <mesh receiveShadow position={[5.95, -0.95, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[0.03, 0.1, 8]} />
+        <meshStandardMaterial
+          map={woodBase}
+          aoMap={woodAO}
+          displacementMap={woodHeight}
+          displacementScale={0}
+          normalMap={woodNormal}
+          
+        />
+      </mesh>
       {/* Izquierda */}
       <mesh receiveShadow position={[-6.1, 0.8, 0]} rotation={[0, Math.PI / 2, 0]}>
         <boxGeometry args={[8, 4, 0.2]} />
@@ -73,7 +119,24 @@ export default function Room() {
           normalMap={wallNormal}
           displacementScale={0}
           roughnessMap={wallRough}
-          roughness={0.7}          
+          roughness={0.1}
+          transparent={true}
+          opacity={0.8}
+          metalness={0.8}
+          envMapIntensity={0.7}
+        />
+      </mesh>
+      {/* Zócalo Derecha */}
+      <mesh receiveShadow position={[-5.95, -0.95, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[0.03, 0.1, 8]} />
+        <meshStandardMaterial
+          map={woodBase}
+          aoMap={woodAO}
+          displacementMap={woodHeight}
+          displacementScale={0}
+          normalMap={woodNormal}
+          roughnessMap={woodRough}
+          roughness={0.2}
         />
       </mesh>
       {/* Derecha */}
@@ -86,7 +149,11 @@ export default function Room() {
           normalMap={wallNormal}
           displacementScale={0}
           roughnessMap={wallRough}
-          roughness={0.7}
+          roughness={0.1}
+          transparent={true}
+          opacity={0.8}
+          metalness={0.8}
+          envMapIntensity={0.7}
         />
       </mesh>
       {/* Pasillo */}
@@ -99,20 +166,21 @@ export default function Room() {
           displacementScale={0.12}
           normalMap={floorNormal}
           roughnessMap={floorRough}
-          roughness={0}
+          roughness={1}
         />
       </mesh>
+      
       {/* Room 2 */}
-      <mesh receiveShadow position={[0, -1.1, 12]} rotation={[0, 0, 0]}>
+      <mesh receiveShadow position={[0, -1.1, 13]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 0.2, 8]} />
         <meshStandardMaterial
-          map={floorBase}
-          aoMap={floorAO}
-          displacementMap={floorHeight}
-          displacementScale={0.12}
-          normalMap={floorNormal}
-          roughnessMap={floorRough}
-          roughness={0}
+          map={woodBase}
+          aoMap={woodAO}
+          displacementMap={woodHeight}
+          displacementScale={0}
+          normalMap={woodNormal}
+          roughnessMap={woodRough}
+          roughness={1}
         />
       </mesh>
       {/* Pasillo 2 */}
@@ -131,3 +199,5 @@ export default function Room() {
     </group>
   );
 }
+
+useGLTF.preload('/cyberpunk-platform.glb');

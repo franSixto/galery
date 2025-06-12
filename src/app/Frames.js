@@ -19,25 +19,33 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
         <planeGeometry args={[width, height]} />
         <meshStandardMaterial map={texture} />
       </mesh>
-      {/* Nombre (papelito) */}
+      
+      {/* QR alineado al centro a la derecha del cuadro */}
+      <group position={[width/2 + 0.13, 0, 0.09]}>
+        <mesh>
+          <planeGeometry args={[0.22, 0.22]} />
+          <meshStandardMaterial map={qrTexture} />
+        </mesh>
+      </group>
+      {/* Nombre */}
       <Text
-        position={[0, -height/2 - 0.25, 0.09]}
-        fontSize={0.18}
+        position={[-width/2, -height/2 - 0.25, 0.09]}
+        fontSize={0.10}
         color="white"
-        anchorX="center"
+        anchorX="left"
         anchorY="middle"
         outlineColor="black"
-        outlineWidth={0.03}
+        outlineWidth={0.02}
         font="/PixelifySans-Regular.ttf"
       >
         {name}
       </Text>
       {/* Precio */}
       <Text
-        position={[0, -height/2 - 0.45, 0.09]}
-        fontSize={0.15}
+        position={[-width/2 , -height/2 - 0.38, 0.09]}
+        fontSize={0.08}
         color="green"
-        anchorX="center"
+        anchorX="left"
         anchorY="middle"
         outlineColor="black"
         outlineWidth={0.02}
@@ -45,11 +53,6 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
       >
         {price} tz
       </Text>
-      {/* QR */}
-      <mesh position={[width/2 + 0.22, -height/2 - 0, 0.09]}>
-        <planeGeometry args={[0.22, 0.22]} />
-        <meshStandardMaterial map={qrTexture} />
-      </mesh>
     </group>
   );
 }
@@ -62,7 +65,7 @@ export default function Frames() {
     { pos: [4, .9, -3.85], rot: [0, 0, 0], url: '/2.jpeg', width: 2.5, height: 2, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
     { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
-    { pos: [5.95, 1, 0], rot: [0, -Math.PI / 2, 0], url: '/5.jpeg', width: 4.7, height: 2.7, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
+    { pos: [5.95, 1, 0], rot: [0, -Math.PI / 2, 0], url: '/5.jpeg', width: 4.2, height: 2.2, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
     { pos: [5.95, 1.2, 3.25], rot: [0, -Math.PI / 2, 0], url: '/6.jpeg', width: 0.7, height: 0.7, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
   ];
   return (
