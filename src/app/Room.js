@@ -84,11 +84,11 @@ function InstructionsSign({ position = [0, 2, 0], scale = [3, 2, 1], rotation = 
   // Ruta relativa a public/
   const fontUrl = '/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf';
   return (
-    <group position={[0.91, -0, 18.12]} scale={[.3,0.48,1]} rotation={[-0.25, -Math.PI / 5, -0.17]}>
+    <group position={[0.88, 0.05, 18.15]} scale={[.45,0.6,1]} rotation={[-0.25, -Math.PI / 5, -0.17]}>
       {/* Plano de fondo */}
       <mesh>
         <planeGeometry args={[1.5, 1.8]} />
-        <meshStandardMaterial color="#333" opacity={0.1} transparent />
+        <meshStandardMaterial color="#333" opacity={0} transparent />
       </mesh>
       {/* Texto de instrucciones */}
       <Text
@@ -157,19 +157,20 @@ export default function Room() {
       {/* Cueva con luz azul dedicada */}
       <group>
         <pointLight position={[0, 0.5, 23.8]} intensity={20} color="white" distance={3} />
+        <pointLight position={[0, 2, 18]} intensity={5} color="blue" distance={3} />
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
-        <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+        <Cave position={[0, 1, 26.8]} scale={[5, 5, 5]} />
         {/* Portal de video frente a la cueva */}
-        <PortalVideo position={[0, 1, 16.5]} scale={[4, 4, 1]} />
+        <PortalVideo position={[0, 1, 16.5]} scale={[8, 8, 1]} />
       </group>
       {/* Cortinas */}
       <Curtain position={[2.9, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[1.5, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[-2.1, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[-2.9, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
-      {/* Pasillo 2 */}
+      {/* Pared fondo cuadro marmol */}
       <mesh receiveShadow position={[0.3, 0.5, 25.2]} rotation={[4.9, 0, 0]}>
-        <boxGeometry args={[4, 0.2, 5]} />
+        <boxGeometry args={[7, 0.2, 7]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -225,7 +226,7 @@ export default function Room() {
         <boxGeometry args={[0.4, 0.4, 8.2]} />
         <meshStandardMaterial color="gray" />
       </mesh>
-      {/* Izquierda */}
+      {/* Pared Izquierda */}
       <mesh receiveShadow position={[-6.1, 0.8, 0]} rotation={[0, Math.PI / 2, 0]}>
         <boxGeometry args={[8, 4, 0.2]} />
         <meshStandardMaterial
@@ -238,7 +239,7 @@ export default function Room() {
           roughness={0.1}
           transparent={true}
           opacity={0.95}
-          metalness={0.8}
+          metalness={1}
           envMapIntensity={0.7}
         />
       </mesh>
@@ -316,7 +317,7 @@ export default function Room() {
         />
       </mesh>
       {/* Board grande y visible en la habitación principal */}
-      <Board position={[1, -0.1, 18]} scale={[4, 4, 4]} rotation={[0, Math.PI / 1.3, 0]} />
+      <Board position={[1, -0.1, 18]} scale={[6, 6, 6]} rotation={[0, Math.PI / 1.3, 0]} />
 
       {/* Plantas decorativas */}
       <Plant model={1} position={[-5.5, -1, 0]} scale={[0.2, 0.2, 0.2]} />
