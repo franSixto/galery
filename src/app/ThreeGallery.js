@@ -56,15 +56,15 @@ export default function ThreeGallery() {
         <SkyDome />
         <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
 
-        <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" distance={10} />
+        <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
         <pointLight position={[-4.3, 1, 13.1]} intensity={35} color="#ffffff" distance={10} />
         <pointLight position={[10.3, 3, 14]} intensity={35} color="#ffffff" distance={15} />
 
-        <pointLight position={[-9, -5.5, 7]} intensity={55} color="red" distance={10} />
+        <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
         <pointLight position={[5, -4.5, 3]} intensity={55} color="green" distance={10} />
         <Room />
         <Frames />
-        {/* <CeilingGeneral /> */}
+         <CeilingGeneral /> 
         {/* <FPSHands alternate={handsAlt} /> */}
         <ControlsWrapper />
       </Canvas>

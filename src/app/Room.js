@@ -149,7 +149,7 @@ export default function Room() {
   return (
     <group>
       {/* Nubes repartidas */}
-      <Cloud position={[10, -7, 0]} scale={[8, 8, 8]} />
+      <Cloud position={[10, -10, 0]} scale={[8, 8, 8]} />
       <Cloud position={[18, -2, 15]} scale={[4.5, 4.5, 4.5]} rotation={[0, Math.PI / 8, 0]} />
       <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
       <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
@@ -164,10 +164,12 @@ export default function Room() {
         <PortalVideo position={[0, 1, 16.5]} scale={[8, 8, 1]} />
       </group>
       {/* Cortinas */}
-      <Curtain position={[2.9, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[1.5, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[5, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[3.5, 1, 16.1]} scale={[1.2, 1.5, 3]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[1.9, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[-2.1, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[-2.9, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[-3.5, 1, 16.1]} scale={[2, 1.5, 3]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[-5, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
       {/* Pared fondo cuadro marmol */}
       <mesh receiveShadow position={[0.3, 0.5, 25.2]} rotation={[4.9, 0, 0]}>
         <boxGeometry args={[7, 0.2, 7]} />
@@ -216,7 +218,7 @@ export default function Room() {
           roughness={0.1}
           transparent={true}
           opacity={0.95}
-          metalness={0.8}
+          metalness={1}
           envMapIntensity={0.1}
         // receiveShadow
         />
@@ -260,12 +262,25 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.95}
-          metalness={0.8}
+          opacity={0.99}
+          metalness={1}
           envMapIntensity={0.7}
         />
       </mesh>
-      {/* Pasillo */}
+      {/* Pasillo placas */}
+      <mesh receiveShadow position={[-5.9, -6, 6.5]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[1,10, 2]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+          metalness={0}
+        />
+      </mesh>
       <mesh receiveShadow position={[0, -1.1, 6.5]} rotation={[0, 0, 0]}>
         <boxGeometry args={[3, 0.2, 1]} />
         <meshStandardMaterial
@@ -323,7 +338,7 @@ export default function Room() {
       <Plant model={1} position={[-5.5, -1, 0]} scale={[0.2, 0.2, 0.2]} />
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
-      <Plant model={4} position={[5, -1, 10]} scale={[0.9, 0.9, 0.9]} rotation={[0, Math.PI / 2, 0]} />
+      <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
       {/* Cartel de instrucciones */}
       <InstructionsSign position={[0, 2, 0]} scale={[3, 2, 1]} />
     </group>

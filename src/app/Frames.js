@@ -69,7 +69,7 @@ export default function Frames() {
     { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
     { pos: [5.95, 1, 0.6], rot: [0, -Math.PI / 2, 0], url: '/5.jpeg', width: 4.2, height: 2.2, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
-    { pos: [-5.95, 1.7, 13], rot: [0, Math.PI / 2, 0], url: '/6.jpeg', width: 7, height: 4, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
+    { pos: [-5.95, 1.5, 12.5], rot: [0, Math.PI / 2, 0], url: '/6.jpeg', width: 6, height: 3.6, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
   ];
   return (
     <group>

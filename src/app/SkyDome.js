@@ -4,13 +4,13 @@ import * as THREE from 'three';
 import React, { useState, useRef } from 'react';
 
 const skyImages = [
-  '3.jpeg',
-  '4.jpeg',
-  '5.jpeg',
-  '6.jpeg',
-  '7.jpg',
-  '8.jpg',
-  '9.jpg',
+  '3.webp',
+  '4.webp',
+  '5.webp',
+  '6.webp',
+  '7.webp',
+  '8.webp',
+  '9.webp',
 ];
 
 export default function SkyDome() {
