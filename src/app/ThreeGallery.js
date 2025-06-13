@@ -48,7 +48,7 @@ export default function ThreeGallery() {
     <div ref={canvasRef} style={{ width: '100dvw', height: '100dvh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
       <Canvas
         shadows
-        camera={{ position: [0, 1.2, 0], fov: 60 }}
+        camera={{ position: [0, 1.2, 22.8], fov: 60 }}
         onCreated={handleCanvasCreated}
       >
         <SkyDome />

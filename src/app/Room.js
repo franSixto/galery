@@ -1,4 +1,4 @@
-import { useTexture, Text, useGLTF } from '@react-three/drei';
+import { useTexture, useGLTF } from '@react-three/drei';
 import React from 'react';
 import * as THREE from 'three';
 
@@ -7,6 +7,24 @@ function CyberpunkPlatform({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
   // Clonar el objeto para permitir múltiples instancias independientes
   const cloned = React.useMemo(() => scene.clone(true), [scene]);
   return <primitive object={cloned} position={position} scale={scale} />;
+}
+
+function Curtain({ position = [0, -1.9, 0], scale = [3, 3, 3], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF('/curtain.glb');
+  // Clonar el objeto para permitir múltiples instancias independientes
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+
+  // Recorre todos los materiales y los pinta de rojo
+  React.useEffect(() => {
+    cloned.traverse((child) => {
+      if (child.isMesh && child.material) {
+        child.material.color = new THREE.Color('red');
+        child.material.needsUpdate = true;
+      }
+    });
+  }, [cloned]);
+
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
 function Cave({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
@@ -70,6 +88,10 @@ export default function Room() {
       
       {/* Cueva */}
       <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+      <Curtain position={[2.9, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[1.5, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[-2.1, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
+      <Curtain position={[-2.9, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
       {/* Pasillo 2 */}
       <mesh receiveShadow position={[0.3, 0.5, 25.2]} rotation={[4.9, 0, 0]}>
         <boxGeometry args={[4, 0.2, 5]} />
@@ -223,6 +245,7 @@ export default function Room() {
   );
 }
 
+useGLTF.preload('/curtain.glb');
 useGLTF.preload('/cave.glb');
 useGLTF.preload('/cyberpunk-platform.glb');
 useGLTF.preload('/cumulus-clouds.glb');
