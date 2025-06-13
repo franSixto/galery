@@ -1,4 +1,4 @@
-import { useTexture, useGLTF } from '@react-three/drei';
+import { useTexture, useGLTF, Text } from '@react-three/drei';
 import React from 'react';
 import * as THREE from 'three';
 
@@ -74,6 +74,40 @@ function PortalVideo({ position = [0, 0.8, 22.7], scale = [2, 2.5, 1], rotation 
   );
 }
 
+function Board({ position = [-6, 1.5, 4], scale = [6, 3, 1], rotation = [0, Math.PI / 8, 0] }) {
+  const { scene } = useGLTF('/board.glb');
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
+}
+
+function InstructionsSign({ position = [0, 2, 0], scale = [3, 2, 1], rotation = [0, 0, 0] }) {
+  // Ruta relativa a public/
+  const fontUrl = '/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf';
+  return (
+    <group position={[0.91, -0, 18.12]} scale={[.3,0.48,1]} rotation={[-0.25, -Math.PI / 5, -0.17]}>
+      {/* Plano de fondo */}
+      <mesh>
+        <planeGeometry args={[1.5, 1.8]} />
+        <meshStandardMaterial color="#333" opacity={0.1} transparent />
+      </mesh>
+      {/* Texto de instrucciones */}
+      <Text
+        font={fontUrl}
+        fontSize={0.10}
+        color="#fff"
+        anchorX="center"
+        anchorY="middle"
+        maxWidth={1.3}
+        position={[0, 0, 0.01]}
+        outlineColor="#000"
+        outlineWidth={0.01}
+      >
+        {`Bienvenido a la Galería de Valentin Vidal\n\n- Usa WASD para moverte\n\n- Mouse para mirar\n\n- Usa tu celular para escanear la dirección en el QR para adquirir una pieza de arte.\n\n- Hecho en colaboración con Fran Sixto. fransixto.com.ar`}
+      </Text>
+    </group>
+  );
+}
+
 export default function Room() {
   // Piso de madera
   const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
@@ -119,10 +153,10 @@ export default function Room() {
       <Cloud position={[18, -2, 15]} scale={[4.5, 4.5, 4.5]} rotation={[0, Math.PI / 8, 0]} />
       <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
       <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
-      
+
       {/* Cueva con luz azul dedicada */}
       <group>
-        <pointLight position={[0, 0.5, 22]} intensity={20} color="blue" distance={6} />
+        <pointLight position={[0, 0.5, 23.8]} intensity={20} color="white" distance={3} />
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
         <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
         {/* Portal de video frente a la cueva */}
@@ -183,7 +217,7 @@ export default function Room() {
           opacity={0.95}
           metalness={0.8}
           envMapIntensity={0.1}
-          // receiveShadow
+        // receiveShadow
         />
       </mesh>
       {/* Zócalo Izquierda */}
@@ -267,7 +301,7 @@ export default function Room() {
           roughness={1}
         />
       </mesh>
-      
+
       {/* Room 2 */}
       <mesh receiveShadow position={[0, -1.1, 13]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 0.2, 8]} />
@@ -281,11 +315,16 @@ export default function Room() {
           roughness={1}
         />
       </mesh>
+      {/* Board grande y visible en la habitación principal */}
+      <Board position={[1, -0.1, 18]} scale={[4, 4, 4]} rotation={[0, Math.PI / 1.3, 0]} />
+
       {/* Plantas decorativas */}
       <Plant model={1} position={[-5.5, -1, 0]} scale={[0.2, 0.2, 0.2]} />
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
       <Plant model={4} position={[5, -1, 10]} scale={[0.9, 0.9, 0.9]} rotation={[0, Math.PI / 2, 0]} />
+      {/* Cartel de instrucciones */}
+      <InstructionsSign position={[0, 2, 0]} scale={[3, 2, 1]} />
     </group>
   );
 }
@@ -298,3 +337,4 @@ useGLTF.preload('/plant-1.glb');
 useGLTF.preload('/plant-2.glb');
 useGLTF.preload('/plant-3.glb');
 useGLTF.preload('/plant-4.glb');
+useGLTF.preload('/board.glb');
