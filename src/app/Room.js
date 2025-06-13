@@ -40,6 +40,12 @@ function Cloud({ position = [0, 5, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }
   return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
+function Plant({ model = 1, position = [0, 0, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF(`/plant-${model}.glb`);
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
+}
+
 export default function Room() {
   // Piso de madera
   const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
@@ -86,8 +92,13 @@ export default function Room() {
       <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
       <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
       
-      {/* Cueva */}
-      <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+      {/* Cueva con luz azul dedicada */}
+      <group>
+        <pointLight position={[0, 0.5, 22]} intensity={20} color="blue" distance={6} />
+        <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
+        <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+      </group>
+      {/* Cortinas */}
       <Curtain position={[2.9, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[1.5, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
       <Curtain position={[-2.1, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
@@ -240,7 +251,11 @@ export default function Room() {
           roughness={1}
         />
       </mesh>
-      
+      {/* Plantas decorativas */}
+      <Plant model={1} position={[-5.5, -1, 0]} scale={[0.2, 0.2, 0.2]} />
+      <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
+      <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
+      <Plant model={4} position={[5, -1, 10]} scale={[0.9, 0.9, 0.9]} rotation={[0, Math.PI / 2, 0]} />
     </group>
   );
 }
@@ -249,3 +264,7 @@ useGLTF.preload('/curtain.glb');
 useGLTF.preload('/cave.glb');
 useGLTF.preload('/cyberpunk-platform.glb');
 useGLTF.preload('/cumulus-clouds.glb');
+useGLTF.preload('/plant-1.glb');
+useGLTF.preload('/plant-2.glb');
+useGLTF.preload('/plant-3.glb');
+useGLTF.preload('/plant-4.glb');

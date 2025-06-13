@@ -63,13 +63,13 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
 export default function Frames() {
   // Define cada cuadro con sus propiedades
   const frames = [
-    { pos: [-4, 1.2, -3.85], rot: [0, 0, 0], url: '/1.jpeg', width: 3, height: 1.7, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
+    { pos: [-0, 1.2, -3.85], rot: [0, 0, 0], url: '/1.jpeg', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
     { pos: [0, 0.7, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.jpg', width: 1, height: 1.3, frameColor: '#fff', name: 'Valentin Vidal', price: '0', buyUrl: 'https://ejemplo.com/compra/2', hideQR: true, hidePrice: true },
     { pos: [4, .9, -3.85], rot: [0, 0, 0], url: '/2.jpeg', width: 2.5, height: 2, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
     { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
-    { pos: [5.95, 1, 0], rot: [0, -Math.PI / 2, 0], url: '/5.jpeg', width: 4.2, height: 2.2, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
-    { pos: [5.95, 1.2, 3.25], rot: [0, -Math.PI / 2, 0], url: '/6.jpeg', width: 0.7, height: 0.7, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
+    { pos: [5.95, 1, 0.6], rot: [0, -Math.PI / 2, 0], url: '/5.jpeg', width: 4.2, height: 2.2, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
+    { pos: [-5.95, 1.7, 13], rot: [0, Math.PI / 2, 0], url: '/6.jpeg', width: 7, height: 4, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
   ];
   return (
     <group>

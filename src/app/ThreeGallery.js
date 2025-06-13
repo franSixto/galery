@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import Room from './Room';
 import Frames from './Frames';
 import ControlsWrapper from './ControlsWrapper';
@@ -42,6 +42,8 @@ export default function ThreeGallery() {
   const handleCanvasCreated = React.useCallback((state) => {
     state.camera.rotation.set(0, 0, 0);
     state.camera.lookAt(0, 1.2, -1);
+    // Hacemos que la cámara vea tanto la layer 0 (default) como la 1 (cueva)
+    state.camera.layers.enable(1);
   }, []);
 
   return (
@@ -54,11 +56,11 @@ export default function ThreeGallery() {
         <SkyDome />
         <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
         
-        <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" />
-        <pointLight position={[0, 1, 13.5]} intensity={35} color="#ffffff" />
+        <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" distance={10} />
+        <pointLight position={[0, 1, 13.5]} intensity={35} color="#ffffff" distance={10} />
         
-        <pointLight position={[0, 0.5, 18]} intensity={55} color="blue" />
-        <pointLight position={[-9, -5.5, 7]} intensity={55} color="red" />
+
+        <pointLight position={[-9, -5.5, 7]} intensity={55} color="red" distance={10} />
         <Room />
         <Frames />
         {/* <CeilingGeneral /> */}
