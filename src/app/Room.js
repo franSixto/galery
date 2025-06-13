@@ -46,6 +46,34 @@ function Plant({ model = 1, position = [0, 0, 0], scale = [1, 1, 1], rotation = 
   return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
+function PortalVideo({ position = [0, 0.8, 22.7], scale = [2, 2.5, 1], rotation = [0, 0, 0], url = '/fxac.mp4' }) {
+  const videoRef = React.useRef();
+  const [video] = React.useState(() => {
+    const vid = document.createElement('video');
+    vid.src = url;
+    vid.crossOrigin = 'Anonymous';
+    vid.loop = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.autoplay = true;
+    vid.style.display = 'none';
+    return vid;
+  });
+  React.useEffect(() => {
+    video.play();
+  }, [video]);
+  const texture = React.useMemo(() => new THREE.VideoTexture(video), [video]);
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.format = THREE.RGBAFormat;
+  return (
+    <mesh position={position} scale={scale} rotation={rotation}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial map={texture} transparent opacity={0.85} side={THREE.DoubleSide} />
+    </mesh>
+  );
+}
+
 export default function Room() {
   // Piso de madera
   const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
@@ -97,6 +125,8 @@ export default function Room() {
         <pointLight position={[0, 0.5, 22]} intensity={20} color="blue" distance={6} />
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
         <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+        {/* Portal de video frente a la cueva */}
+        <PortalVideo position={[0, 1, 16.5]} scale={[4, 4, 1]} />
       </group>
       {/* Cortinas */}
       <Curtain position={[2.9, 1, 16.1]} scale={[2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
