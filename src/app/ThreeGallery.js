@@ -55,8 +55,9 @@ export default function ThreeGallery() {
         <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
         
         <pointLight position={[0, 1, 0]} intensity={35} color="#ffffff" />
+        <pointLight position={[0, 1, 13.5]} intensity={35} color="#ffffff" />
         
-        <pointLight position={[5, 3.4, 10]} intensity={55} color="blue" />
+        <pointLight position={[0, 0.5, 18]} intensity={55} color="blue" />
         <pointLight position={[-9, -5.5, 7]} intensity={55} color="red" />
         <Room />
         <Frames />

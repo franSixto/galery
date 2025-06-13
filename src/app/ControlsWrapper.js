@@ -1,4 +1,3 @@
-import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
 export default function ControlsWrapper() {
@@ -56,7 +55,7 @@ export default function ControlsWrapper() {
     // Habitación 2: offset en X y en Z+ (paredes), pero no en Z- (conexión al pasillo)
     { minX: -6 + offset, maxX: 6 - offset, minZ: 8, maxZ: 16 - offset },
     // Pasillo2
-    { minX: -1, maxX: 1, minZ: 14, maxZ: 23 },
+    { minX: -1, maxX: 1, minZ: 14, maxZ: 24.5 },
   ];
 
   function isOnFloor(pos) {

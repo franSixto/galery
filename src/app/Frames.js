@@ -1,7 +1,7 @@
 import { useTexture, Text } from '@react-three/drei';
 import React from 'react';
 
-function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, price, buyUrl }) {
+function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, price, buyUrl, hideQR, hidePrice }) {
   const isRelative = url && !url.startsWith('http');
   const texture = useTexture(isRelative ? '/' + url.replace(/^\//, '') : url);
   // QR generado dinámicamente
@@ -19,14 +19,15 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
         <planeGeometry args={[width, height]} />
         <meshStandardMaterial map={texture} />
       </mesh>
-      
       {/* QR alineado al centro a la derecha del cuadro */}
-      <group position={[width/2 + 0.13, 0, 0.09]}>
-        <mesh>
-          <planeGeometry args={[0.22, 0.22]} />
-          <meshStandardMaterial map={qrTexture} />
-        </mesh>
-      </group>
+      {!hideQR && (
+        <group position={[width/2 + 0.13, 0, 0.09]}>
+          <mesh>
+            <planeGeometry args={[0.22, 0.22]} />
+            <meshStandardMaterial map={qrTexture} />
+          </mesh>
+        </group>
+      )}
       {/* Nombre */}
       <Text
         position={[-width/2, -height/2 - 0.25, 0.09]}
@@ -41,18 +42,20 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
         {name}
       </Text>
       {/* Precio */}
-      <Text
-        position={[-width/2 , -height/2 - 0.38, 0.09]}
-        fontSize={0.08}
-        color="green"
-        anchorX="left"
-        anchorY="middle"
-        outlineColor="black"
-        outlineWidth={0.02}
-        font="/PixelifySans-Bold.ttf"
-      >
-        {price} tz
-      </Text>
+      {!hidePrice && (
+        <Text
+          position={[-width/2 , -height/2 - 0.38, 0.09]}
+          fontSize={0.08}
+          color="green"
+          anchorX="left"
+          anchorY="middle"
+          outlineColor="black"
+          outlineWidth={0.02}
+          font="/PixelifySans-Bold.ttf"
+        >
+          {price} tz
+        </Text>
+      )}
     </group>
   );
 }
@@ -61,7 +64,7 @@ export default function Frames() {
   // Define cada cuadro con sus propiedades
   const frames = [
     { pos: [-4, 1.2, -3.85], rot: [0, 0, 0], url: '/1.jpeg', width: 3, height: 1.7, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
-    { pos: [0, 1.2, -3.85], rot: [0, 0, 0], url: '/vidal.jpg', width: 1, height: 1.3, frameColor: '#fff', name: 'Retrato', price: '0.1', buyUrl: 'https://ejemplo.com/compra/2' },
+    { pos: [0, 0.7, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.jpg', width: 1, height: 1.3, frameColor: '#fff', name: 'Valentin Vidal', price: '0', buyUrl: 'https://ejemplo.com/compra/2', hideQR: true, hidePrice: true },
     { pos: [4, .9, -3.85], rot: [0, 0, 0], url: '/2.jpeg', width: 2.5, height: 2, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
     { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.jpeg', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },

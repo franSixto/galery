@@ -9,6 +9,13 @@ function CyberpunkPlatform({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
   return <primitive object={cloned} position={position} scale={scale} />;
 }
 
+function Cave({ position = [0, -1.9, 0], scale = [3, 3, 3] }) {
+  const { scene } = useGLTF('/cave.glb');
+  // Clonar el objeto para permitir múltiples instancias independientes
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} />;
+}
+
 function Cloud({ position = [0, 5, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
   const { scene } = useGLTF('/cumulus-clouds.glb');
   const cloned = React.useMemo(() => scene.clone(true), [scene]);
@@ -60,6 +67,22 @@ export default function Room() {
       <Cloud position={[18, -2, 15]} scale={[4.5, 4.5, 4.5]} rotation={[0, Math.PI / 8, 0]} />
       <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
       <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
+      
+      {/* Cueva */}
+      <Cave position={[0, 0.4, 22.8]} scale={[3, 3, 3]} />
+      {/* Pasillo 2 */}
+      <mesh receiveShadow position={[0.3, 0.5, 25.2]} rotation={[4.9, 0, 0]}>
+        <boxGeometry args={[4, 0.2, 5]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+        />
+      </mesh>
       {/* Plataforma ciberpunk debajo del piso principal */}
       <CyberpunkPlatform position={[0, -1.9, 0]} scale={[3, 3, 3]} />
       {/* Plataforma ciberpunk duplicada debajo de la segunda sala */}
@@ -94,9 +117,9 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.85}
+          opacity={0.95}
           metalness={0.8}
-          envMapIntensity={0.7}
+          envMapIntensity={0.1}
           // receiveShadow
         />
       </mesh>
@@ -117,7 +140,7 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.8}
+          opacity={0.95}
           metalness={0.8}
           envMapIntensity={0.7}
         />
@@ -139,7 +162,7 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.8}
+          opacity={0.95}
           metalness={0.8}
           envMapIntensity={0.7}
         />
@@ -195,22 +218,11 @@ export default function Room() {
           roughness={1}
         />
       </mesh>
-      {/* Pasillo 2 */}
-      <mesh receiveShadow position={[0, -1.1, 20]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[2, 0.2, 5]} />
-        <meshStandardMaterial
-          map={floorBase}
-          aoMap={floorAO}
-          displacementMap={floorHeight}
-          displacementScale={0.12}
-          normalMap={floorNormal}
-          roughnessMap={floorRough}
-          roughness={0}
-        />
-      </mesh>
+      
     </group>
   );
 }
 
+useGLTF.preload('/cave.glb');
 useGLTF.preload('/cyberpunk-platform.glb');
 useGLTF.preload('/cumulus-clouds.glb');
