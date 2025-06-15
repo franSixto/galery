@@ -1,0 +1,12 @@
+export { default as CyberpunkPlatform } from './CyberpunkPlatform';
+export { default as Curtain } from './Curtain';
+export { default as Cave } from './Cave';
+export { default as Cloud } from './Cloud';
+export { default as Plant } from './Plant';
+export { default as PortalVideo } from './PortalVideo';
+export { default as Board } from './Board';
+export { default as InstructionsSign } from './InstructionsSign';
+export { default as Vines } from './Vines';
+export { default as Goat } from './Goat';
+export { default as Señaletica } from './Señaletica';
+export { default as RoofSide } from './RoofSide';
