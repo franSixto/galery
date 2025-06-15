@@ -114,6 +114,81 @@ function Vines({ position = [0, 2.5, 0], scale = [1, 1, 1], rotation = [0, 0, 0]
   return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
+function Goat({ position = [0, 0, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF('/goat.glb');
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
+}
+
+function Señaletica({ señales = [] }) {
+  const fontUrl = '/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf';
+  return (
+    <group>
+      {señales.map((s, i) => (
+        <group key={i} position={s.position} rotation={s.rotation}>
+          {/* Número grande */}
+          <Text
+            font={fontUrl}
+            fontSize={0.7}
+            color="#ff0000"
+            anchorX="right"
+            anchorY="top"
+            position={[-0.2, 0.5, 0]}
+            bevelEnabled
+            bevelSize={0.03}
+            bevelThickness={0.03}
+            depth={0.12}
+            outlineColor="#000"
+            outlineWidth={0.08}
+          >
+            {s.numero}
+          </Text>
+          {/* Título */}
+          <Text
+            font={fontUrl}
+            fontSize={0.35}
+            color="#fff"
+            anchorX="left"
+            anchorY="middle"
+            position={[0, 0.2, 0]}
+            bevelEnabled
+            bevelSize={0.02}
+            bevelThickness={0.02}
+            depth={0.08}
+            outlineColor="#000"
+            outlineWidth={0.06}
+          >
+            {s.titulo}
+          </Text>
+          {/* Subtítulo */}
+          <Text
+            font={fontUrl}
+            fontSize={0.18}
+            color="#bdbdbd"
+            anchorX="left"
+            anchorY="top"
+            position={[0, -0, 0]}
+            bevelEnabled
+            bevelSize={0.01}
+            bevelThickness={0.01}
+            depth={0.04}
+            outlineColor="#000"
+            outlineWidth={0.03}
+          >
+            {s.subtitulo}
+          </Text>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function RoofSide({ position = [0, 5, 0], scale = [10, 1, 10], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF('/roof-side.glb');
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
+}
+
 export default function Room() {
   // Piso de madera
   const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
@@ -167,7 +242,8 @@ export default function Room() {
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
         <Cave position={[0, 1, 26.8]} scale={[5, 5, 5]} />
         {/* Portal de video frente a la cueva */}
-        <PortalVideo position={[0, 1, 16.5]} scale={[8, 8, 1]} />
+        <PortalVideo position={[0, 1, 17]} scale={[7, 7, 1]} />
+        <PortalVideo position={[0, 1, 16.5]} scale={[7, 7, 1]} />
       </group>
       {/* Cortinas */}
       <Curtain position={[5, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
@@ -274,6 +350,20 @@ export default function Room() {
         />
       </mesh>
       {/* Pasillo placas */}
+      <mesh receiveShadow position={[0, 4.6, 21]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[12,2, 10]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+          metalness={0}
+        />
+      </mesh>
+
       <mesh receiveShadow position={[-5.9, -6, 6.5]} rotation={[0, 0, 0]}>
         <boxGeometry args={[1,10, 2]} />
         <meshStandardMaterial
@@ -354,6 +444,19 @@ export default function Room() {
       {/* Plantas colgantes (vines) */}
       <Vines position={[-4.2, 2, 5]} scale={[1.2, 1.2, 1.2]} rotation={[0, 0, 0]} />
       <Vines position={[-3.1, 2.2, 5]} scale={[1, 1, 1]} rotation={[0, 0, 0]} />
+      {/* Cabra gigante sobre el techo de la habitación 1 */}
+      <Goat position={[1.5, 8, 0]} scale={[3.5, 3.5, 3.5]} rotation={[0, Math.PI / 7, 0]} />
+      {/* Señaletica habitación 1 */}
+      <Señaletica
+        señales={[
+          { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
+          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'PASILLO IMPOSIBLE', position: [5.9, 2.2, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.5, 15.9], rotation: [0, Math.PI, 0] },
+          { numero: '4', titulo: 'Recepción', subtitulo: 'Reception', position: [3, 2.2, 2] },
+        ]}
+      />
+      {/* Techo sobre la habitación 1 */}
+      <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI/2 , 0]} />
     </group>
   );
 }
@@ -368,3 +471,5 @@ useGLTF.preload('/plant-3.glb');
 useGLTF.preload('/plant-4.glb');
 useGLTF.preload('/board.glb');
 useGLTF.preload('/vines.glb');
+useGLTF.preload('/goat.glb');
+useGLTF.preload('/roof-side.glb');
