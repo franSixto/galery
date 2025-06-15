@@ -1,5 +1,14 @@
 import { useTexture, Text } from '@react-three/drei';
-import React from 'react';
+import React, { Suspense } from 'react';
+
+// Lazy Frame para cargar texturas bajo demanda
+const LazyFrame = React.memo((props) => {
+  return (
+    <Suspense fallback={null}>
+      <Frame {...props} />
+    </Suspense>
+  );
+});
 
 function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, price, buyUrl, hideQR, hidePrice }) {
   const isRelative = url && !url.startsWith('http');
@@ -75,7 +84,7 @@ export default function Frames() {
     <group>
       {frames.map((f, i) => (
         <group key={i} position={f.pos} rotation={f.rot}>
-          <Frame {...f} />
+          <LazyFrame {...f} />
         </group>
       ))}
     </group>
