@@ -18,11 +18,11 @@ import {
 
 export default function Room() {
   // Piso de madera
-  const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.png');
-  const woodBase = useTexture('Wood_Floor_009_basecolor.png');
-  const woodHeight = useTexture('Wood_Floor_009_height.png');
-  const woodNormal = useTexture('Wood_Floor_009_normal.png');
-  const woodRough = useTexture('Wood_Floor_009_roughness.png');
+  const woodAO = useTexture('Wood_Floor_009_ambientOcclusion.webp');
+  const woodBase = useTexture('Wood_Floor_009_basecolor.webp');
+  const woodHeight = useTexture('Wood_Floor_009_height.webp');
+  const woodNormal = useTexture('Wood_Floor_009_normal.webp');
+  const woodRough = useTexture('Wood_Floor_009_roughness.webp');
   [woodAO, woodBase, woodHeight, woodNormal, woodRough].forEach(tex => {
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(6, 3);
@@ -56,12 +56,7 @@ export default function Room() {
 
   return (
     <group>
-      {/* Nubes repartidas */}
-      <Cloud position={[10, -10, 0]} scale={[8, 8, 8]} />
-      <Cloud position={[18, -2, 15]} scale={[4.5, 4.5, 4.5]} rotation={[0, Math.PI / 8, 0]} />
-      <Cloud position={[-10, 8, 10]} scale={[2.5, 2.5, 2.5]} rotation={[0, -Math.PI / 6, 0]} />
-      <Cloud position={[10, -5.5, 15]} scale={[6.2, 5.2, 4.2]} rotation={[0, Math.PI / 4, 0]} />
-
+      
       {/* Cueva con luz azul dedicada */}
       <group>
         <pointLight position={[0, 0.5, 23.8]} intensity={20} color="white" distance={3} />
@@ -291,7 +286,7 @@ export default function Room() {
 useGLTF.preload('/curtain.glb');
 useGLTF.preload('/cave.glb');
 useGLTF.preload('/cyberpunk-platform.glb');
-useGLTF.preload('/cumulus-clouds.glb');
+// useGLTF.preload('/cumulus-clouds.glb');
 useGLTF.preload('/plant-1.glb');
 useGLTF.preload('/plant-2.glb');
 useGLTF.preload('/plant-3.glb');

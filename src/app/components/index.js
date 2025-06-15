@@ -1,7 +1,6 @@
 export { default as CyberpunkPlatform } from './CyberpunkPlatform';
 export { default as Curtain } from './Curtain';
 export { default as Cave } from './Cave';
-export { default as Cloud } from './Cloud';
 export { default as Plant } from './Plant';
 export { default as PortalVideo } from './PortalVideo';
 export { default as Board } from './Board';
