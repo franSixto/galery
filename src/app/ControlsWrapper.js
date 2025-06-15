@@ -56,6 +56,8 @@ export default function ControlsWrapper() {
     { minX: -6 + offset, maxX: 6 - offset, minZ: 8, maxZ: 16 - offset },
     // Pasillo2
     { minX: -1, maxX: 1, minZ: 14, maxZ: 24.5 },
+    // PasilloLateral
+    { minX: -1, maxX: 1, minZ: 14, maxZ: 24.5 },
   ];
 
   function isOnFloor(pos) {

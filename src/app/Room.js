@@ -80,32 +80,38 @@ function Board({ position = [-6, 1.5, 4], scale = [6, 3, 1], rotation = [0, Math
   return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
-function InstructionsSign({ position = [0, 2, 0], scale = [3, 2, 1], rotation = [0, 0, 0] }) {
+function InstructionsSign({ position = [0, 2, 17.5], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
   // Ruta relativa a public/
   const fontUrl = '/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf';
   return (
-    <group position={[0.88, 0.05, 18.15]} scale={[.45,0.6,1]} rotation={[-0.25, -Math.PI / 5, -0.17]}>
+    <group position={position} scale={scale} rotation={rotation}>
       {/* Plano de fondo */}
       <mesh>
-        <planeGeometry args={[1.5, 1.8]} />
-        <meshStandardMaterial color="#333" opacity={0} transparent />
+        <planeGeometry args={[2.2, 2.2]} />
+        <meshStandardMaterial color="#222" opacity={0} transparent />
       </mesh>
       {/* Texto de instrucciones */}
       <Text
         font={fontUrl}
-        fontSize={0.10}
+        fontSize={0.12}
         color="#fff"
         anchorX="center"
         anchorY="middle"
         maxWidth={1.3}
         position={[0, 0, 0.01]}
         outlineColor="#000"
-        outlineWidth={0.01}
+        outlineWidth={0.02}
       >
         {`Bienvenido a la Galería de Valentin Vidal\n\n- Usa WASD para moverte\n\n- Mouse para mirar\n\n- Usa tu celular para escanear la dirección en el QR para adquirir una pieza de arte.\n\n- Hecho en colaboración con Fran Sixto. fransixto.com.ar`}
       </Text>
     </group>
   );
+}
+
+function Vines({ position = [0, 2.5, 0], scale = [1, 1, 1], rotation = [0, 0, 0] }) {
+  const { scene } = useGLTF('/vines.glb');
+  const cloned = React.useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={cloned} position={position} scale={scale} rotation={rotation} />;
 }
 
 export default function Room() {
@@ -340,7 +346,14 @@ export default function Room() {
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
       <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
       {/* Cartel de instrucciones */}
-      <InstructionsSign position={[0, 2, 0]} scale={[3, 2, 1]} />
+      <InstructionsSign position={[.9, .0, 18.139]} scale={[0.4, .47, 1]} rotation={[-.27, -Math.PI / 5.3, -.17]}/>
+      {/* Plantas adicionales */}
+      <Plant model={2} position={[5, -1, 3.4]} scale={[1, 1, 1]} rotation={[0, Math.PI / 2, 0]} />
+      <Plant model={3} position={[-5.5, -1, 3.4]} scale={[1.2, 1.2, 1.2]} rotation={[0, Math.PI / 3, 0]} />
+      <Plant model={1} position={[3.9, -1, -3.4]} scale={[0.3, 0.3, 0.3]} rotation={[0, -Math.PI / 4, 0]} />
+      {/* Plantas colgantes (vines) */}
+      <Vines position={[-4.2, 2, 5]} scale={[1.2, 1.2, 1.2]} rotation={[0, 0, 0]} />
+      <Vines position={[-3.1, 2.2, 5]} scale={[1, 1, 1]} rotation={[0, 0, 0]} />
     </group>
   );
 }
@@ -354,3 +367,4 @@ useGLTF.preload('/plant-2.glb');
 useGLTF.preload('/plant-3.glb');
 useGLTF.preload('/plant-4.glb');
 useGLTF.preload('/board.glb');
+useGLTF.preload('/vines.glb');
