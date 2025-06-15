@@ -5,7 +5,6 @@ import {
   CyberpunkPlatform,
   Curtain,
   Cave,
-  Cloud,
   Plant,
   PortalVideo,
   Board,
@@ -253,7 +252,7 @@ export default function Room() {
       <Board position={[1, -0.1, 18]} scale={[6, 6, 6]} rotation={[0, Math.PI / 1.3, 0]} />
 
       {/* Plantas decorativas */}
-      <Plant model={1} position={[-5.5, -1, 0]} scale={[0.2, 0.2, 0.2]} />
+      
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
       <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
@@ -262,11 +261,6 @@ export default function Room() {
       {/* Plantas adicionales */}
       <Plant model={2} position={[5, -1, 3.4]} scale={[1, 1, 1]} rotation={[0, Math.PI / 2, 0]} />
       <Plant model={3} position={[-5.5, -1, 3.4]} scale={[1.2, 1.2, 1.2]} rotation={[0, Math.PI / 3, 0]} />
-      <Plant model={1} position={[3.9, -1, -3.4]} scale={[0.3, 0.3, 0.3]} rotation={[0, -Math.PI / 4, 0]} />
-      {/* Plantas colgantes (vines) */}
-      <Vines position={[-4.2, 2, 5]} scale={[1.2, 1.2, 1.2]} rotation={[0, 0, 0]} />
-      <Vines position={[-3.1, 2.2, 5]} scale={[1, 1, 1]} rotation={[0, 0, 0]} />
-      {/* Cabra gigante sobre el techo de la habitación 1 */}
       <Goat position={[1.5, 8, 0]} scale={[3.5, 3.5, 3.5]} rotation={[0, Math.PI / 7, 0]} />
       {/* Señaletica habitación 1 */}
       <Señaletica
@@ -274,7 +268,6 @@ export default function Room() {
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'PASILLO IMPOSIBLE', position: [5.9, 2.2, 12], rotation: [0, -Math.PI / 2, 0] },
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.5, 15.9], rotation: [0, Math.PI, 0] },
-          { numero: '4', titulo: 'Recepción', subtitulo: 'Reception', position: [3, 2.2, 2] },
         ]}
       />
       {/* Techo sobre la habitación 1 */}
@@ -286,12 +279,9 @@ export default function Room() {
 useGLTF.preload('/curtain.glb');
 useGLTF.preload('/cave.glb');
 useGLTF.preload('/cyberpunk-platform.glb');
-// useGLTF.preload('/cumulus-clouds.glb');
-useGLTF.preload('/plant-1.glb');
 useGLTF.preload('/plant-2.glb');
 useGLTF.preload('/plant-3.glb');
-useGLTF.preload('/plant-4.glb');
 useGLTF.preload('/board.glb');
-useGLTF.preload('/vines.glb');
+// useGLTF.preload('/vines.glb');
 useGLTF.preload('/goat.glb');
 useGLTF.preload('/roof-side.glb');
