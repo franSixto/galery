@@ -56,7 +56,7 @@ export default function ThreeGallery() {
       >
         <SkyDome />
 
-        <ambientLight intensity={0.1} color={"blue"} position={[0, 0, 0]} />
+        <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
         {/* Room1 Light/> */}
         <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
         {/* Room2 Light/> */}

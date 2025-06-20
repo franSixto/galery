@@ -306,7 +306,7 @@ export default function Room() {
         images={['/2.webp','/5.webp','/6.webp']} // otras obras
         direction={-1} // sentido inverso
       />
-       <Arch position={[29.1, -3.5, 13]} scale={[2.5, 2.5, 2.5]} rotation={[0, Math.PI/2, 0]} />
+       <Arch position={[29.1, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI/2, 0]} />
     </group>
   );
 }
