@@ -199,6 +199,19 @@ export default function Room() {
           metalness={0}
         />
       </mesh>
+      <mesh receiveShadow position={[5.9, -6, 6.5]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[1,10, 2]} />
+        <meshStandardMaterial
+          map={floorBase}
+          aoMap={floorAO}
+          displacementMap={floorHeight}
+          displacementScale={0.12}
+          normalMap={floorNormal}
+          roughnessMap={floorRough}
+          roughness={1}
+          metalness={0}
+        />
+      </mesh>
       <mesh receiveShadow position={[0, -1.1, 6.5]} rotation={[0, 0, 0]}>
         <boxGeometry args={[3, 0.2, 1]} />
         <meshStandardMaterial
@@ -248,34 +261,7 @@ export default function Room() {
           roughnessMap={woodRough}
           roughness={1}
         />
-      </mesh>
-
-      {/* Pasillo 3 */}
-      <mesh position={[24, -1.1, 13]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[12, 0.2, 8]} />
-        <meshStandardMaterial
-          map={woodBase}
-          aoMap={woodAO}
-          displacementMap={woodHeight}
-          displacementScale={0}
-          normalMap={woodNormal}
-          roughnessMap={woodRough}
-          roughness={1}
-        />
-      </mesh>
-      {/* Pasillo 3.1 */}
-      <mesh position={[12, -1.1, 13]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[12, 0.2, 3.5]} />
-        <meshStandardMaterial
-          map={woodBase}
-          aoMap={woodAO}
-          displacementMap={woodHeight}
-          displacementScale={0}
-          normalMap={woodNormal}
-          roughnessMap={woodRough}
-          roughness={1}
-        />
-      </mesh>
+      </mesh>        
       
       {/* Board grande y visible en la habitación principal */}
       <Board position={[1, -0.1, 18]} scale={[6, 6, 6]} rotation={[0, Math.PI / 1.3, 0]} />
@@ -285,6 +271,7 @@ export default function Room() {
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
       <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
+      <Plant model={4} position={[5.95, 0.2, 6]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0, 0]} />
       {/* Cartel de instrucciones */}
       <InstructionsSign position={[.9, .0, 18.139]} scale={[0.4, .47, 1]} rotation={[-.27, -Math.PI / 5.3, -.17]}/>
       {/* Plantas adicionales */}
@@ -295,14 +282,14 @@ export default function Room() {
       <Señaletica
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
-          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'PASILLO IMPOSIBLE', position: [5.9, 2.2, 12], rotation: [0, -Math.PI / 2, 0] },
-          { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.5, 15.9], rotation: [0, Math.PI, 0] },
+          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'PASILLO IMPOSIBLE', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0] },
         ]}
       />
       {/* Techo sobre la habitación 1 */}
       <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI/2 , 0]} />
       {/* Arch principal */}
-      <Arch position={[7.4, -1.1, 13]} scale={[2, 1.7, 2]} rotation={[0, Math.PI/2, 0]} color="black" />
+      <Arch position={[7.4, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI/2, 0]}  />
       {/* Cilindro galería separado */}
       <GalleryCylinder 
         position={[12.5, 1.2, 13]} 
@@ -312,15 +299,14 @@ export default function Room() {
         direction={1} // sentido normal
       />
       
-      <Arch position={[16.1, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI/2, 0]} color="red" />
       <GalleryCylinder 
-        position={[22, 1.2, 13]} 
+        position={[23.3, 1.2, 13]} 
         scale={[1.8, 1.8, 1.8]} 
         rotation={[0, Math.PI/2, 0]} 
         images={['/2.webp','/5.webp','/6.webp']} // otras obras
         direction={-1} // sentido inverso
       />
-       <Arch position={[26.1, -1.1, 13]} scale={[2, 1.7, 2]} rotation={[0, Math.PI/2, 0]} color="red" />
+       <Arch position={[29.1, -3.5, 13]} scale={[2.5, 2.5, 2.5]} rotation={[0, Math.PI/2, 0]} />
     </group>
   );
 }

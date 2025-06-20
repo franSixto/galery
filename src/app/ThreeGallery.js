@@ -62,8 +62,10 @@ export default function ThreeGallery() {
         {/* Room2 Light/> */}
         <pointLight position={[-4.3, 1, 13.1]} intensity={35} color="#ffffff" distance={10} />
         {/* Hall Light/> */}
-        <pointLight position={[19.3, 3, 14]} intensity={35} color="white" distance={15} />
-        <pointLight position={[8, 1, 13]} intensity={10} color="white" distance={9} />
+        <pointLight position={[27.3, 1, 13.2]} intensity={35} color="white" distance={5.6} />
+        <pointLight position={[23.3, 1, 13.2]} intensity={35} color="white" distance={5.6} />
+        <pointLight position={[14.5, 1, 13.2]} intensity={35} color="white" distance={5.6} />
+        <pointLight position={[8, 1, 13.2]} intensity={10} color="white" distance={9} />
         {/* Goat Light/> */}
         <pointLight position={[1, 8, 2]} intensity={15} color="red" distance={6} />
         <pointLight position={[-1, 8, 3]} intensity={15} color="blue" distance={16} />

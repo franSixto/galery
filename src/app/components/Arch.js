@@ -1,7 +1,7 @@
 import { useGLTF } from '@react-three/drei';
 import React, { useMemo } from 'react';
 
-export default function Arch({ position = [0, 0, 0], scale = [1, 1, 1], rotation = [0, 0, 0], color = '#ff6600' }) {
+export default function Arch({ position = [0, 0, 0], scale = [1, 1, 1], rotation = [0, 0, 0], color="black" }) {
   const { scene } = useGLTF('/arch.glb');
   const cloned = useMemo(() => {
     const c = scene.clone(true);
