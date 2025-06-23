@@ -319,6 +319,6 @@ useGLTF.preload('/plant-3.glb');
 useGLTF.preload('/board.glb');
 useGLTF.preload('/goat.glb');
 useGLTF.preload('/roof-side.glb');
-useGLTF.preload('/bridge.glb');
+// useGLTF.preload('/bridge.glb');
 useGLTF.preload('/arch.glb');
-useGLTF.preload('/gallery-cylinder.glb');
+// useGLTF.preload('/gallery-cylinder.glb');
