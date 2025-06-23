@@ -21,7 +21,7 @@ export default function GalleryCylinder({
     <group ref={cylinderGroup} position={position} scale={scale} rotation={rotation}>
       {textures.map((tex, i) => (
         <mesh key={i} rotation={[Math.PI/2, Math.PI, 0]}>
-          <cylinderGeometry args={[2.2, 2.2, 6, 64, 1, true, (i/textures.length)*Math.PI*2, (1/textures.length)*Math.PI*2]} />
+          <cylinderGeometry args={[2.2, 2.2, 6, 32, 1, true, (i/textures.length)*Math.PI*2, (1/textures.length)*Math.PI*2]} />
           <meshStandardMaterial map={tex} side={2} />
         </mesh>
       ))}

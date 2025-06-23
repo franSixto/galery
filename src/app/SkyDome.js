@@ -30,7 +30,7 @@ export default function SkyDome({ position = [0, 10, 0], scale = [-50, 50, 50] }
 
   return (
     <mesh ref={meshRef} scale={scale} position={position} onClick={handleClick}>
-      <sphereGeometry args={[1, 32, 32]} />
+      <sphereGeometry args={[1, 16, 16]} />
       <meshBasicMaterial map={skyTexture} side={THREE.BackSide} />
     </mesh>
   );

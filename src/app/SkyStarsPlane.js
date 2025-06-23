@@ -20,7 +20,7 @@ export default function SkyStarsPlane() {
   // Esfera gigante, mitad visible a 45 grados hacia el frente
   return (
     <mesh ref={meshRef} scale={[900, 900, 900]} position={[0, 0, 0]}>
-      <sphereGeometry args={[1, 10, 10]} />
+      <sphereGeometry args={[1, 4, 4]} />
       <meshBasicMaterial 
         map={texture} 
         side={THREE.BackSide} 

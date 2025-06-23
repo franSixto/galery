@@ -128,7 +128,6 @@ export default function Room() {
           opacity={0.95}
           metalness={1}
           envMapIntensity={0.1}
-        // receiveShadow
         />
       </mesh>
       {/* Zócalo Izquierda */}
@@ -328,6 +327,7 @@ export default function Room() {
         images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
         direction={-1} // sentido inverso
       />
+      <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
     </group>
   );
 }
