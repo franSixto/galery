@@ -13,7 +13,7 @@ const skyImages = [
   '9.webp',
 ];
 
-export default function SkyDome() {
+export default function SkyDome({ position = [0, 10, 0], scale = [-50, 50, 50] }) {
   const [index, setIndex] = useState(0);
   const skyTexture = useTexture(skyImages[index]);
   const meshRef = useRef();
@@ -29,7 +29,7 @@ export default function SkyDome() {
   }, []);
 
   return (
-    <mesh ref={meshRef} scale={[-50, 50, 50]} position={[0, 10, 0]} onClick={handleClick}>
+    <mesh ref={meshRef} scale={scale} position={position} onClick={handleClick}>
       <sphereGeometry args={[1, 32, 32]} />
       <meshBasicMaterial map={skyTexture} side={THREE.BackSide} />
     </mesh>

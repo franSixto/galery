@@ -91,8 +91,10 @@ export default function Room() {
       <CyberpunkPlatform position={[0, -1.9, 0]} scale={[3, 3, 3]} />
       {/* Plataforma ciberpunk duplicada debajo de la segunda sala */}
       <CyberpunkPlatform position={[0, -1.9, 13]} scale={[3, 3, 3]} />
+      <CyberpunkPlatform position={[0, -1.9, 26]} scale={[3, 3, 3]} rotation={[0,Math.PI / 2,0]} />
+      <CyberpunkPlatform position={[0, -1.9, 33]} scale={[3, 3, 3]} rotation={[0,0,0]} />
       {/* Plataforma ciberpunk duplicada espacio exterior */}
-      <CyberpunkPlatform position={[56, -1.9, 13]} scale={[3, 3, 3]} />
+      <CyberpunkPlatform position={[56, -1.9, 13]} scale={[3, 3, 3]} rotation={[0, -Math.PI / 2,0]}/>
       {/* Piso principal de madera */}
       <mesh receiveShadow position={[0, -1.1, 0]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 0.2, 8]} />
@@ -285,7 +287,8 @@ export default function Room() {
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
-          { numero: 'C', titulo: 'THE AUTHER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0] },
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0] },
         ]}
       />

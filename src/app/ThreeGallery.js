@@ -8,6 +8,8 @@ import ControlsWrapper from './ControlsWrapper';
 import SkyDome from './SkyDome';
 import CeilingGeneral from './CeilingGeneral';
 
+import SkyStarsPlane from './SkyStarsPlane';
+
 
 
 export default function ThreeGallery() {
@@ -54,7 +56,14 @@ export default function ThreeGallery() {
         camera={{ position: [0, 1.2, 22.8], fov: 60 }}
         onCreated={handleCanvasCreated}
       >
+        
+        <SkyStarsPlane />
         <SkyDome />
+        <SkyDome position={[100, 0, -100]} scale={[30, 30, 30]} />
+        <SkyDome position={[-120, 80, 200]} scale={[-40, 40, 40]} />
+        <SkyDome position={[0, -100, 300]} scale={[-160, 160, 160]} />
+        <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
+        <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
 
         <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
         {/* Room1 Light/> */}
@@ -62,8 +71,8 @@ export default function ThreeGallery() {
         {/* Room2 Light/> */}
         <pointLight position={[-4.3, 1, 13.1]} intensity={35} color="#ffffff" distance={10} />
         {/* Hall Light/> */}
-        <pointLight position={[54, -5, 13.2]} intensity={35} color="red" distance={10} />
-        <pointLight position={[54, 1, 13.2]} intensity={35} color="white" distance={6} />
+        <pointLight position={[123, 1, 13.2]} intensity={35} color="white" distance={20} />
+        <pointLight position={[42, 1, 13.2]} intensity={35} color="white" distance={6} />
         <pointLight position={[32, 1, 13.2]} intensity={35} color="white" distance={6} />
         <pointLight position={[22, 1, 13.2]} intensity={35} color="white" distance={6} />
         <pointLight position={[12.5, 1, 13.2]} intensity={35} color="white" distance={6} />
@@ -75,6 +84,11 @@ export default function ThreeGallery() {
         {/* Platform Light/> */}
         <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
         <pointLight position={[5, -4.5, 3]} intensity={55} color="green" distance={10} />
+        {/* Platform Space Light/> */}
+        <pointLight position={[58, -2, 12]} intensity={65} color="red" distance={14} />
+        <pointLight position={[59.7, 2.9, 18.3]} intensity={75} color="green" distance={2} />
+        <pointLight position={[54, 1, 13.2]} intensity={35} color="white" distance={16} />
+        <pointLight position={[6, -2, 31]} intensity={15} color="red" distance={4} />
         <Room />
         <Frames />
         <CeilingGeneral />
