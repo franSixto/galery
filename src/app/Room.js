@@ -56,7 +56,7 @@ export default function Room() {
 
   return (
     <group>
-      
+
       {/* Cueva con luz azul dedicada */}
       <group>
         <pointLight position={[0, 0.5, 23.8]} intensity={20} color="white" distance={3} />
@@ -91,6 +91,8 @@ export default function Room() {
       <CyberpunkPlatform position={[0, -1.9, 0]} scale={[3, 3, 3]} />
       {/* Plataforma ciberpunk duplicada debajo de la segunda sala */}
       <CyberpunkPlatform position={[0, -1.9, 13]} scale={[3, 3, 3]} />
+      {/* Plataforma ciberpunk duplicada espacio exterior */}
+      <CyberpunkPlatform position={[56, -1.9, 13]} scale={[3, 3, 3]} />
       {/* Piso principal de madera */}
       <mesh receiveShadow position={[0, -1.1, 0]} rotation={[0, 0, 0]}>
         <boxGeometry args={[12, 0.2, 8]} />
@@ -173,7 +175,7 @@ export default function Room() {
       </mesh>
       {/* Pasillo placas */}
       <mesh receiveShadow position={[0, 4.6, 21]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[12,2, 10]} />
+        <boxGeometry args={[12, 2, 10]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -187,7 +189,7 @@ export default function Room() {
       </mesh>
 
       <mesh receiveShadow position={[-5.9, -6, 6.5]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[1,10, 2]} />
+        <boxGeometry args={[1, 10, 2]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -200,7 +202,7 @@ export default function Room() {
         />
       </mesh>
       <mesh receiveShadow position={[5.9, -6, 6.5]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[1,10, 2]} />
+        <boxGeometry args={[1, 10, 2]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -261,19 +263,19 @@ export default function Room() {
           roughnessMap={woodRough}
           roughness={1}
         />
-      </mesh>        
-      
+      </mesh>
+
       {/* Board grande y visible en la habitación principal */}
       <Board position={[1, -0.1, 18]} scale={[6, 6, 6]} rotation={[0, Math.PI / 1.3, 0]} />
 
       {/* Plantas decorativas */}
-      
+
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
       <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
       <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
       <Plant model={4} position={[5.95, 0.2, 6]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0, 0]} />
       {/* Cartel de instrucciones */}
-      <InstructionsSign position={[.9, .0, 18.139]} scale={[0.4, .47, 1]} rotation={[-.27, -Math.PI / 5.3, -.17]}/>
+      <InstructionsSign position={[.9, .0, 18.139]} scale={[0.4, .47, 1]} rotation={[-.27, -Math.PI / 5.3, -.17]} />
       {/* Plantas adicionales */}
       <Plant model={2} position={[5, -1, 3.4]} scale={[1, 1, 1]} rotation={[0, Math.PI / 2, 0]} />
       <Plant model={3} position={[-5.5, -1, 3.4]} scale={[1.2, 1.2, 1.2]} rotation={[0, Math.PI / 3, 0]} />
@@ -282,31 +284,47 @@ export default function Room() {
       <Señaletica
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
-          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'PASILLO IMPOSIBLE', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
+          { numero: 'C', titulo: 'THE AUTHER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0] },
         ]}
       />
       {/* Techo sobre la habitación 1 */}
-      <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI/2 , 0]} />
+      <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI / 2, 0]} />
       {/* Arch principal */}
-      <Arch position={[7.4, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI/2, 0]}  />
+      <Arch position={[7.4, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI / 2, 0]} />
       {/* Cilindro galería separado */}
-      <GalleryCylinder 
-        position={[12.5, 1.2, 13]} 
-        scale={[1.8, 1.8, 1.8]} 
-        rotation={[0, Math.PI/2, 0]} 
-        images={['/1.webp','/3.webp','/4.webp']} // elige las obras
+      <GalleryCylinder
+        position={[12.5, 1.2, 13]}
+        scale={[1.8, 1.8, 1.8]}
+        rotation={[0, Math.PI / 2, 0]}
+        images={['/1.webp', '/3.webp', '/4.webp']} // elige las obras
         direction={1} // sentido normal
       />
-      
-      <GalleryCylinder 
-        position={[23.3, 1.2, 13]} 
-        scale={[1.8, 1.8, 1.8]} 
-        rotation={[0, Math.PI/2, 0]} 
-        images={['/2.webp','/5.webp','/6.webp']} // otras obras
+
+      <GalleryCylinder
+        position={[23.3, 1.2, 13]}
+        scale={[1.8, 1.8, 1.8]}
+        rotation={[0, Math.PI / 2, 0]}
+        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
         direction={-1} // sentido inverso
       />
-       <Arch position={[29.1, -2, 13]} scale={[2, 2, 2]} rotation={[0, Math.PI/2, 0]} />
+
+      <GalleryCylinder
+        position={[34.1, 1.2, 13]}
+        scale={[1.8, 1.8, 1.8]}
+        rotation={[0, Math.PI / 2, 0]}
+        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
+        direction={1} // sentido inverso
+      />
+
+      <GalleryCylinder
+        position={[44.9, 1.2, 13]}
+        scale={[1.8, 1.8, 1.8]}
+        rotation={[0, Math.PI / 2, 0]}
+        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
+        direction={-1} // sentido inverso
+      />
     </group>
   );
 }
@@ -319,6 +337,5 @@ useGLTF.preload('/plant-3.glb');
 useGLTF.preload('/board.glb');
 useGLTF.preload('/goat.glb');
 useGLTF.preload('/roof-side.glb');
-// useGLTF.preload('/bridge.glb');
 useGLTF.preload('/arch.glb');
-// useGLTF.preload('/gallery-cylinder.glb');
+

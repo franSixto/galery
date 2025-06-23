@@ -62,13 +62,16 @@ export default function ThreeGallery() {
         {/* Room2 Light/> */}
         <pointLight position={[-4.3, 1, 13.1]} intensity={35} color="#ffffff" distance={10} />
         {/* Hall Light/> */}
-        <pointLight position={[27.3, 1, 13.2]} intensity={35} color="white" distance={5.6} />
-        <pointLight position={[23.3, 1, 13.2]} intensity={35} color="white" distance={5.6} />
-        <pointLight position={[14.5, 1, 13.2]} intensity={35} color="white" distance={5.6} />
+        <pointLight position={[54, -5, 13.2]} intensity={35} color="red" distance={10} />
+        <pointLight position={[54, 1, 13.2]} intensity={35} color="white" distance={6} />
+        <pointLight position={[32, 1, 13.2]} intensity={35} color="white" distance={6} />
+        <pointLight position={[22, 1, 13.2]} intensity={35} color="white" distance={6} />
+        <pointLight position={[12.5, 1, 13.2]} intensity={35} color="white" distance={6} />
         <pointLight position={[8, 1, 13.2]} intensity={10} color="white" distance={9} />
         {/* Goat Light/> */}
-        <pointLight position={[1, 8, 2]} intensity={15} color="red" distance={6} />
-        <pointLight position={[-1, 8, 3]} intensity={15} color="blue" distance={16} />
+        <pointLight position={[4, 10, 2]} intensity={15} color="cyan" distance={6} />
+        <pointLight position={[1, 8, 2]} intensity={15} color="cyan" distance={6} />
+        <pointLight position={[-1, 8, 3]} intensity={15} color="white" distance={16} />
         {/* Platform Light/> */}
         <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
         <pointLight position={[5, -4.5, 3]} intensity={55} color="green" distance={10} />

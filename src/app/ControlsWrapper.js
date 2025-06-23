@@ -90,7 +90,7 @@ export default function ControlsWrapper() {
     // Pasillo2
     { minX: -1, maxX: 1, minZ: 14, maxZ: 24.5 },
     // PasilloLateral
-    { minX: -6 + offset, maxX: 50 - offset, minZ: 11, maxZ: 14.9 - offset },
+    { minX: -6 + offset, maxX: 120 - offset, minZ: 11, maxZ: 14.9 - offset },
   ];
 
   function isOnFloor(pos) {
