@@ -78,9 +78,10 @@ export default function ThreeGallery() {
         <pointLight position={[12.5, 1, 13.2]} intensity={35} color="white" distance={6} />
         <pointLight position={[8, 1, 13.2]} intensity={10} color="white" distance={9} />
         {/* Goat Light/> */}
-        <pointLight position={[4, 10, 2]} intensity={15} color="cyan" distance={6} />
-        <pointLight position={[1, 8, 2]} intensity={15} color="cyan" distance={6} />
-        <pointLight position={[-1, 8, 3]} intensity={15} color="white" distance={16} />
+        <pointLight position={[9, 14, -3]} intensity={90} color="red" distance={9} />
+         <pointLight position={[6.6, 6, -3]} intensity={100} color="red" distance={2} />
+         <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
+
         {/* Platform Light/> */}
         <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
         <pointLight position={[5, -4.5, 3]} intensity={55} color="green" distance={10} />

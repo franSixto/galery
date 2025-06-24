@@ -280,7 +280,7 @@ export default function Room() {
       {/* Plantas adicionales */}
       <Plant model={2} position={[5, -1, 3.4]} scale={[1, 1, 1]} rotation={[0, Math.PI / 2, 0]} />
       <Plant model={3} position={[-5.5, -1, 3.4]} scale={[1.2, 1.2, 1.2]} rotation={[0, Math.PI / 3, 0]} />
-      <Goat position={[1.5, 8, 0]} scale={[3.5, 3.5, 3.5]} rotation={[0, Math.PI / 7, 0]} />
+      <Goat position={[2, 12.5, 0]} scale={[6.5, 6.5, 6.5]} rotation={[0, Math.PI / 7, 0]} />
       {/* Señaletica habitación 1 */}
       <Señaletica
         señales={[

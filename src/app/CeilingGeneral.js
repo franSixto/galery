@@ -13,17 +13,43 @@ export default function CeilingGeneral() {
     tex.center.set(0, 0);
   });
   return (
-    <mesh position={[0, 2.9, 0]}>
-      <boxGeometry args={[14, 0.2, 10,]} />
-      <meshStandardMaterial
-        map={ceilingBase}
-        aoMap={ceilingAO}
-        displacementMap={ceilingHeight}
-        displacementScale={0}
-        normalMap={ceilingNormal}
-        roughnessMap={ceilingRough}
-        roughness={1}
-      />
-    </mesh>
+    <group>
+      <mesh position={[0, 2.9, 0]}>
+        <boxGeometry args={[14, 0.2, 10,]} />
+        <meshStandardMaterial
+          map={ceilingBase}
+          aoMap={ceilingAO}
+          displacementMap={ceilingHeight}
+          displacementScale={0}
+          normalMap={ceilingNormal}
+          roughnessMap={ceilingRough}
+          roughness={1}
+        />
+      </mesh>
+      <mesh position={[0, 3.2, 0]}>
+        <boxGeometry args={[14, 0.2, 10,]} />
+        <meshStandardMaterial
+          map={ceilingBase}
+          aoMap={ceilingAO}
+          displacementMap={ceilingHeight}
+          displacementScale={0}
+          normalMap={ceilingNormal}
+          roughnessMap={ceilingRough}
+          roughness={1}
+        />
+      </mesh>
+      <mesh position={[0, 3.5, 0]}>
+        <boxGeometry args={[14, 0.2, 10,]} />
+        <meshStandardMaterial
+          map={ceilingBase}
+          aoMap={ceilingAO}
+          displacementMap={ceilingHeight}
+          displacementScale={0}
+          normalMap={ceilingNormal}
+          roughnessMap={ceilingRough}
+          roughness={1}
+        />
+      </mesh>
+    </group>
   );
 }
