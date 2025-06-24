@@ -285,6 +285,8 @@ export default function Room() {
       <Señaletica
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8] },
+          { numero: '0', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-5.8, 2.4, 13.5], rotation: [0, Math.PI / 2, 0] },
+          { numero: '0', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-5.8, 2.4, 13.5], rotation: [0, Math.PI / 2, 0] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
           { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0] },
           { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0] },
@@ -328,6 +330,12 @@ export default function Room() {
         direction={-1} // sentido inverso
       />
       <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
+      {/* Arandela negra parada */}
+      <mesh position={[46, 1.3, 13.2]} rotation={[ Math.PI / 2, -0, Math.PI / 2]}>
+        <cylinderGeometry args={[6, 6, 1.9, 64, 1, false, 0, Math.PI * 2]} />
+        <meshStandardMaterial color="black" />
+      </mesh>
+       
     </group>
   );
 }
