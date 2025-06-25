@@ -52,7 +52,7 @@ export default function ThreeGallery() {
   return (
     <div ref={canvasRef} style={{ width: '100dvw', height: '100dvh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
       <Canvas
-        shadows
+        
         camera={{ position: [0, 1.2, 22.8], fov: 60 }}
         onCreated={handleCanvasCreated}
       >
@@ -65,31 +65,31 @@ export default function ThreeGallery() {
         <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
         <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
 
-        <ambientLight intensity={0.1} color={"white"} position={[0, 0, 0]} />
+        <ambientLight intensity={.3} color={"white"} position={[0, 0, 0]} />
+         
+         {/* Room1 Light/> */}
+        <pointLight position={[0, 2.5, 13]} intensity={65} color="#ffffff" distance={12} />
+        <pointLight position={[16, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
+        <pointLight position={[35, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
+        <pointLight position={[79, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
+        <pointLight position={[99, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
         {/* Room1 Light/> */}
         <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
         {/* Room2 Light/> */}
-        <pointLight position={[-4.3, 1, 13.1]} intensity={35} color="#ffffff" distance={10} />
+        
         {/* Hall Light/> */}
-        <pointLight position={[123, 1, 13.2]} intensity={35} color="white" distance={20} />
-        <pointLight position={[42, 1, 13.2]} intensity={35} color="white" distance={6} />
-        <pointLight position={[32, 1, 13.2]} intensity={35} color="white" distance={6} />
-        <pointLight position={[22, 1, 13.2]} intensity={35} color="white" distance={6} />
-        <pointLight position={[12.5, 1, 13.2]} intensity={35} color="white" distance={6} />
-        <pointLight position={[8, 1, 13.2]} intensity={10} color="white" distance={9} />
+        <pointLight position={[119, 1, 13.2]} intensity={40} color="white" distance={30} />
+        
         {/* Goat Light/> */}
-        <pointLight position={[9, 14, -3]} intensity={90} color="red" distance={9} />
-         <pointLight position={[6.6, 6, -3]} intensity={100} color="red" distance={2} />
+        <pointLight position={[9, 14, 0]} intensity={12} color="red" distance={10} />
+         <pointLight position={[6.6, 6, -3]} intensity={1} color="red" distance={1} />
          <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
 
         {/* Platform Light/> */}
         <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
-        <pointLight position={[5, -4.5, 3]} intensity={55} color="green" distance={10} />
+
         {/* Platform Space Light/> */}
-        <pointLight position={[58, -2, 12]} intensity={65} color="red" distance={14} />
-        <pointLight position={[59.7, 2.9, 18.3]} intensity={75} color="green" distance={2} />
-        <pointLight position={[54, 1, 13.2]} intensity={35} color="white" distance={16} />
-        <pointLight position={[6, -2, 31]} intensity={15} color="red" distance={4} />
+        
         <Room />
         <Frames />
         <CeilingGeneral />
