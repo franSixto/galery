@@ -1,5 +1,5 @@
 import { useTexture, Text } from '@react-three/drei';
-import React, { Suspense } from 'react';
+import React, { Suspense, useState } from 'react';
 
 // Lazy Frame para cargar texturas bajo demanda
 const LazyFrame = React.memo((props) => {
@@ -16,6 +16,8 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
   // QR generado dinámicamente
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=${encodeURIComponent(buyUrl)}`;
   const qrTexture = useTexture(qrUrl);
+  // Estado para opacidad de la imagen
+  const [opacity, setOpacity] = useState(1);
   return (
     <group>
       {/* Marco */}
@@ -24,9 +26,13 @@ function Frame({ url, width = 1.7, height = 1.7, frameColor = '#fff', name, pric
         <meshStandardMaterial color={frameColor} />
       </mesh>
       {/* Imagen */}
-      <mesh position={[0, 0, 0.05]}>
+      <mesh 
+        position={[0, 0, 0.05]}
+        onPointerOver={() => setOpacity(0.8)}
+        onPointerOut={() => setOpacity(1)}
+      >
         <planeGeometry args={[width, height]} />
-        <meshStandardMaterial map={texture} />
+        <meshStandardMaterial map={texture} transparent opacity={opacity} />
       </mesh>
       {/* QR alineado al centro a la derecha del cuadro */}
       {!hideQR && (
