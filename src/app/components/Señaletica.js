@@ -6,7 +6,7 @@ export default function Señaletica({ señales = [] }) {
   return (
     <group>
       {señales.map((s, i) => (
-        <group key={i} position={s.position} rotation={s.rotation}>
+        <group key={i} position={s.position} rotation={s.rotation} scale={s.scale}>
           <Text
             font={fontUrl}
             fontSize={0.7}
@@ -14,10 +14,8 @@ export default function Señaletica({ señales = [] }) {
             anchorX="right"
             anchorY="top"
             position={[-0.2, 0.5, 0]}
-            bevelEnabled
-            bevelSize={0.03}
-            bevelThickness={0.03}
-            depth={0.12}
+            
+            
             outlineColor="#000"
             outlineWidth={0.08}
           >
@@ -30,10 +28,6 @@ export default function Señaletica({ señales = [] }) {
             anchorX="left"
             anchorY="middle"
             position={[0, 0.2, 0]}
-            bevelEnabled
-            bevelSize={0.02}
-            bevelThickness={0.02}
-            depth={0.08}
             outlineColor="#000"
             outlineWidth={0.06}
           >
@@ -46,10 +40,6 @@ export default function Señaletica({ señales = [] }) {
             anchorX="left"
             anchorY="top"
             position={[0, -0, 0]}
-            bevelEnabled
-            bevelSize={0.01}
-            bevelThickness={0.01}
-            depth={0.04}
             outlineColor="#000"
             outlineWidth={0.03}
           >
