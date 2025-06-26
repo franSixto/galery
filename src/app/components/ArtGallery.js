@@ -1,0 +1,286 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+
+const artworks = [
+    { id: 1, src: '/1.webp', title: 'Artwork 1' },
+    { id: 2, src: '/2.webp', title: 'Artwork 2' },
+    { id: 3, src: '/3.webp', title: 'Artwork 3' },
+    { id: 4, src: '/4.webp', title: 'Artwork 4' },
+    { id: 5, src: '/5.webp', title: 'Artwork 5' },
+    { id: 6, src: '/6.webp', title: 'Artwork 6' },
+    { id: 7, src: '/7.webp', title: 'Artwork 7' },
+    { id: 8, src: '/8.webp', title: 'Artwork 8' },
+    { id: 9, src: '/9.webp', title: 'Artwork 9' },
+    { id: 10, src: '/10.webp', title: 'Artwork 10' },
+    { id: 11, src: '/11.webp', title: 'Artwork 11' },
+];
+
+const ArtworkCard = ({ src, title, onImageClick, index }) => (
+    <motion.div 
+        className="overflow-hidden rounded-xl shadow-lg cursor-pointer group relative"
+        onClick={() => onImageClick(src)}
+        whileHover={{ 
+            scale: 1.08, 
+            y: -12,
+            rotateY: 5,
+            rotateX: 5,
+            transition: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }
+        }}
+        whileTap={{ 
+            scale: 0.95,
+            transition: { duration: 0.1 }
+        }}
+        initial={{ 
+            opacity: 0, 
+            y: 60,
+            rotateX: 10,
+            filter: "blur(4px)"
+        }}
+        whileInView={{ 
+            opacity: 1, 
+            y: 0,
+            rotateX: 0,
+            filter: "blur(0px)",
+            transition: { 
+                delay: index * 0.1,
+                duration: 0.8,
+                ease: [0.25, 0.1, 0.25, 1]
+            }
+        }}
+        viewport={{ once: true, amount: 0.3 }}
+        style={{ transformStyle: "preserve-3d" }}
+    >
+        <motion.div
+            className="absolute inset-0 bg-gradient-to-t from-purple-500/20 to-transparent opacity-0 z-10 rounded-xl"
+            whileHover={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+        />
+        <motion.div
+            whileHover={{ scale: 1.1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+            <Image 
+                src={src} 
+                alt={title} 
+                width={500} 
+                height={500} 
+                className="object-cover w-full h-full transition-all duration-500 group-hover:brightness-110" 
+            />
+        </motion.div>
+        <motion.div
+            className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 z-20"
+            whileHover={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            transition={{ duration: 0.3 }}
+        >
+            <motion.h3 
+                className="text-white font-semibold text-lg"
+                initial={{ y: 10, opacity: 0 }}
+                whileHover={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.1, duration: 0.2 }}
+            >
+                {title}
+            </motion.h3>
+        </motion.div>
+    </motion.div>
+);
+
+export default function ArtGallery() {
+    const [selectedImage, setSelectedImage] = useState(null);
+
+    const openLightbox = (src) => setSelectedImage(src);
+    const closeLightbox = () => setSelectedImage(null);
+
+    const cardVariants = {
+        hidden: { 
+            opacity: 0, 
+            y: 80,
+            scale: 0.8,
+            filter: "blur(8px)"
+        },
+        visible: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            transition: {
+                duration: 0.8,
+                ease: [0.25, 0.1, 0.25, 1],
+                staggerChildren: 0.1,
+                delayChildren: 0.2
+            }
+        }
+    };
+
+    const headerVariants = {
+        hidden: { 
+            opacity: 0, 
+            y: 50,
+            scale: 0.9
+        },
+        visible: { 
+            opacity: 1, 
+            y: 0,
+            scale: 1,
+            transition: { 
+                duration: 1,
+                ease: [0.25, 0.1, 0.25, 1]
+            }
+        }
+    };
+
+    return (
+        <motion.section 
+            className="py-32 bg-black relative overflow-hidden"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+        >
+            {/* Fondo animado */}
+            <motion.div
+                className="absolute inset-0 opacity-5"
+                animate={{
+                    backgroundPosition: ["0% 0%", "100% 100%"],
+                }}
+                transition={{
+                    duration: 20,
+                    ease: "linear",
+                    repeat: Infinity,
+                    repeatType: "reverse"
+                }}
+                style={{
+                    backgroundImage: "radial-gradient(circle, #8b5cf6 1px, transparent 1px)",
+                    backgroundSize: "50px 50px"
+                }}
+            />
+            
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <motion.div 
+                    className="text-center mb-20"
+                    variants={headerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.8 }}
+                >
+                    <motion.h2 
+                        className="text-5xl font-bold text-white mb-6" 
+                        style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
+                        whileHover={{ 
+                            scale: 1.05,
+                            background: "linear-gradient(45deg, #ffffff, #a855f7, #6366f1)",
+                            backgroundClip: "text",
+                            WebkitBackgroundClip: "text",
+                            color: "transparent",
+                            transition: { duration: 0.3 }
+                        }}
+                    >
+                        Our Collection
+                    </motion.h2>
+                    <motion.p 
+                        className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3, duration: 0.6 }}
+                    >
+                        Textures used in the gallery, each with its own story and style. Explore our collection of three-dimensional works that will transport you to a world of creativity and art.
+                    </motion.p>
+                </motion.div>
+                
+                <motion.div 
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"
+                    variants={cardVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.1 }}
+                >
+                    {artworks.map((artwork, i) => (
+                        <ArtworkCard 
+                            key={artwork.id}
+                            src={artwork.src} 
+                            title={artwork.title}
+                            onImageClick={openLightbox}
+                            index={i}
+                        />
+                    ))}
+                </motion.div>
+            </div>
+
+            {selectedImage && (
+                <motion.div 
+                    className="fixed inset-0 bg-black bg-opacity-95 flex justify-center items-center z-50 backdrop-blur-sm"
+                    onClick={closeLightbox}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                >
+                    <motion.div 
+                        className="relative max-w-4xl max-h-full"
+                        onClick={(e) => e.stopPropagation()}
+                        initial={{ 
+                            scale: 0.5, 
+                            opacity: 0,
+                            rotateY: -15,
+                            filter: "blur(10px)"
+                        }}
+                        animate={{ 
+                            scale: 1, 
+                            opacity: 1,
+                            rotateY: 0,
+                            filter: "blur(0px)"
+                        }}
+                        exit={{ 
+                            scale: 0.8, 
+                            opacity: 0,
+                            filter: "blur(5px)"
+                        }}
+                        transition={{ 
+                            type: 'spring', 
+                            stiffness: 300, 
+                            damping: 30,
+                            duration: 0.6
+                        }}
+                        style={{ transformStyle: "preserve-3d" }}
+                    >
+                        <motion.div
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <Image 
+                                src={selectedImage} 
+                                alt="Artwork" 
+                                width={1200} 
+                                height={800} 
+                                className="object-contain max-h-[90vh] w-auto rounded-lg shadow-2xl" 
+                            />
+                        </motion.div>
+                        <motion.button 
+                            onClick={closeLightbox}
+                            className="absolute -top-4 -right-4 bg-white text-black rounded-full w-12 h-12 flex items-center justify-center text-2xl font-bold hover:bg-gray-200 transition-colors shadow-lg"
+                            aria-label="Close image"
+                            whileHover={{ 
+                                scale: 1.15, 
+                                rotate: 90,
+                                backgroundColor: "#ef4444",
+                                color: "#ffffff"
+                            }}
+                            whileTap={{ scale: 0.9 }}
+                            initial={{ scale: 0, rotate: -180 }}
+                            animate={{ 
+                                scale: 1, 
+                                rotate: 0,
+                                transition: { delay: 0.2, duration: 0.3 }
+                            }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            &times;
+                        </motion.button>
+                    </motion.div>
+                </motion.div>
+            )}
+        </motion.section>
+    );
+}
