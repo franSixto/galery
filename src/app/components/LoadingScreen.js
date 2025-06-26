@@ -8,12 +8,12 @@ export default function LoadingScreen({ onComplete }) {
   const [particles, setParticles] = useState([]);
 
   const stages = [
-    { text: 'Iniciando experiencia...', duration: 800 },
-    { text: 'Cargando texturas...', duration: 1200 },
-    { text: 'Cargando modelos 3D...', duration: 1000 },
-    { text: 'Construyendo geometrías...', duration: 800 },
-    { text: 'Optimizando rendimiento...', duration: 600 },
-    { text: '¡Experiencia lista!', duration: 400 }
+    { text: 'Igniting the cosmic journey...', duration: 800 },
+    { text: 'Weaving stardust into textures...', duration: 1200 },
+    { text: 'Summoning celestial 3D models...', duration: 1000 },
+    { text: 'Shaping galactic geometries...', duration: 800 },
+    { text: 'Harmonizing the universe...', duration: 600 },
+    { text: 'The portal is ready. Step in!', duration: 400 }
   ];
 
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function LoadingScreen({ onComplete }) {
         {/* Logo o título */}
         <div className="space-y-4">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            GALERÍA 3D
+            Oficina Artis<br/> Welcoms you
           </h2>
           <div className="w-16 h-1 bg-white mx-auto rounded-full"></div>
         </div>
@@ -118,7 +118,7 @@ export default function LoadingScreen({ onComplete }) {
         {/* Consejo */}
         <div className="pt-4">
           <p className="text-sm text-gray-500 italic">
-            {progress >= 100 ? '¡Preparando entorno...' : 'Consejo: Usa auriculares para una experiencia más inmersiva'}
+            {progress >= 100 ? 'Preparing the cosmic environment...' : 'Tip: Let your imagination guide you through the stars'}
           </p>
         </div>
       </div>
