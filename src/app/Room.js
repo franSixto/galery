@@ -13,7 +13,8 @@ import {
   Señaletica,
   RoofSide,
   Arch,
-  GalleryCylinder
+  GalleryCylinder,
+  SponsorshipBillboard
 } from './components';
 
 export default function Room() {
@@ -296,6 +297,23 @@ export default function Room() {
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0], scale: [1,1,1] },
         ]}
       />
+      
+      {/* Cartel de sponsorship principal - esquina derecha */}
+      <SponsorshipBillboard 
+        position={[145, 25, 13]} 
+        rotation={[0, -Math.PI / 2, 0]} 
+        scale={[3.5, 3.5, 3.5]} 
+      />
+
+      
+      {/* Cartel de sponsorship - fondo lejano */}
+      <SponsorshipBillboard 
+        position={[-20, 40, 0]} 
+        rotation={[1, Math.PI / 3,  -1]} 
+        scale={[3, 3, 3]} 
+      />
+
+     
       {/* Techo sobre la habitación 1 */}
       <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI / 2, 0]} />
       {/* Arch principal */}
