@@ -16,11 +16,14 @@ Este proyecto es una galería de arte 3D interactiva desarrollada con Next.js y 
 - Simulación de manos en primera persona que reaccionan al click derecho
 - Cielo estrellado inmersivo con múltiples capas
 
-### Optimización
-- Carga lazy de componentes 3D para mejor rendimiento
-- Suspense boundaries para carga progresiva
-- Optimización de texturas y geometrías
-- Configuración de GPU para alto rendimiento
+### Optimización y Carga
+- **Carga real de recursos**: Sistema que monitorea la carga real de texturas y modelos 3D
+- **Pre-carga inteligente**: Todos los recursos se cargan en segundo plano durante la pantalla de carga
+- **Progreso real**: La barra de progreso refleja el estado real de carga de los recursos
+- **Carga lazy de componentes** para mejor rendimiento inicial
+- **Suspense boundaries** para carga progresiva
+- **Configuración de GPU** optimizada para alto rendimiento
+- **Fallback system** para asegurar que la aplicación siempre termine de cargar
 
 ## 🎮 Controles
 

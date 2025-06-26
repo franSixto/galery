@@ -2,23 +2,16 @@
 
 import React, { useEffect, Suspense } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
+import Room from './Room';
+import Frames from './Frames';
+import ControlsWrapper from './ControlsWrapper';
+import SkyDome from './SkyDome';
+import CeilingGeneral from './CeilingGeneral';
+import SkyStarsPlane from './SkyStarsPlane';
 
-// Lazy imports para optimizar la carga inicial
-const Room = React.lazy(() => import('./Room'));
-const Frames = React.lazy(() => import('./Frames'));
-const ControlsWrapper = React.lazy(() => import('./ControlsWrapper'));
-const SkyDome = React.lazy(() => import('./SkyDome'));
-const CeilingGeneral = React.lazy(() => import('./CeilingGeneral'));
-const SkyStarsPlane = React.lazy(() => import('./SkyStarsPlane'));
-
-// Componente de fallback mientras cargan los elementos
+// Componente de fallback simplificado
 function SceneFallback() {
-  return (
-    <mesh>
-      <boxGeometry args={[1, 1, 1]} />
-      <meshBasicMaterial color="#333" />
-    </mesh>
-  );
+  return null; // No mostrar nada mientras carga
 }
 
 export default function ThreeGallery() {

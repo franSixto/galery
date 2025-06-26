@@ -4,57 +4,47 @@ import React, { useState, useEffect } from 'react';
 
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [loadingText, setLoadingText] = useState('Iniciando experiencia...');
+  const [stage, setStage] = useState('Iniciando experiencia...');
 
-  const loadingSteps = [
-    { text: 'Iniciando experiencia...', duration: 500 },
-    { text: 'Cargando texturas...', duration: 800 },
-    { text: 'Construyendo geometrías...', duration: 600 },
-    { text: 'Iluminando espacios...', duration: 700 },
-    { text: 'Preparando obras de arte...', duration: 900 },
-    { text: 'Optimizando rendimiento...', duration: 500 },
-    { text: '¡Casi listo!', duration: 400 }
+  const stages = [
+    { text: 'Iniciando experiencia...', duration: 800 },
+    { text: 'Cargando texturas...', duration: 1200 },
+    { text: 'Cargando modelos 3D...', duration: 1000 },
+    { text: 'Construyendo geometrías...', duration: 800 },
+    { text: 'Optimizando rendimiento...', duration: 600 },
+    { text: '¡Experiencia lista!', duration: 400 }
   ];
 
   useEffect(() => {
-    let currentStep = 0;
+    let currentStage = 0;
     let currentProgress = 0;
     
-    const updateProgress = () => {
-      if (currentStep < loadingSteps.length) {
-        const step = loadingSteps[currentStep];
-        setLoadingText(step.text);
-        
-        const stepProgress = 100 / loadingSteps.length;
-        const targetProgress = (currentStep + 1) * stepProgress;
-        
-        const progressInterval = setInterval(() => {
-          currentProgress += Math.random() * 3 + 1;
-          if (currentProgress >= targetProgress) {
-            currentProgress = targetProgress;
-            clearInterval(progressInterval);
-            currentStep++;
-            
-            if (currentStep < loadingSteps.length) {
-              setTimeout(updateProgress, 200);
-            } else {
-              setTimeout(() => {
-                setProgress(100);
-                setTimeout(onComplete, 500);
-              }, 300);
-            }
-          }
-          setProgress(Math.min(currentProgress, targetProgress));
-        }, 50);
-        
+    const runStage = () => {
+      if (currentStage >= stages.length) {
+        setProgress(100);
+        setTimeout(onComplete, 500);
+        return;
       }
+
+      const stageInfo = stages[currentStage];
+      setStage(stageInfo.text);
+      
+      const stepProgress = 100 / stages.length;
+      const targetProgress = (currentStage + 1) * stepProgress;
+      
+      const progressInterval = setInterval(() => {
+        currentProgress += Math.random() * 4 + 2;
+        if (currentProgress >= targetProgress) {
+          currentProgress = targetProgress;
+          clearInterval(progressInterval);
+          currentStage++;
+          setTimeout(runStage, 150);
+        }
+        setProgress(Math.min(currentProgress, targetProgress));
+      }, 50);
     };
 
-    const startDelay = setTimeout(updateProgress, 300);
-    
-    return () => {
-      clearTimeout(startDelay);
-    };
+    setTimeout(runStage, 300);
   }, [onComplete]);
 
   return (
@@ -103,8 +93,9 @@ export default function LoadingScreen({ onComplete }) {
         {/* Texto de estado */}
         <div className="space-y-2">
           <p className="text-lg text-gray-300 min-h-[1.5rem] transition-opacity duration-300">
-            {loadingText}
+            {stage}
           </p>
+          
           <div className="flex justify-center space-x-1">
             <div className="w-2 h-2 bg-gray-500 rounded-full animate-pulse" style={{ animationDelay: '0s' }}></div>
             <div className="w-2 h-2 bg-gray-500 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
@@ -115,7 +106,7 @@ export default function LoadingScreen({ onComplete }) {
         {/* Consejo */}
         <div className="pt-4">
           <p className="text-sm text-gray-500 italic">
-            Consejo: Usa auriculares para una experiencia más inmersiva
+            {progress >= 100 ? '¡Preparando entorno...' : 'Consejo: Usa auriculares para una experiencia más inmersiva'}
           </p>
         </div>
       </div>

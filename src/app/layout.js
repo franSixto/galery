@@ -16,7 +16,11 @@ export const metadata = {
   description: "Explora una galería virtual única donde el arte cobra vida. Navegación libre en espacios tridimensionales.",
   keywords: "galería, 3D, arte virtual, experiencia inmersiva, WebGL, Three.js",
   author: "Galería Virtual",
-  viewport: "width=device-width, initial-scale=1.0",
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1.0,
 };
 
 export default function RootLayout({ children }) {
