@@ -187,7 +187,7 @@ export default function IntroScreen({ onEnter }) {
                                     whileHover={{ y: -2 }}
                                     transition={{ duration: 0.2 }}
                                 >
-                                    ENTER THE GALLERY
+                                    ENTER THE 3D GALLERY
                                 </motion.span>
                                 <motion.div 
                                     className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 opacity-0"
