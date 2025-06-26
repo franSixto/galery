@@ -285,14 +285,14 @@ export default function Room() {
       <Señaletica
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8], scale: [1,1,1] },
-          { numero: '!', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-6, 4.4, 14.5], rotation: [0, Math.PI / 2, 0], scale: [2,2,2] },
+          // { numero: '!', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-6, 4.4, 14.5], rotation: [0, Math.PI / 2, 0], scale: [2,2,2] },
           // Temporalmente oculto - QR CODE
           // { numero: '<', titulo: 'QR CODE', subtitulo: ' QR Código', position: [-5.8, 1.47, 8.9], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
           // Temporalmente oculto - NAME AND PRICE
           // { numero: '<', titulo: 'NAME AND PRICE', subtitulo: 'Nombre y precio', position: [-5.8, -0.7, 14.5], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
-          { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0], scale: [1,1,1] },
+          { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0], scale: [1,1,1] },
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0], scale: [1,1,1] },
         ]}
       />
@@ -305,7 +305,7 @@ export default function Room() {
         position={[12.5, 1.2, 13]}
         scale={[1.8, 1.8, 1.8]}
         rotation={[0, Math.PI / 2, 0]}
-        images={['/1.webp', '/3.webp', '/4.webp']} // elige las obras
+        images={['/1.webp', '/2.webp', '/3.webp']} // elige las obras
         direction={1} // sentido normal
       />
 
@@ -313,7 +313,7 @@ export default function Room() {
         position={[23.3, 1.2, 13]}
         scale={[1.8, 1.8, 1.8]}
         rotation={[0, Math.PI / 2, 0]}
-        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
+        images={['/4.webp', '/5.webp', '/6.webp']} // otras obras
         direction={-1} // sentido inverso
       />
 
@@ -321,7 +321,7 @@ export default function Room() {
         position={[34.1, 1.2, 13]}
         scale={[1.8, 1.8, 1.8]}
         rotation={[0, Math.PI / 2, 0]}
-        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
+        images={['/7.webp', '/8.webp', '/9.webp']} // otras obras
         direction={1} // sentido inverso
       />
 
@@ -329,25 +329,32 @@ export default function Room() {
         position={[44.9, 1.2, 13]}
         scale={[1.8, 1.8, 1.8]}
         rotation={[0, Math.PI / 2, 0]}
-        images={['/2.webp', '/5.webp', '/6.webp']} // otras obras
+        images={['/10.webp', '/11.webp', '/1.webp']} // otras obras
         direction={-1} // sentido inverso
       />
       <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
-      {/* Arandela negra parada */}
-      <mesh position={[46, 1.3, 13.2]} rotation={[ Math.PI / 2, -0, Math.PI / 2]}>
-        <cylinderGeometry args={[6, 6, 1.9, 64, 1, false, 0, Math.PI * 2]} />
+      {/* Arandela negra parada - Torus */}
+      <mesh position={[46, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
+        <torusGeometry args={[5, 1, 16, 100]} />
+        <meshStandardMaterial color="white" />
+      </mesh>
+      <mesh position={[49, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
+        <torusGeometry args={[4.5, 0.5, 16, 100]} />
         <meshStandardMaterial color="black" />
       </mesh>
-        {/* Piso lateral de vidrio liviano
-      <mesh position={[57, -1.1, 13]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[100, 0.1, 4]} />
+      <mesh position={[50.2, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
+        <torusGeometry args={[4.25, 0.5, 16, 100]} />
+        <meshStandardMaterial color="white" />
+      </mesh>
+        
+      <mesh position={[100, -1.7, 13]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[80, 0.2, 4]} />
         <meshStandardMaterial
           color="red"
           transparent={true}
-          opacity={0.2}
-          
+          opacity={0.5}
         />
-      </mesh> */}
+      </mesh>
     </group>
   );
 }

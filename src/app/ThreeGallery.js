@@ -56,7 +56,7 @@ export default function ThreeGallery() {
       <Canvas
         camera={{ position: [0, 1.2, 22.8], fov: 60 }}
         onCreated={handleCanvasCreated}
-        gl={{ 
+        gl={{
           antialias: true,
           alpha: false,
           powerPreference: "high-performance"
@@ -65,33 +65,36 @@ export default function ThreeGallery() {
       >
         <Suspense fallback={<SceneFallback />}>
           <SkyStarsPlane />
-          
+
           <SkyDome />
           <SkyDome position={[100, 0, -100]} scale={[30, 30, 30]} />
           <SkyDome position={[-120, 80, 200]} scale={[-40, 40, 40]} />
           <SkyDome position={[0, -100, 300]} scale={[-160, 160, 160]} />
           <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
           <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
+          <SkyDome position={[100, 300, 0]} scale={[155, 155, 155]} />
+          <SkyDome position={[100, -200, 0]} scale={[105, 105, 105]} />
 
           <ambientLight intensity={.3} color={"white"} position={[0, 0, 0]} />
-           
-           {/* Room1 Light/> */}
+
+          {/* Room1 Light/> */}
           <pointLight position={[0, 2.5, 13]} intensity={65} color="#ffffff" distance={12} />
           <pointLight position={[16, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
           <pointLight position={[35, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
+          <pointLight position={[59, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
           <pointLight position={[79, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
           <pointLight position={[99, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
           {/* Room1 Light/> */}
           <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
           {/* Room2 Light/> */}
-          
+
           {/* Hall Light/> */}
           <pointLight position={[119, 1, 13.2]} intensity={40} color="white" distance={30} />
-          
+
           {/* Goat Light/> */}
           <pointLight position={[9, 14, 0]} intensity={12} color="red" distance={10} />
-           <pointLight position={[6.6, 6, -3]} intensity={1} color="red" distance={1} />
-           <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
+          <pointLight position={[6.6, 6, -3]} intensity={1} color="red" distance={1} />
+          <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
 
           {/* Platform Light/> */}
           <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
