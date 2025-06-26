@@ -49,6 +49,10 @@ const ControlIcon = ({ label, keys }) => (
 
 export default function IntroScreen({ onEnter }) {
     const [isVisible, setIsVisible] = useState(false);
+    const [backgroundImages] = useState([
+        '/1.webp', '/2.webp', '/3.webp', '/4.webp', '/5.webp', 
+        '/6.webp', '/7.webp', '/8.webp', '/9.webp', '/10.webp', '/11.webp'
+    ]);
 
     useEffect(() => {
         const timer = setTimeout(() => setIsVisible(true), 100);
@@ -70,7 +74,7 @@ export default function IntroScreen({ onEnter }) {
             scale: 1,
             transition: { 
                 duration: 1.2, 
-                ease: [0.25, 0.1, 0.25, 1],
+                ease: "easeOut",
                 staggerChildren: 0.15,
                 delayChildren: 0.1
             }
@@ -89,7 +93,7 @@ export default function IntroScreen({ onEnter }) {
             filter: "blur(0px)",
             transition: { 
                 duration: 0.8, 
-                ease: [0.25, 0.1, 0.25, 1]
+                ease: "easeOut"
             }
         }
     };
@@ -107,11 +111,23 @@ export default function IntroScreen({ onEnter }) {
 
     return (
         <div className={`min-h-screen bg-black transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-            {/* Fondo estrellado */}
-            <div 
-                className="fixed inset-0 bg-cover bg-center opacity-30 pointer-events-none"
-                style={{ backgroundImage: "url('/sky-stars.webp')" }}
-            ></div>
+            {/* Mosaico de imágenes de la galería como fondo */}
+            <div className="fixed inset-0 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 opacity-15 pointer-events-none">
+                {backgroundImages.map((img, index) => (
+                    <motion.div
+                        key={index}
+                        className="bg-cover bg-center"
+                        style={{ backgroundImage: `url('${img}')` }}
+                        initial={{ opacity: 0, scale: 1.1 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ 
+                            duration: 1.5, 
+                            delay: index * 0.1,
+                            ease: "easeOut" 
+                        }}
+                    />
+                ))}
+            </div>
             <div className="fixed inset-0 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none"></div>
 
             <div className="relative z-10 text-white">
@@ -163,7 +179,7 @@ export default function IntroScreen({ onEnter }) {
                                 animate={{ 
                                     scale: 1, 
                                     opacity: 1,
-                                    transition: { delay: 1, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }
+                                    transition: { delay: 1, duration: 0.5, ease: "easeOut" }
                                 }}
                             >
                                 <motion.span 
@@ -191,13 +207,31 @@ export default function IntroScreen({ onEnter }) {
 
                 {/* About Section */}
                 <motion.section 
-                    className="py-32 px-4 bg-black/30 backdrop-blur-sm"
+                    className="py-32 px-4 relative overflow-hidden"
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.3 }}
                     variants={sectionVariants}
                 >
-                    <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+                    {/* Fondo de imágenes de la galería */}
+                    <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-10">
+                        {backgroundImages.slice(0, 8).map((img, index) => (
+                            <motion.div
+                                key={index}
+                                className="bg-cover bg-center"
+                                style={{ backgroundImage: `url('${img}')` }}
+                                initial={{ opacity: 0, scale: 1.1 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ 
+                                    duration: 1.2, 
+                                    delay: index * 0.1,
+                                    ease: "easeOut" 
+                                }}
+                            />
+                        ))}
+                    </div>
+                    <div className="absolute inset-0 bg-black/40" />
+                    <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center relative z-10">
                         <motion.div className="space-y-6" variants={itemVariants}>
                             <motion.h2 
                                 className="text-5xl font-bold" 
@@ -265,11 +299,27 @@ export default function IntroScreen({ onEnter }) {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.3 }}
                     variants={sectionVariants}
-                    style={{
-                        background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)"
-                    }}
                 >
-                    {/* Elementos decorativos de fondo */}
+                    {/* Fondo de imágenes de la galería */}
+                    <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-12">
+                        {backgroundImages.slice(3, 11).map((img, index) => (
+                            <motion.div
+                                key={index}
+                                className="bg-cover bg-center"
+                                style={{ backgroundImage: `url('${img}')` }}
+                                initial={{ opacity: 0, scale: 1.1 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ 
+                                    duration: 1.2, 
+                                    delay: index * 0.1,
+                                    ease: "easeOut" 
+                                }}
+                            />
+                        ))}
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-purple-900/60 to-black/80" />
+                    
+                    {/* Elementos decorativos de partículas sutiles */}
                     <motion.div
                         className="absolute inset-0 opacity-10"
                         animate={{
@@ -282,8 +332,8 @@ export default function IntroScreen({ onEnter }) {
                             repeatType: "reverse"
                         }}
                         style={{
-                            backgroundImage: "radial-gradient(circle at 25% 25%, #fbbf24 1px, transparent 1px), radial-gradient(circle at 75% 75%, #8b5cf6 1px, transparent 1px)",
-                            backgroundSize: "60px 60px, 40px 40px"
+                            backgroundImage: "radial-gradient(circle, rgba(251, 191, 36, 0.3) 1px, transparent 1px)",
+                            backgroundSize: "60px 60px"
                         }}
                     />
                     
@@ -502,7 +552,7 @@ export default function IntroScreen({ onEnter }) {
                 >
                     <p className="text-gray-400 mb-6 text-lg">An experience created by:</p>
                     <div className="flex justify-center items-center space-x-8">
-                        <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline text-xl font-semibold hover:text-white transition-colors">
+                        <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline text-xl font-semibold hover:text-white transition-colors">
                             Valentin Vidal
                         </Link>
                         <span className="text-gray-600 text-xl">&</span>

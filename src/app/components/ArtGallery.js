@@ -21,14 +21,14 @@ const artworks = [
 const ArtworkCard = ({ src, title, onImageClick, index }) => (
     <motion.div 
         className="overflow-hidden rounded-xl shadow-lg cursor-pointer group relative"
-        onClick={() => onImageClick(src)}
+        onClick={() => onImageClick(src)}            
         whileHover={{ 
-            scale: 1.08, 
-            y: -12,
-            rotateY: 5,
-            rotateX: 5,
-            transition: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }
-        }}
+                scale: 1.08, 
+                y: -12,
+                rotateY: 5,
+                rotateX: 5,
+                transition: { duration: 0.4, ease: "easeOut" }
+            }}
         whileTap={{ 
             scale: 0.95,
             transition: { duration: 0.1 }
@@ -47,7 +47,7 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
             transition: { 
                 delay: index * 0.1,
                 duration: 0.8,
-                ease: [0.25, 0.1, 0.25, 1]
+                ease: "easeOut"
             }
         }}
         viewport={{ once: true, amount: 0.3 }}
@@ -59,6 +59,7 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
             transition={{ duration: 0.3 }}
         />
         <motion.div
+            className="w-100 h-75"
             whileHover={{ scale: 1.1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
         >
@@ -67,7 +68,8 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
                 alt={title} 
                 width={500} 
                 height={500} 
-                className="object-cover w-full h-full transition-all duration-500 group-hover:brightness-110" 
+                className="h-75 object-cover object-center transition-all duration-500 group-hover:brightness-110" 
+               
             />
         </motion.div>
         <motion.div
@@ -90,6 +92,10 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
 
 export default function ArtGallery() {
     const [selectedImage, setSelectedImage] = useState(null);
+    const [backgroundImages] = useState([
+        '/1.webp', '/2.webp', '/3.webp', '/4.webp', '/5.webp', 
+        '/6.webp', '/7.webp', '/8.webp', '/9.webp', '/10.webp', '/11.webp'
+    ]);
 
     const openLightbox = (src) => setSelectedImage(src);
     const closeLightbox = () => setSelectedImage(null);
@@ -108,7 +114,7 @@ export default function ArtGallery() {
             filter: "blur(0px)",
             transition: {
                 duration: 0.8,
-                ease: [0.25, 0.1, 0.25, 1],
+                ease: "easeOut",
                 staggerChildren: 0.1,
                 delayChildren: 0.2
             }
@@ -127,7 +133,7 @@ export default function ArtGallery() {
             scale: 1,
             transition: { 
                 duration: 1,
-                ease: [0.25, 0.1, 0.25, 1]
+                ease: "easeOut"
             }
         }
     };
@@ -139,7 +145,26 @@ export default function ArtGallery() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
         >
-            {/* Fondo animado */}
+            {/* Fondo de imágenes de la galería */}
+            <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 opacity-8">
+                {backgroundImages.map((img, index) => (
+                    <motion.div
+                        key={index}
+                        className="bg-cover bg-center"
+                        style={{ backgroundImage: `url('${img}')` }}
+                        initial={{ opacity: 0, scale: 1.1 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ 
+                            duration: 1.5, 
+                            delay: index * 0.1,
+                            ease: "easeOut" 
+                        }}
+                    />
+                ))}
+            </div>
+            <div className="absolute inset-0 bg-black/70" />
+            
+            {/* Efecto sutil de partículas */}
             <motion.div
                 className="absolute inset-0 opacity-5"
                 animate={{
@@ -152,7 +177,7 @@ export default function ArtGallery() {
                     repeatType: "reverse"
                 }}
                 style={{
-                    backgroundImage: "radial-gradient(circle, #8b5cf6 1px, transparent 1px)",
+                    backgroundImage: "radial-gradient(circle, rgba(139, 92, 246, 0.3) 1px, transparent 1px)",
                     backgroundSize: "50px 50px"
                 }}
             />
@@ -241,7 +266,8 @@ export default function ArtGallery() {
                             type: 'spring', 
                             stiffness: 300, 
                             damping: 30,
-                            duration: 0.6
+                            duration: 0.6,
+                            ease: "easeOut"
                         }}
                         style={{ transformStyle: "preserve-3d" }}
                     >

@@ -80,15 +80,15 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: fadeIn 0.8s ease-out;
 }
 
 .animate-slideUp {
-  animation: slideUp 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: slideUp 1s ease-out;
 }
 
 .animate-pulse-custom {
-  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse 3s ease-out infinite;
 }
 
 .animate-float {
@@ -109,12 +109,12 @@ body {
 /* Smooth transitions mejoradas para experiencia premium */
 * {
   transition: 
-    opacity 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
-    transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
-    filter 0.3s ease,
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease;
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out,
+    filter 0.3s ease-out,
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    color 0.3s ease-out;
 }
 
 /* Optimización de rendimiento mejorada */
