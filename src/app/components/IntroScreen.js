@@ -4,10 +4,25 @@ import React, { useState, useEffect } from 'react';
 
 export default function IntroScreen({ onEnter }) {
   const [isVisible, setIsVisible] = useState(false);
+  const [particles, setParticles] = useState([]);
 
   useEffect(() => {
     // Efecto de aparición gradual
     const timer = setTimeout(() => setIsVisible(true), 100);
+    
+    // Generar partículas solo en el cliente para evitar problemas de hidratación
+    const particleData = Array.from({ length: 25 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      opacity: Math.random() * 0.5 + 0.2,
+      delay: Math.random() * 3,
+      duration: 3 + Math.random() * 2,
+      extraDelay: Math.random() * 2
+    }));
+    
+    setParticles(particleData);
+    
     return () => clearTimeout(timer);
   }, []);
 
@@ -83,22 +98,24 @@ export default function IntroScreen({ onEnter }) {
         </div>
       </div>
 
-      {/* Efecto de partículas mejorado */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(25)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              opacity: Math.random() * 0.5 + 0.2,
-              animationDelay: `${Math.random() * 3}s`,
-              animation: `twinkle ${3 + Math.random() * 2}s infinite ${Math.random() * 2}s`
-            }}
-          ></div>
-        ))}
-      </div>
+      {/* Efecto de partículas mejorado - Solo renderizar en el cliente */}
+      {particles.length > 0 && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {particles.map((particle) => (
+            <div
+              key={particle.id}
+              className="absolute w-1 h-1 bg-white rounded-full"
+              style={{
+                left: `${particle.left}%`,
+                top: `${particle.top}%`,
+                opacity: particle.opacity,
+                animationDelay: `${particle.delay}s`,
+                animation: `twinkle ${particle.duration}s infinite ${particle.extraDelay}s`
+              }}
+            ></div>
+          ))}
+        </div>
+      )}
 
       {/* Gradiente de bordes */}
       <div className="absolute inset-0 pointer-events-none">

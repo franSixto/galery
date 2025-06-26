@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState('Iniciando experiencia...');
+  const [particles, setParticles] = useState([]);
 
   const stages = [
     { text: 'Iniciando experiencia...', duration: 800 },
@@ -16,6 +17,17 @@ export default function LoadingScreen({ onComplete }) {
   ];
 
   useEffect(() => {
+    // Generar partículas solo en el cliente
+    const particleData = Array.from({ length: 15 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      delay: Math.random() * 4,
+      extraDelay: Math.random() * 2
+    }));
+    
+    setParticles(particleData);
+
     let currentStage = 0;
     let currentProgress = 0;
     
@@ -111,21 +123,23 @@ export default function LoadingScreen({ onComplete }) {
         </div>
       </div>
 
-      {/* Efectos de fondo */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-blue-400 rounded-full opacity-20"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 4}s`,
-              animation: `float 4s infinite ease-in-out ${Math.random() * 2}s`
-            }}
-          ></div>
-        ))}
-      </div>
+      {/* Efectos de fondo - Solo renderizar en el cliente */}
+      {particles.length > 0 && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {particles.map((particle) => (
+            <div
+              key={particle.id}
+              className="absolute w-1 h-1 bg-blue-400 rounded-full opacity-20"
+              style={{
+                left: `${particle.left}%`,
+                top: `${particle.top}%`,
+                animationDelay: `${particle.delay}s`,
+                animation: `float 4s infinite ease-in-out ${particle.extraDelay}s`
+              }}
+            ></div>
+          ))}
+        </div>
+      )}
 
       <style jsx>{`
         @keyframes float {
