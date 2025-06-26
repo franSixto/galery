@@ -72,21 +72,6 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
                
             />
         </motion.div>
-        <motion.div
-            className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 z-20"
-            whileHover={{ opacity: 1, y: 0 }}
-            initial={{ y: 20 }}
-            transition={{ duration: 0.3 }}
-        >
-            <motion.h3 
-                className="text-white font-semibold text-lg"
-                initial={{ y: 10, opacity: 0 }}
-                whileHover={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.1, duration: 0.2 }}
-            >
-                {title}
-            </motion.h3>
-        </motion.div>
     </motion.div>
 );
 
