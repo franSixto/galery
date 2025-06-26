@@ -1,16 +1,38 @@
-# Galery 3D - Next.js + React Three Fiber
+# Galería 3D - Experiencia Inmersiva
 
-Este proyecto es una galería de arte 3D interactiva desarrollada con Next.js y React Three Fiber. Permite navegar en primera persona (FPS) por una sala virtual, visualizar imágenes en las paredes y experimentar una simulación de manos tipo FPS que reaccionan al click derecho del mouse (apuntar).
+Este proyecto es una galería de arte 3D interactiva desarrollada con Next.js y React Three Fiber. Permite navegar en primera persona por espacios virtuales únicos, visualizar obras de arte y experimentar un entorno inmersivo con carga optimizada y interfaz moderna.
 
-## Características principales
+## ✨ Características principales
 
-- Navegación en primera persona con controles tipo FPS (WASD + mouse).
-- Galería 3D con imágenes en las paredes (locales y desde Unsplash).
-- Simulación de manos en primera persona que reaccionan al click derecho (apuntar).
-- Cielo inmersivo y ambiente realista con luces y sombras.
-- Código modular y fácil de extender.
+### Interfaz de Usuario
+- **Pantalla de introducción** elegante con animaciones fluidas
+- **Sistema de carga progresiva** con indicadores visuales
+- **Experiencia optimizada** para carga rápida inicial
 
-## Instalación
+### Experiencia 3D
+- Navegación en primera persona con controles tipo FPS (WASD + mouse)
+- Galería 3D con imágenes y modelos 3D interactivos
+- Múltiples espacios: salas, cuevas, plataformas y ambientes únicos
+- Simulación de manos en primera persona que reaccionan al click derecho
+- Cielo estrellado inmersivo con múltiples capas
+
+### Optimización
+- Carga lazy de componentes 3D para mejor rendimiento
+- Suspense boundaries para carga progresiva
+- Optimización de texturas y geometrías
+- Configuración de GPU para alto rendimiento
+
+## 🎮 Controles
+
+| Tecla/Acción | Función |
+|--------------|---------|
+| `WASD` | Movimiento (adelante, atrás, izquierda, derecha) |
+| `Mouse` | Mirar alrededor |
+| `Shift` | Correr |
+| `ESC` | Liberar cursor |
+| `Click derecho` | Apuntar (simulación de manos) |
+
+## 🚀 Instalación
 
 1. Clona el repositorio:
 
