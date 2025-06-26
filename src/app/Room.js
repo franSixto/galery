@@ -286,8 +286,10 @@ export default function Room() {
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-5.1, 1, -3.8], scale: [1,1,1] },
           { numero: '!', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-6, 4.4, 14.5], rotation: [0, Math.PI / 2, 0], scale: [2,2,2] },
-          { numero: '<', titulo: 'QR CODE', subtitulo: ' QR Código', position: [-5.8, 1.47, 8.9], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
-          { numero: '<', titulo: 'NAME AND PRICE', subtitulo: 'Nombre y precio', position: [-5.8, -0.7, 14.5], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
+          // Temporalmente oculto - QR CODE
+          // { numero: '<', titulo: 'QR CODE', subtitulo: ' QR Código', position: [-5.8, 1.47, 8.9], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
+          // Temporalmente oculto - NAME AND PRICE
+          // { numero: '<', titulo: 'NAME AND PRICE', subtitulo: 'Nombre y precio', position: [-5.8, -0.7, 14.5], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0], scale: [1,1,1] },

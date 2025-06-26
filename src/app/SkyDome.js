@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import React, { useState, useRef } from 'react';
 
 const skyImages = [
+  '1.webp',
+  '2.webp',
   '3.webp',
   '4.webp',
   '5.webp',
@@ -11,6 +13,8 @@ const skyImages = [
   '7.webp',
   '8.webp',
   '9.webp',
+  '10.webp',
+  '11.webp',
 ];
 
 export default function SkyDome({ position = [0, 10, 0], scale = [-50, 50, 50] }) {
