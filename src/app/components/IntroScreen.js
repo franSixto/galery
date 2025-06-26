@@ -258,6 +258,240 @@ export default function IntroScreen({ onEnter }) {
                 {/* Gallery Section */}
                 <ArtGallery />
 
+                {/* Sponsors Section */}
+                <motion.section 
+                    className="py-32 px-4 relative overflow-hidden"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.3 }}
+                    variants={sectionVariants}
+                    style={{
+                        background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)"
+                    }}
+                >
+                    {/* Elementos decorativos de fondo */}
+                    <motion.div
+                        className="absolute inset-0 opacity-10"
+                        animate={{
+                            backgroundPosition: ["0% 0%", "100% 100%"],
+                        }}
+                        transition={{
+                            duration: 25,
+                            ease: "linear",
+                            repeat: Infinity,
+                            repeatType: "reverse"
+                        }}
+                        style={{
+                            backgroundImage: "radial-gradient(circle at 25% 25%, #fbbf24 1px, transparent 1px), radial-gradient(circle at 75% 75%, #8b5cf6 1px, transparent 1px)",
+                            backgroundSize: "60px 60px, 40px 40px"
+                        }}
+                    />
+                    
+                    <div className="max-w-6xl mx-auto relative z-10">
+                        <motion.div 
+                            className="text-center mb-16"
+                            variants={itemVariants}
+                        >
+                            <motion.div
+                                className="inline-flex items-center space-x-2 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-sm border border-yellow-500/30 rounded-full px-6 py-2 mb-8"
+                                whileHover={{ scale: 1.05, borderColor: "#fbbf24" }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <motion.span 
+                                    className="text-yellow-400 text-2xl"
+                                    animate={{ rotate: [0, 10, -10, 0] }}
+                                    transition={{ duration: 2, repeat: Infinity }}
+                                >
+                                    💎
+                                </motion.span>
+                                <span className="text-yellow-300 font-semibold">Partnership Opportunity</span>
+                            </motion.div>
+                            
+                            <motion.h2 
+                                className="text-5xl md:text-6xl font-bold text-white mb-6" 
+                                style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    background: "linear-gradient(45deg, #ffffff, #fbbf24, #f59e0b)",
+                                    backgroundClip: "text",
+                                    WebkitBackgroundClip: "text",
+                                    color: "transparent",
+                                    transition: { duration: 0.3 }
+                                }}
+                            >
+                                Become a Sponsor
+                            </motion.h2>
+                            
+                            <motion.p 
+                                className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
+                                variants={itemVariants}
+                            >
+                                Join us in revolutionizing digital art experiences. Support cutting-edge technology that merges art, architecture, and immersive web experiences.
+                            </motion.p>
+                        </motion.div>
+
+                        <div className="grid md:grid-cols-3 gap-8 mb-16">
+                            <motion.div 
+                                className="text-center p-8 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    scale: 1.05,
+                                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                                    borderColor: "rgba(251, 191, 36, 0.5)",
+                                    y: -10
+                                }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <motion.div 
+                                    className="text-4xl mb-4"
+                                    whileHover={{ scale: 1.2, rotate: 360 }}
+                                    transition={{ duration: 0.5 }}
+                                >
+                                    🚀
+                                </motion.div>
+                                <h3 className="text-xl font-bold text-white mb-2">Innovation</h3>
+                                <p className="text-gray-400">Next-generation 3D web experiences</p>
+                            </motion.div>
+
+                            <motion.div 
+                                className="text-center p-8 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    scale: 1.05,
+                                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                                    borderColor: "rgba(139, 92, 246, 0.5)",
+                                    y: -10
+                                }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <motion.div 
+                                    className="text-4xl mb-4"
+                                    whileHover={{ scale: 1.2, rotate: -360 }}
+                                    transition={{ duration: 0.5 }}
+                                >
+                                    🎨
+                                </motion.div>
+                                <h3 className="text-xl font-bold text-white mb-2">Art & Culture</h3>
+                                <p className="text-gray-400">Supporting digital art communities</p>
+                            </motion.div>
+
+                            <motion.div 
+                                className="text-center p-8 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    scale: 1.05,
+                                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                                    borderColor: "rgba(34, 197, 94, 0.5)",
+                                    y: -10
+                                }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <motion.div 
+                                    className="text-4xl mb-4"
+                                    whileHover={{ scale: 1.2, rotate: 360 }}
+                                    transition={{ duration: 0.5 }}
+                                >
+                                    🌐
+                                </motion.div>
+                                <h3 className="text-xl font-bold text-white mb-2">Global Reach</h3>
+                                <p className="text-gray-400">Worldwide audience and exposure</p>
+                            </motion.div>
+                        </div>
+
+                        <motion.div 
+                            className="text-center"
+                            variants={itemVariants}
+                        >
+                            <motion.p 
+                                className="text-lg text-gray-300 mb-8"
+                                variants={itemVariants}
+                            >
+                                Ready to be part of the future of digital art galleries?
+                            </motion.p>
+                            
+                            <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                                <motion.a
+                                    href="https://vidalherrerav.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group relative px-8 py-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold text-lg rounded-full overflow-hidden shadow-xl"
+                                    whileHover={{ 
+                                        scale: 1.08,
+                                        boxShadow: '0px 0px 30px rgba(251, 191, 36, 0.6)',
+                                        transition: { duration: 0.3 }
+                                    }}
+                                    whileTap={{ scale: 0.95 }}
+                                    variants={itemVariants}
+                                >
+                                    <motion.span 
+                                        className="relative z-10 flex items-center space-x-2"
+                                        whileHover={{ y: -2 }}
+                                        transition={{ duration: 0.2 }}
+                                    >
+                                        <span>Contact Valentin</span>
+                                        <motion.span
+                                            animate={{ x: [0, 5, 0] }}
+                                            transition={{ duration: 1.5, repeat: Infinity }}
+                                        >
+                                            →
+                                        </motion.span>
+                                    </motion.span>
+                                    <motion.div
+                                        className="absolute inset-0 bg-white"
+                                        initial={{ scale: 0, opacity: 0 }}
+                                        whileTap={{ scale: 1.5, opacity: 0.1 }}
+                                        transition={{ duration: 0.4 }}
+                                    />
+                                </motion.a>
+
+                                <motion.a
+                                    href="https://fransixto.com.ar/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-lg rounded-full overflow-hidden shadow-xl"
+                                    whileHover={{ 
+                                        scale: 1.08,
+                                        boxShadow: '0px 0px 30px rgba(139, 92, 246, 0.6)',
+                                        transition: { duration: 0.3 }
+                                    }}
+                                    whileTap={{ scale: 0.95 }}
+                                    variants={itemVariants}
+                                >
+                                    <motion.span 
+                                        className="relative z-10 flex items-center space-x-2"
+                                        whileHover={{ y: -2 }}
+                                        transition={{ duration: 0.2 }}
+                                    >
+                                        <span>Contact Fran</span>
+                                        <motion.span
+                                            animate={{ x: [0, 5, 0] }}
+                                            transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
+                                        >
+                                            →
+                                        </motion.span>
+                                    </motion.span>
+                                    <motion.div
+                                        className="absolute inset-0 bg-white"
+                                        initial={{ scale: 0, opacity: 0 }}
+                                        whileTap={{ scale: 1.5, opacity: 0.1 }}
+                                        transition={{ duration: 0.4 }}
+                                    />
+                                </motion.a>
+                            </div>
+                            
+                            <motion.p 
+                                className="text-sm text-gray-500 mt-6"
+                                variants={itemVariants}
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                transition={{ delay: 1, duration: 0.5 }}
+                            >
+                                Partnership opportunities • Brand visibility • Technical collaboration
+                            </motion.p>
+                        </motion.div>
+                    </div>
+                </motion.section>
+
                 {/* Creators Section */}
                 <motion.footer 
                     className="py-24 px-4 text-center"
