@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [stage, setStage] = useState('Iniciando experiencia...');
+  const [stage, setStage] = useState('Starting experience...');
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [backgroundImages] = useState([
@@ -14,12 +14,12 @@ export default function LoadingScreen({ onComplete }) {
   ]);
 
   const stages = [
-    { text: 'Cargando experiencia...', duration: 800 },
-    { text: 'Preparando galería...', duration: 1200 },
-    { text: 'Configurando espacio...', duration: 1000 },
-    { text: 'Últimos detalles...', duration: 800 },
-    { text: 'Casi listo...', duration: 600 },
-    { text: 'Bienvenido', duration: 400 }
+    { text: 'Loading experience...', duration: 800 },
+    { text: 'Preparing gallery...', duration: 1200 },
+    { text: 'Setting up space...', duration: 1000 },
+    { text: 'Final touches...', duration: 800 },
+    { text: 'Almost ready...', duration: 600 },
+    { text: 'Welcome', duration: 400 }
   ];
 
   useEffect(() => {

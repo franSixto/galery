@@ -55,6 +55,44 @@ Touch controls are automatically activated:
 4. Tap reset button to center camera
 5. Use fullscreen button for better experience
 
+## Recent Technical Improvements (v2.0)
+
+### 🔧 Camera Rotation Fixed
+**Problem Solved**: Eliminated erratic camera movement and gimbal lock issues
+
+**Technical Solution**:
+```javascript
+// Robust rotation using Euler angles + Quaternions
+const euler = new THREE.Euler(pitch, yaw, 0, 'YXZ');
+camera.quaternion.setFromEuler(euler);
+```
+
+**Benefits**:
+- ✅ Smooth camera rotation without jumps or flips
+- ✅ Natural touch controls (swipe up = look up)
+- ✅ Prevented gimbal lock with proper angle limits
+- ✅ Consistent behavior across all mobile devices
+
+### 🎯 Y-Axis Inversion Corrected
+**Problem Solved**: Inverted vertical camera movement (unintuitive)
+
+**Technical Solution**:
+```javascript
+// Natural touch behavior in MobileControls.js
+onLook({ x: deltaX, y: -deltaY }); // Inverted Y for natural control
+```
+
+**Benefits**:
+- ✅ Intuitive camera control (swipe up = look up)
+- ✅ Matches industry standard for mobile FPS controls
+- ✅ Improved user experience and reduced confusion
+
+### 🏗️ Architecture Improvements
+- **Separation of Concerns**: UI components outside R3F Canvas
+- **Handler Communication**: Props-based communication between UI and 3D logic
+- **Performance**: Optimized touch event handling with proper sensitivity
+- **Compatibility**: Fixed React Three Fiber integration issues
+
 ## Browser Compatibility
 - iOS Safari 12+
 - Chrome Mobile 80+

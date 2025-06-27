@@ -73,8 +73,8 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
         const normalizedX = (deltaX / maxDistance) * normalizedDistance;
         const normalizedY = (deltaY / maxDistance) * normalizedDistance;
         
-        setMovementVector({ x: normalizedX, y: -normalizedY });
-        onMovement({ x: normalizedX, y: -normalizedY });
+        setMovementVector({ x: normalizedX, y: normalizedY });
+        onMovement({ x: normalizedX, y: normalizedY });
     };
 
     const handleMovementMove = (e) => {
@@ -94,8 +94,8 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
         const normalizedX = (deltaX / maxDistance) * normalizedDistance;
         const normalizedY = (deltaY / maxDistance) * normalizedDistance;
         
-        setMovementVector({ x: normalizedX, y: -normalizedY });
-        onMovement({ x: normalizedX, y: -normalizedY });
+        setMovementVector({ x: normalizedX, y: normalizedY });
+        onMovement({ x: normalizedX, y: normalizedY });
     };
 
     const handleMovementEnd = (e) => {
@@ -120,9 +120,9 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
         const deltaX = touch.clientX - lastTouchPosition.current.x;
         const deltaY = touch.clientY - lastTouchPosition.current.y;
         
-        // Normalizar el movimiento con sensibilidad ajustada
-        const sensitivity = 0.003;
-        onLook({ x: deltaX * sensitivity, y: deltaY * sensitivity });
+        // Normalizar el movimiento con sensibilidad ajustada (invertir Y para que sea natural)
+        const sensitivity = 1; // Sensibilidad base, el control fino se hace en ControlsWrapper
+        onLook({ x: deltaX * sensitivity, y: -deltaY * sensitivity }); // Invertir deltaY para control natural
         
         lastTouchPosition.current = { x: touch.clientX, y: touch.clientY };
     };
@@ -234,23 +234,26 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
                 </div>
             </motion.div>
 
-            {/* Instrucciones y controles adicionales */}
+            {/* Controles superiores */}
             <motion.div
                 className="absolute top-8 left-1/2 transform -translate-x-1/2 pointer-events-auto flex flex-col items-center space-y-2"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.2 }}
             >
-                <div className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-full px-6 py-2">
-                    <p className="text-white/80 text-sm font-medium">
-                        Left: Move • Right: Look Around
-                    </p>
-                </div>
+                {/* Botón de volver a la página */}
+                <button
+                    onClick={() => window.location.href = '/'}
+                    className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-white/70 text-sm hover:text-white/90 transition-colors flex items-center space-x-2 cursor-pointer"
+                >
+                    <span>←</span>
+                    <span>Back to Home</span>
+                </button>
                 
                 {/* Botón de pantalla completa */}
                 <button
                     onClick={toggleFullscreen}
-                    className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1 text-white/60 text-xs hover:text-white/80 transition-colors"
+                    className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1 text-white/60 text-xs hover:text-white/80 transition-colors cursor-pointer"
                 >
                     📱 Fullscreen
                 </button>
@@ -264,9 +267,9 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
                 transition={{ duration: 0.3, delay: 0.3 }}
             >
                 <button
-                    className={`w-16 h-16 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center font-semibold text-xs transition-colors ${
+                    className={`w-16 h-16 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center font-semibold text-xs transition-colors cursor-pointer ${
                         isRunning 
-                            ? 'bg-blue-500/30 text-blue-200 border-blue-400/50' 
+                            ? 'bg-white/20 text-white border-white/40 shadow-[0_0_20px_rgba(255,255,255,0.3)]' 
                             : 'bg-white/10 text-white/70'
                     }`}
                     onTouchStart={(e) => {
@@ -281,7 +284,7 @@ const MobileControls = ({ onMovement, onLook, onSprint, onReset, isVisible = tru
                 </button>
                 
                 <button
-                    className="w-16 h-16 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white/70 font-semibold text-xl"
+                    className="w-16 h-16 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white/70 font-semibold text-xl cursor-pointer"
                     onTouchStart={(e) => {
                         e.preventDefault();
                         if (onReset) onReset();

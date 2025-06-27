@@ -70,6 +70,26 @@ export default function ThreeGallery() {
     setMobileHandlers(handlers);
   }, []);
 
+  // Efecto para manejar tecla ESC para volver al inicio
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Si presiona ESC y está en pointer lock, primero liberar el puntero
+      if (e.code === 'Escape' && isPointerLocked) {
+        document.exitPointerLock();
+        return;
+      }
+      // Si presiona ESC dos veces seguidas o Backspace, volver al inicio
+      if (e.code === 'Escape' || e.code === 'Backspace') {
+        window.location.href = '/';
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isPointerLocked]);
+
   return (
     <>
       <div ref={canvasRef} style={{ width: '100dvw', height: '100dvh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
@@ -126,6 +146,19 @@ export default function ThreeGallery() {
           </Suspense>
         </Canvas>
       </div>
+      
+      {/* Botón de volver para desktop */}
+      {!isMobileDevice && !isPointerLocked && (
+        <div className="fixed top-8 left-8 z-50 pointer-events-auto">
+          <button
+            onClick={() => window.location.href = '/'}
+            className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-white/70 text-sm hover:text-white/90 transition-colors flex items-center space-x-2 cursor-pointer"
+          >
+            <span>←</span>
+            <span>Back to Home</span>
+          </button>
+        </div>
+      )}
       
       {/* Controles móviles fuera del Canvas */}
       {isMobileDevice && mobileHandlers && (

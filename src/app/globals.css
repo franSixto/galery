@@ -79,6 +79,50 @@ body {
   }
 }
 
+/* Animación liquid glass - Efecto de cristal líquido */
+@keyframes liquidGlass {
+  0% { 
+    background-position: 0% 50%;
+    filter: blur(0px) brightness(1);
+  }
+  50% { 
+    background-position: 100% 50%;
+    filter: blur(1px) brightness(1.1);
+  }
+  100% { 
+    background-position: 0% 50%;
+    filter: blur(0px) brightness(1);
+  }
+}
+
+/* Animación de resplandor pulsante - Paleta liquid glass */
+@keyframes glowPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 30px rgba(255, 255, 255, 0.2),
+      0 0 60px rgba(255, 255, 255, 0.1),
+      0 0 90px rgba(255, 255, 255, 0.05);
+  }
+  50% { 
+    box-shadow: 
+      0 0 50px rgba(255, 255, 255, 0.4),
+      0 0 100px rgba(255, 255, 255, 0.2),
+      0 0 150px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animación de partículas flotantes */
+@keyframes floatParticles {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translateY(-20px) rotate(180deg); 
+    opacity: 0.8;
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.8s ease-out;
 }
@@ -104,6 +148,66 @@ body {
     transparent
   );
   background-size: 200% 100%;
+}
+
+/* Clase para efectos liquid glass */
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.liquid-glass:hover {
+  backdrop-filter: blur(30px);
+  border-color: rgba(255,255,255,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1);
+}
+
+.btn-espectacular {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 9999px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.btn-espectacular::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: inherit;
+  transition: width 0.4s ease, height 0.4s ease, top 0.4s ease, left 0.4s ease;
+  border-radius: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.btn-espectacular:hover::before {
+  width: 350%;
+  height: 350%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.btn-espectacular:hover {
+  animation: glowPulse 1.5s infinite alternate;
+  backdrop-filter: blur(30px);
+  border-color: rgba(255,255,255,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1);
 }
 
 /* Smooth transitions mejoradas para experiencia premium */

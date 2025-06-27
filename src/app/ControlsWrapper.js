@@ -60,11 +60,18 @@ export default function ControlsWrapper({ onMobileHandlers }) {
   };
 
   const handleMobileLook = (look) => {
-    cameraRotation.current.x += look.x;
-    cameraRotation.current.y += look.y;
+    // Ajustar sensibilidad
+    const sensitivity = 0.003;
     
-    // Limitar la rotación vertical para evitar que se voltee
-    cameraRotation.current.y = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cameraRotation.current.y));
+    // Yaw (rotación horizontal): rotación alrededor del eje Y
+    cameraRotation.current.x += look.x * sensitivity;
+    
+    // Pitch (rotación vertical): rotación alrededor del eje X
+    cameraRotation.current.y += look.y * sensitivity;
+    
+    // Limitar el pitch para evitar gimbal lock
+    const maxPitch = Math.PI / 2 - 0.1; // Pequeño margen para evitar el punto de gimbal lock
+    cameraRotation.current.y = Math.max(-maxPitch, Math.min(maxPitch, cameraRotation.current.y));
   };
 
   const handleMobileSprint = (isRunning) => {
@@ -171,10 +178,18 @@ export default function ControlsWrapper({ onMobileHandlers }) {
     if (!isLocked && !isMobileActive.current) return;
     const camera = state.camera;
 
-    // Aplicar rotación de cámara para móviles
+    // Aplicar rotación de cámara para móviles usando Euler angles
     if (isMobileDevice && isMobileActive.current) {
-      camera.rotation.x = cameraRotation.current.y;
-      camera.rotation.y = cameraRotation.current.x;
+      // Crear una rotación Euler con el orden correcto para evitar gimbal lock
+      const euler = new THREE.Euler(
+        cameraRotation.current.y, // pitch (arriba/abajo)
+        cameraRotation.current.x, // yaw (izquierda/derecha)
+        0, // roll (no lo usamos)
+        'YXZ' // Orden: Yaw, Pitch, Roll
+      );
+      
+      // Aplicar la rotación usando quaternion para evitar problemas de gimbal lock
+      camera.quaternion.setFromEuler(euler);
     }
 
     // Animación de agacharse/pararse con transición
@@ -198,9 +213,9 @@ export default function ControlsWrapper({ onMobileHandlers }) {
       if (move.current.left) direction.current.x -= 1;
       if (move.current.right) direction.current.x += 1;
     } else {
-      // Movimiento para móviles (joystick)
+      // Movimiento para móviles (joystick) - Y invertido para movimiento natural
       direction.current.x = mobileMovement.current.x;
-      direction.current.z = mobileMovement.current.y;
+      direction.current.z = -mobileMovement.current.y; // Invertir Y para que arriba = adelante
     }
     
     direction.current.normalize();

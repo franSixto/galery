@@ -17,11 +17,20 @@ const ControlIcon = ({ label, keys }) => (
             {keys.map((key, index) => (
                 <motion.span 
                     key={key} 
-                    className="font-mono bg-gray-800/50 backdrop-blur-sm border border-gray-700 px-3 py-1 rounded-md text-white font-semibold text-lg"
+                    className="font-mono text-white font-semibold text-lg"
+                    style={{
+                        background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))',
+                        backdropFilter: 'blur(15px)',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                        padding: '6px 12px',
+                        borderRadius: '6px',
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2), 0 2px 8px rgba(0,0,0,0.1)'
+                    }}
                     whileHover={{ 
                         scale: 1.1,
-                        backgroundColor: "rgba(147, 51, 234, 0.3)",
-                        borderColor: "#8b5cf6",
+                        backdropFilter: "blur(25px)",
+                        borderColor: "rgba(255, 255, 255, 0.4)",
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 16px rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.1)',
                         y: -2
                     }}
                     initial={{ opacity: 0, y: 20 }}
@@ -151,12 +160,13 @@ export default function IntroScreen({ onEnter }) {
                             animate="float"
                         >
                             <motion.h1 
-                                className="text-6xl md:text-8xl font-bold tracking-tighter bg-gradient-to-r from-white via-gray-300 to-purple-300 bg-clip-text text-transparent" 
+                                className="text-6xl md:text-8xl font-bold tracking-tighter text-white" 
                                 style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
                                 variants={itemVariants}
                                 whileHover={{ 
                                     scale: 1.05,
-                                    filter: "brightness(1.2)",
+                                    textShadow: "0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4)",
+                                    filter: "drop-shadow(0 0 20px rgba(255,255,255,0.3))",
                                     transition: { duration: 0.3 }
                                 }}
                             >
@@ -170,45 +180,161 @@ export default function IntroScreen({ onEnter }) {
                             A three-dimensional art gallery where each work is an immersive experience waiting to be discovered. 
                             {isMobileDevice ? " Optimized for touch controls." : " Navigate with keyboard and mouse."}
                         </motion.p>
-                        <motion.div className="pt-4" variants={itemVariants}>
+                        <motion.div className="pt-8" variants={itemVariants}>
                             <motion.button
                                 onClick={onEnter}
-                                className="group relative px-12 py-5 bg-white text-black font-bold text-lg rounded-full transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-white/50 shadow-2xl shadow-purple-500/20 overflow-hidden"
+                                className="group relative px-16 py-6 font-black text-xl rounded-full transition-all duration-500 focus:outline-none overflow-hidden cursor-pointer"
+                                style={{
+                                    background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05), rgba(0,0,0,0.1))',
+                                    backdropFilter: 'blur(20px)',
+                                    border: '1px solid rgba(255,255,255,0.2)',
+                                    boxShadow: `
+                                        0 8px 32px rgba(0,0,0,0.3),
+                                        inset 0 1px 0 rgba(255,255,255,0.2),
+                                        inset 0 -1px 0 rgba(0,0,0,0.1)
+                                    `
+                                }}
                                 whileHover={{ 
-                                    scale: 1.08, 
-                                    boxShadow: '0px 0px 40px rgba(192, 132, 252, 0.8)',
+                                    scale: 1.1,
+                                    backdropFilter: 'blur(30px)',
+                                    boxShadow: `
+                                        0 12px 48px rgba(0,0,0,0.4),
+                                        0 0 0 1px rgba(255,255,255,0.3),
+                                        inset 0 2px 0 rgba(255,255,255,0.3),
+                                        inset 0 -2px 0 rgba(0,0,0,0.2),
+                                        0 0 60px rgba(255,255,255,0.1)
+                                    `,
                                     transition: { duration: 0.3 }
                                 }}
                                 whileTap={{ 
                                     scale: 0.95,
                                     transition: { duration: 0.1 }
                                 }}
-                                initial={{ scale: 0.9, opacity: 0 }}
+                                initial={{ scale: 0.8, opacity: 0, y: 50 }}
                                 animate={{ 
                                     scale: 1, 
                                     opacity: 1,
-                                    transition: { delay: 1, duration: 0.5, ease: "easeOut" }
+                                    y: 0,
+                                    transition: { 
+                                        delay: 1.2, 
+                                        duration: 0.8, 
+                                        ease: "easeOut",
+                                        type: "spring",
+                                        stiffness: 100
+                                    }
                                 }}
                             >
+                                {/* Líneas geométricas que se desvanecen */}
+                                <div className="absolute inset-0 overflow-hidden rounded-full">
+                                    {[...Array(6)].map((_, i) => (
+                                        <motion.div
+                                            key={i}
+                                            className="absolute bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                                            style={{
+                                                width: '100%',
+                                                height: '1px',
+                                                top: `${20 + i * 15}%`,
+                                                left: 0,
+                                            }}
+                                            initial={{ 
+                                                scaleX: 0,
+                                                opacity: 0
+                                            }}
+                                            animate={{
+                                                scaleX: [0, 1, 0],
+                                                opacity: [0, 0.6, 0],
+                                            }}
+                                            transition={{
+                                                duration: 3 + i * 0.5,
+                                                repeat: Infinity,
+                                                ease: "easeInOut",
+                                                delay: i * 0.4
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+
+                                {/* Resplandor central animado */}
+                                <motion.div 
+                                    className="absolute inset-0 rounded-full opacity-30"
+                                    style={{
+                                        background: 'radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%)'
+                                    }}
+                                    animate={{
+                                        scale: [1, 1.2, 1],
+                                        opacity: [0.2, 0.4, 0.2],
+                                    }}
+                                    transition={{
+                                        duration: 2,
+                                        repeat: Infinity,
+                                        ease: "easeInOut"
+                                    }}
+                                />
+
+                                {/* Ondas expansivas */}
+                                <motion.div 
+                                    className="absolute inset-0 rounded-full border-2 border-white/30"
+                                    animate={{
+                                        scale: [1, 1.5, 1],
+                                        opacity: [0.6, 0, 0.6],
+                                    }}
+                                    transition={{
+                                        duration: 1.5,
+                                        repeat: Infinity,
+                                        ease: "easeOut"
+                                    }}
+                                />
+
+                                {/* Texto principal con efectos */}
                                 <motion.span 
-                                    className="relative z-10"
-                                    whileHover={{ y: -2 }}
+                                    className="relative z-20 text-white font-black drop-shadow-lg"
+                                    style={{
+                                        textShadow: '0 0 20px rgba(255,255,255,0.3)',
+                                        fontFamily: "'Pixelify Sans', sans-serif"
+                                    }}
+                                    whileHover={{ 
+                                        y: -3,
+                                        textShadow: '0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4)'
+                                    }}
                                     transition={{ duration: 0.2 }}
                                 >
-                                    {isMobileDevice ? "ENTER THE 3D GALLERY" : "ENTER THE 3D GALLERY"}
+                                    ENTER THE 3D GALLERY
                                 </motion.span>
+
+                                {/* Gradiente hover overlay */}
                                 <motion.div 
-                                    className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 opacity-0"
-                                    whileHover={{ opacity: 0.3 }}
+                                    className="absolute inset-0 rounded-full opacity-0"
+                                    style={{
+                                        background: 'linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05), rgba(0,0,0,0.1))'
+                                    }}
+                                    whileHover={{ opacity: 1 }}
                                     transition={{ duration: 0.3 }}
-                                ></motion.div>
+                                />
+
+                                {/* Efecto de click/ripple */}
                                 <motion.div
                                     className="absolute inset-0 rounded-full bg-white"
                                     initial={{ scale: 0, opacity: 0 }}
-                                    whileTap={{ scale: 1.5, opacity: 0.1 }}
-                                    transition={{ duration: 0.4 }}
+                                    whileTap={{ 
+                                        scale: 1.8, 
+                                        opacity: [0, 0.3, 0],
+                                        transition: { duration: 0.6 }
+                                    }}
                                 />
                             </motion.button>
+
+                            {/* Texto descriptivo animado debajo del botón */}
+                            <motion.p
+                                className="mt-6 text-gray-300 text-sm font-medium"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ 
+                                    opacity: 1, 
+                                    y: 0,
+                                    transition: { delay: 1.8, duration: 0.5 }
+                                }}
+                            >
+                                🎨 Immerse yourself in interactive 3D art • Click to begin your journey
+                            </motion.p>
                         </motion.div>
                     </motion.div>
                 </motion.section>
@@ -247,7 +373,7 @@ export default function IntroScreen({ onEnter }) {
                                 variants={itemVariants}
                                 whileHover={{ 
                                     scale: 1.02,
-                                    color: "#a855f7",
+                                    color: "#dc2626",
                                     transition: { duration: 0.3 }
                                 }}
                             >
@@ -316,7 +442,7 @@ export default function IntroScreen({ onEnter }) {
                                             <div className="flex flex-col items-center space-y-2">
                                                 <motion.div 
                                                     className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
-                                                    whileHover={{ scale: 1.1, borderColor: "#8b5cf6" }}
+                                                    whileHover={{ scale: 1.1, borderColor: "#dc2626" }}
                                                 >
                                                     <span className="text-2xl">👆</span>
                                                 </motion.div>
@@ -326,7 +452,7 @@ export default function IntroScreen({ onEnter }) {
                                             <div className="flex flex-col items-center space-y-2">
                                                 <motion.div 
                                                     className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
-                                                    whileHover={{ scale: 1.1, borderColor: "#8b5cf6" }}
+                                                    whileHover={{ scale: 1.1, borderColor: "#1e3a8a" }}
                                                 >
                                                     <span className="text-2xl">👀</span>
                                                 </motion.div>
@@ -376,7 +502,7 @@ export default function IntroScreen({ onEnter }) {
                             />
                         ))}
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-purple-900/60 to-black/80" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-gray-800/60 to-black/80" />
                     
                     {/* Elementos decorativos de partículas sutiles */}
                     <motion.div
@@ -402,31 +528,39 @@ export default function IntroScreen({ onEnter }) {
                             variants={itemVariants}
                         >
                             <motion.div
-                                className="inline-flex items-center space-x-2 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-sm border border-yellow-500/30 rounded-full px-6 py-2 mb-8"
-                                whileHover={{ scale: 1.05, borderColor: "#fbbf24" }}
+                                className="inline-flex items-center space-x-2 backdrop-blur-md border border-white/20 rounded-full px-6 py-2 mb-8"
+                                style={{
+                                    background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))',
+                                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 16px rgba(0,0,0,0.1)'
+                                }}
+                                whileHover={{ 
+                                    scale: 1.05, 
+                                    borderColor: "rgba(255,255,255,0.4)",
+                                    backdropFilter: "blur(20px)",
+                                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 32px rgba(0,0,0,0.2)'
+                                }}
                                 transition={{ duration: 0.3 }}
                             >
                                 <motion.span 
-                                    className="text-yellow-400 text-2xl"
+                                    className="text-white text-2xl"
                                     animate={{ rotate: [0, 10, -10, 0] }}
                                     transition={{ duration: 2, repeat: Infinity }}
                                 >
                                     💎
                                 </motion.span>
-                                <span className="text-yellow-300 font-semibold">Partnership Opportunity</span>
+                                <span className="text-white font-semibold">Partnership Opportunity</span>
                             </motion.div>
                             
                             <motion.h2 
                                 className="text-5xl md:text-6xl font-bold text-white mb-6" 
                                 style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
-                                variants={itemVariants}
-                                whileHover={{ 
-                                    background: "linear-gradient(45deg, #ffffff, #fbbf24, #f59e0b)",
-                                    backgroundClip: "text",
-                                    WebkitBackgroundClip: "text",
-                                    color: "transparent",
-                                    transition: { duration: 0.3 }
-                                }}
+                                variants={itemVariants}                                    whileHover={{ 
+                                        background: "linear-gradient(45deg, #d4af37, #faf7f2, #1e3a8a)",
+                                        backgroundClip: "text",
+                                        WebkitBackgroundClip: "text",
+                                        color: "transparent",
+                                        transition: { duration: 0.3 }
+                                    }}
                             >
                                 Become a Sponsor
                             </motion.h2>
@@ -464,13 +598,12 @@ export default function IntroScreen({ onEnter }) {
 
                             <motion.div 
                                 className="text-center p-8 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
-                                variants={itemVariants}
-                                whileHover={{ 
-                                    scale: 1.05,
-                                    backgroundColor: "rgba(255, 255, 255, 0.1)",
-                                    borderColor: "rgba(139, 92, 246, 0.5)",
-                                    y: -10
-                                }}
+                                variants={itemVariants}                            whileHover={{ 
+                                scale: 1.05,
+                                backgroundColor: "rgba(255, 255, 255, 0.1)",
+                                borderColor: "rgba(212, 175, 55, 0.5)",
+                                y: -10
+                            }}
                                 transition={{ duration: 0.3 }}
                             >
                                 <motion.div 
@@ -523,10 +656,18 @@ export default function IntroScreen({ onEnter }) {
                                     href="https://vidalherrerav.com/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group relative px-8 py-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold text-lg rounded-full overflow-hidden shadow-xl"
+                                    className="group relative px-8 py-4 font-bold text-lg rounded-full overflow-hidden text-white"
+                                    style={{
+                                        background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06))',
+                                        backdropFilter: 'blur(20px)',
+                                        border: '1px solid rgba(255,255,255,0.25)',
+                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(0,0,0,0.1)'
+                                    }}
                                     whileHover={{ 
                                         scale: 1.08,
-                                        boxShadow: '0px 0px 30px rgba(251, 191, 36, 0.6)',
+                                        backdropFilter: 'blur(30px)',
+                                        borderColor: 'rgba(255,255,255,0.4)',
+                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1)',
                                         transition: { duration: 0.3 }
                                     }}
                                     whileTap={{ scale: 0.95 }}
@@ -557,10 +698,18 @@ export default function IntroScreen({ onEnter }) {
                                     href="https://fransixto.com.ar/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-lg rounded-full overflow-hidden shadow-xl"
+                                    className="group relative px-8 py-4 font-bold text-lg rounded-full overflow-hidden text-white"
+                                    style={{
+                                        background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06))',
+                                        backdropFilter: 'blur(20px)',
+                                        border: '1px solid rgba(255,255,255,0.25)',
+                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(0,0,0,0.1)'
+                                    }}
                                     whileHover={{ 
                                         scale: 1.08,
-                                        boxShadow: '0px 0px 30px rgba(139, 92, 246, 0.6)',
+                                        backdropFilter: 'blur(30px)',
+                                        borderColor: 'rgba(255,255,255,0.4)',
+                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1)',
                                         transition: { duration: 0.3 }
                                     }}
                                     whileTap={{ scale: 0.95 }}
@@ -611,11 +760,11 @@ export default function IntroScreen({ onEnter }) {
                 >
                     <p className="text-gray-400 mb-6 text-lg">An experience created by:</p>
                     <div className="flex justify-center items-center space-x-8">
-                        <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline text-xl font-semibold hover:text-white transition-colors">
+                        <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
                             Valentin Vidal
                         </Link>
                         <span className="text-gray-600 text-xl">&</span>
-                        <Link href="https://fransixto.com.ar/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline text-xl font-semibold hover:text-white transition-colors">
+                        <Link href="https://fransixto.com.ar/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
                             Fran Sixto
                         </Link>
                     </div>

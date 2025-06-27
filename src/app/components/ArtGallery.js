@@ -54,10 +54,26 @@ const ArtworkCard = ({ src, title, onImageClick, index }) => (
         style={{ transformStyle: "preserve-3d" }}
     >
         <motion.div
-            className="absolute inset-0 bg-gradient-to-t from-purple-500/20 to-transparent opacity-0 z-10 rounded-xl"
-            whileHover={{ opacity: 1 }}
+            className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/10 opacity-0 z-10 rounded-xl backdrop-blur-sm flex items-center justify-center"
+            whileHover={{ 
+                opacity: 1,
+                backdropFilter: "blur(8px)"
+            }}
             transition={{ duration: 0.3 }}
-        />
+        >
+            <motion.span 
+                className="text-white font-semibold text-lg tracking-wide"
+                style={{
+                    textShadow: '0 2px 8px rgba(0,0,0,0.8)',
+                    fontFamily: "'Pixelify Sans', sans-serif"
+                }}
+                initial={{ opacity: 0, y: 10 }}
+                whileHover={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.2 }}
+            >
+                OPEN IN LIGHTBOX
+            </motion.span>
+        </motion.div>
         <motion.div
             className="w-100 h-75"
             whileHover={{ scale: 1.1 }}
@@ -162,7 +178,7 @@ export default function ArtGallery() {
                     repeatType: "reverse"
                 }}
                 style={{
-                    backgroundImage: "radial-gradient(circle, rgba(139, 92, 246, 0.3) 1px, transparent 1px)",
+                    backgroundImage: "radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px)",
                     backgroundSize: "50px 50px"
                 }}
             />
@@ -180,10 +196,8 @@ export default function ArtGallery() {
                         style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
                         whileHover={{ 
                             scale: 1.05,
-                            background: "linear-gradient(45deg, #ffffff, #a855f7, #6366f1)",
-                            backgroundClip: "text",
-                            WebkitBackgroundClip: "text",
-                            color: "transparent",
+                            textShadow: "0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4)",
+                            filter: "drop-shadow(0 0 20px rgba(255,255,255,0.2))",
                             transition: { duration: 0.3 }
                         }}
                     >
@@ -270,13 +284,19 @@ export default function ArtGallery() {
                         </motion.div>
                         <motion.button 
                             onClick={closeLightbox}
-                            className="absolute -top-4 -right-4 bg-white text-black rounded-full w-12 h-12 flex items-center justify-center text-2xl font-bold hover:bg-gray-200 transition-colors shadow-lg"
+                            className="absolute -top-4 -right-4 rounded-full w-12 h-12 flex items-center justify-center text-2xl font-bold transition-colors shadow-lg text-white"
+                            style={{
+                                background: 'linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1))',
+                                backdropFilter: 'blur(20px)',
+                                border: '1px solid rgba(255,255,255,0.3)'
+                            }}
                             aria-label="Close image"
                             whileHover={{ 
                                 scale: 1.15, 
                                 rotate: 90,
-                                backgroundColor: "#ef4444",
-                                color: "#ffffff"
+                                backdropFilter: 'blur(30px)',
+                                borderColor: 'rgba(255,255,255,0.5)',
+                                boxShadow: '0 0 20px rgba(255,255,255,0.2)'
                             }}
                             whileTap={{ scale: 0.9 }}
                             initial={{ scale: 0, rotate: -180 }}

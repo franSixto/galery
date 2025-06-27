@@ -88,10 +88,10 @@ export default function SponsorshipBillboard({ position = [0, 0, 0], rotation = 
         anchorX="center"
         anchorY="middle"
         font="/PixelifySans-Bold.ttf"
-        outlineColor="#4a9eff"
+        outlineColor="#ffffff"
         outlineWidth={0.02}
       >
-        🎨 SPONSORSHIP • PATROCINIO 🎨
+        SPONSORSHIP • PATROCINIO
       </Text>
 
       {/* Línea decorativa superior - MÁS GRANDE */}
