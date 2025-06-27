@@ -1,6 +1,13 @@
 import * as THREE from 'three';
+import MobileControls from './components/MobileControls';
 
-export default function ControlsWrapper() {
+// Detectar si es dispositivo móvil/táctil
+const isMobile = () => {
+  if (typeof window === 'undefined') return false;
+  return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+};
+
+export default function ControlsWrapper({ onMobileHandlers }) {
   const { useRef, useState, useEffect } = require('react');
   const velocity = useRef(new THREE.Vector3());
   const direction = useRef(new THREE.Vector3());
@@ -10,6 +17,12 @@ export default function ControlsWrapper() {
   const fastSpeed = 13;
   const speed = useRef(normalSpeed);
   const [isLocked, setIsLocked] = useState(false);
+  
+  // Estados para controles móviles
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const mobileMovement = useRef({ x: 0, y: 0 });
+  const cameraRotation = useRef({ x: 0, y: 0 });
+  const isMobileActive = useRef(false);
   const jumpVelocity = 6.5; // Velocidad inicial del salto
   const gravity = 18; // Gravedad (ajustable)
   const verticalVelocity = useRef(0);
@@ -26,7 +39,60 @@ export default function ControlsWrapper() {
   const crouchToY = useRef(0.7); // Altura a la que va la transición
   const crouchAnimating = useRef(false);
 
+  // Detectar dispositivo móvil al montar el componente
   useEffect(() => {
+    const checkMobile = isMobile();
+    setIsMobileDevice(checkMobile);
+    
+    if (checkMobile) {
+      // En móviles, activar automáticamente los controles
+      setIsLocked(true);
+      isMobileActive.current = true;
+      
+      // Inicializar rotación de cámara
+      cameraRotation.current = { x: 0, y: 0 };
+    }
+  }, []);
+
+  // Handlers para controles móviles
+  const handleMobileMovement = (movement) => {
+    mobileMovement.current = movement;
+  };
+
+  const handleMobileLook = (look) => {
+    cameraRotation.current.x += look.x;
+    cameraRotation.current.y += look.y;
+    
+    // Limitar la rotación vertical para evitar que se voltee
+    cameraRotation.current.y = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cameraRotation.current.y));
+  };
+
+  const handleMobileSprint = (isRunning) => {
+    speed.current = isRunning ? fastSpeed : normalSpeed;
+  };
+
+  const handleMobileReset = () => {
+    // Resetear rotación de cámara
+    cameraRotation.current = { x: 0, y: 0 };
+  };
+
+  // Pasar los handlers a través de props cuando sea necesario
+  useEffect(() => {
+    if (isMobileDevice && onMobileHandlers) {
+      onMobileHandlers({
+        handleMovement: handleMobileMovement,
+        handleLook: handleMobileLook,
+        handleSprint: handleMobileSprint,
+        handleReset: handleMobileReset,
+        isMobileActive: true // Simplificar por ahora
+      });
+    }
+  }, [isMobileDevice, onMobileHandlers]);
+
+  useEffect(() => {
+    // Solo configurar controles de teclado en desktop
+    if (isMobileDevice) return;
+    
     const onKeyDown = (e) => {
       if ((e.code === 'ControlLeft' || e.code === 'ControlRight') && !isCrouching.current) {
         isCrouching.current = true;
@@ -75,7 +141,7 @@ export default function ControlsWrapper() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, []);
+  }, [isMobileDevice]);
 
   // Áreas de piso alineadas con los meshes de Room.js
   // Offset solo en los lados con paredes
@@ -102,8 +168,14 @@ export default function ControlsWrapper() {
 
   // Movimiento FPS
   require('@react-three/fiber').useFrame((state, delta) => {
-    if (!isLocked) return;
+    if (!isLocked && !isMobileActive.current) return;
     const camera = state.camera;
+
+    // Aplicar rotación de cámara para móviles
+    if (isMobileDevice && isMobileActive.current) {
+      camera.rotation.x = cameraRotation.current.y;
+      camera.rotation.y = cameraRotation.current.x;
+    }
 
     // Animación de agacharse/pararse con transición
     if (crouchAnimating.current) {
@@ -118,10 +190,19 @@ export default function ControlsWrapper() {
     }
 
     direction.current.set(0, 0, 0);
-    if (move.current.forward) direction.current.z -= 1;
-    if (move.current.backward) direction.current.z += 1;
-    if (move.current.left) direction.current.x -= 1;
-    if (move.current.right) direction.current.x += 1;
+    
+    // Movimiento para desktop (teclado)
+    if (!isMobileDevice) {
+      if (move.current.forward) direction.current.z -= 1;
+      if (move.current.backward) direction.current.z += 1;
+      if (move.current.left) direction.current.x -= 1;
+      if (move.current.right) direction.current.x += 1;
+    } else {
+      // Movimiento para móviles (joystick)
+      direction.current.x = mobileMovement.current.x;
+      direction.current.z = mobileMovement.current.y;
+    }
+    
     direction.current.normalize();
     if (direction.current.length() > 0) {
       velocity.current.copy(direction.current).applyQuaternion(camera.quaternion).multiplyScalar(speed.current * delta);
@@ -159,11 +240,17 @@ export default function ControlsWrapper() {
   });
 
   const { PointerLockControls } = require('@react-three/drei');
+  
   return (
-    <PointerLockControls
-      ref={controlsRef}
-      onLock={() => setIsLocked(true)}
-      onUnlock={() => setIsLocked(false)}
-    />
+    <>
+      {/* Solo PointerLockControls dentro del Canvas */}
+      {!isMobileDevice && (
+        <PointerLockControls
+          ref={controlsRef}
+          onLock={() => setIsLocked(true)}
+          onUnlock={() => setIsLocked(false)}
+        />
+      )}
+    </>
   );
 }

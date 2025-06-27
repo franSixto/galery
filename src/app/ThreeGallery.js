@@ -8,6 +8,13 @@ import ControlsWrapper from './ControlsWrapper';
 import SkyDome from './SkyDome';
 import CeilingGeneral from './CeilingGeneral';
 import SkyStarsPlane from './SkyStarsPlane';
+import MobileControls from './components/MobileControls';
+
+// Detectar dispositivo móvil
+const isMobile = () => {
+  if (typeof window === 'undefined') return false;
+  return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+};
 
 // Componente de fallback simplificado
 function SceneFallback() {
@@ -17,7 +24,14 @@ function SceneFallback() {
 export default function ThreeGallery() {
   const [isPointerLocked, setIsPointerLocked] = React.useState(false);
   const [handsAlt, setHandsAlt] = React.useState(false);
+  const [isMobileDevice, setIsMobileDevice] = React.useState(false);
+  const [mobileHandlers, setMobileHandlers] = React.useState(null);
   const canvasRef = React.useRef();
+
+  // Detectar dispositivo móvil al cargar
+  useEffect(() => {
+    setIsMobileDevice(isMobile());
+  }, []);
 
   useEffect(() => {
     const handlePointerLockChange = () => {
@@ -51,60 +65,78 @@ export default function ThreeGallery() {
     state.camera.layers.enable(1);
   }, []);
 
+  // Handler para recibir los handlers móviles del ControlsWrapper
+  const handleMobileHandlers = React.useCallback((handlers) => {
+    setMobileHandlers(handlers);
+  }, []);
+
   return (
-    <div ref={canvasRef} style={{ width: '100dvw', height: '100dvh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
-      <Canvas
-        camera={{ position: [0, 1.2, 22.8], fov: 60 }}
-        onCreated={handleCanvasCreated}
-        gl={{
-          antialias: true,
-          alpha: false,
-          powerPreference: "high-performance"
-        }}
-        dpr={Math.min(window.devicePixelRatio, 2)}
-      >
-        <Suspense fallback={<SceneFallback />}>
-          <SkyStarsPlane />
+    <>
+      <div ref={canvasRef} style={{ width: '100dvw', height: '100dvh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
+        <Canvas
+          camera={{ position: [0, 1.2, 22.8], fov: 60 }}
+          onCreated={handleCanvasCreated}
+          gl={{
+            antialias: true,
+            alpha: false,
+            powerPreference: "high-performance"
+          }}
+          dpr={Math.min(window.devicePixelRatio, 2)}
+        >
+          <Suspense fallback={<SceneFallback />}>
+            <SkyStarsPlane />
 
-          <SkyDome />
-          <SkyDome position={[100, 0, -100]} scale={[30, 30, 30]} />
-          <SkyDome position={[-120, 80, 200]} scale={[-40, 40, 40]} />
-          <SkyDome position={[0, -100, 300]} scale={[-160, 160, 160]} />
-          <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
-          <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
-          <SkyDome position={[100, 300, 0]} scale={[155, 155, 155]} />
-          <SkyDome position={[100, -200, 0]} scale={[105, 105, 105]} />
+            <SkyDome />
+            <SkyDome position={[100, 0, -100]} scale={[30, 30, 30]} />
+            <SkyDome position={[-120, 80, 200]} scale={[-40, 40, 40]} />
+            <SkyDome position={[0, -100, 300]} scale={[-160, 160, 160]} />
+            <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
+            <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
+            <SkyDome position={[100, 300, 0]} scale={[155, 155, 155]} />
+            <SkyDome position={[100, -200, 0]} scale={[105, 105, 105]} />
 
-          <ambientLight intensity={.3} color={"white"} position={[0, 0, 0]} />
+            <ambientLight intensity={.3} color={"white"} position={[0, 0, 0]} />
 
-          {/* Room1 Light/> */}
-          <pointLight position={[0, 2.5, 13]} intensity={65} color="#ffffff" distance={12} />
-          <pointLight position={[16, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
-          <pointLight position={[35, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
-          <pointLight position={[59, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
-          <pointLight position={[79, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
-          <pointLight position={[99, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
-          {/* Room1 Light/> */}
-          <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
-          {/* Room2 Light/> */}
+            {/* Room1 Light/> */}
+            <pointLight position={[0, 2.5, 13]} intensity={65} color="#ffffff" distance={12} />
+            <pointLight position={[16, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
+            <pointLight position={[35, 2.5, 13]} intensity={65} color="#ffffff" distance={22} />
+            <pointLight position={[59, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
+            <pointLight position={[79, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
+            <pointLight position={[99, 2.5, 13]} intensity={105} color="#ffffff" distance={32} />
+            {/* Room1 Light/> */}
+            <pointLight position={[0, 2.5, 0]} intensity={65} color="#ffffff" distance={12} />
+            {/* Room2 Light/> */}
 
-          {/* Hall Light/> */}
-          <pointLight position={[119, 1, 13.2]} intensity={40} color="white" distance={30} />
+            {/* Hall Light/> */}
+            <pointLight position={[119, 1, 13.2]} intensity={40} color="white" distance={30} />
 
-          {/* Goat Light/> */}
-          <pointLight position={[9, 14, 0]} intensity={12} color="red" distance={10} />
-          <pointLight position={[6.6, 6, -3]} intensity={1} color="red" distance={1} />
-          <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
+            {/* Goat Light/> */}
+            <pointLight position={[9, 14, 0]} intensity={12} color="red" distance={10} />
+            <pointLight position={[6.6, 6, -3]} intensity={1} color="red" distance={1} />
+            <pointLight position={[6.6, 6, -3]} intensity={3} color="red" distance={5} />
 
-          {/* Platform Light/> */}
-          <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
+            {/* Platform Light/> */}
+            <pointLight position={[-1, -5, 2]} intensity={55} color="red" distance={10} />
 
-          <Room />
-          <Frames />
-          <CeilingGeneral />
-          <ControlsWrapper />
-        </Suspense>
-      </Canvas>
-    </div>
+            <Room />
+            <Frames />
+            <CeilingGeneral />
+            <ControlsWrapper onMobileHandlers={handleMobileHandlers} />
+          </Suspense>
+        </Canvas>
+      </div>
+      
+      {/* Controles móviles fuera del Canvas */}
+      {isMobileDevice && mobileHandlers && (
+        <MobileControls
+          onMovement={mobileHandlers.handleMovement}
+          onLook={mobileHandlers.handleLook}
+          onSprint={mobileHandlers.handleSprint}
+          onReset={mobileHandlers.handleReset}
+          isVisible={mobileHandlers.isMobileActive}
+        />
+      )}
+    </>
   );
 }

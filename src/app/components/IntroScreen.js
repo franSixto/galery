@@ -49,6 +49,7 @@ const ControlIcon = ({ label, keys }) => (
 
 export default function IntroScreen({ onEnter }) {
     const [isVisible, setIsVisible] = useState(false);
+    const [isMobileDevice, setIsMobileDevice] = useState(false);
     const [backgroundImages] = useState([
         '/1.webp', '/2.webp', '/3.webp', '/4.webp', '/5.webp', 
         '/6.webp', '/7.webp', '/8.webp', '/9.webp', '/10.webp', '/11.webp'
@@ -56,6 +57,12 @@ export default function IntroScreen({ onEnter }) {
 
     useEffect(() => {
         const timer = setTimeout(() => setIsVisible(true), 100);
+        
+        // Detectar dispositivo móvil
+        const checkMobile = () => {
+            return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        };
+        setIsMobileDevice(checkMobile());
         
         return () => {
             clearTimeout(timer);
@@ -160,7 +167,8 @@ export default function IntroScreen({ onEnter }) {
                             className="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mx-auto leading-relaxed"
                             variants={itemVariants}
                         >
-                            A three-dimensional art gallery where each work is an immersive experience waiting to be discovered.
+                            A three-dimensional art gallery where each work is an immersive experience waiting to be discovered. 
+                            {isMobileDevice ? " Optimized for touch controls." : " Navigate with keyboard and mouse."}
                         </motion.p>
                         <motion.div className="pt-4" variants={itemVariants}>
                             <motion.button
@@ -187,7 +195,7 @@ export default function IntroScreen({ onEnter }) {
                                     whileHover={{ y: -2 }}
                                     transition={{ duration: 0.2 }}
                                 >
-                                    ENTER THE 3D GALLERY
+                                    {isMobileDevice ? "ENTER THE 3D GALLERY" : "ENTER THE 3D GALLERY"}
                                 </motion.span>
                                 <motion.div 
                                     className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 opacity-0"
@@ -249,7 +257,11 @@ export default function IntroScreen({ onEnter }) {
                                 className="text-gray-300 text-xl leading-relaxed"
                                 variants={itemVariants}
                             >
-                                Navigate freely through a unique architectural space, designed to highlight the beauty and mystery of each piece of art. Interaction is key.
+                                Navigate freely through a unique architectural space, designed to highlight the beauty and mystery of each piece of art. 
+                                {isMobileDevice 
+                                    ? "Touch controls make exploration intuitive and immersive on any device." 
+                                    : "Keyboard and mouse controls provide precise navigation and interaction."
+                                }
                             </motion.p>
                         </motion.div>
                         <motion.div 
@@ -268,23 +280,70 @@ export default function IntroScreen({ onEnter }) {
                             >
                                 Controls
                             </motion.h3>
-                            <motion.div 
-                                className="grid grid-cols-2 gap-x-8 gap-y-10"
-                                variants={sectionVariants}
-                            >
-                                <motion.div variants={itemVariants}>
-                                    <ControlIcon label="Movement" keys={['W', 'A', 'S', 'D']} />
+                            
+                            {/* Controles para desktop */}
+                            {!isMobileDevice && (
+                                <motion.div 
+                                    className="grid grid-cols-2 gap-x-8 gap-y-10"
+                                    variants={sectionVariants}
+                                >
+                                    <motion.div variants={itemVariants}>
+                                        <ControlIcon label="Movement" keys={['W', 'A', 'S', 'D']} />
+                                    </motion.div>
+                                    <motion.div variants={itemVariants}>
+                                        <ControlIcon label="Look" keys={['MOUSE']} />
+                                    </motion.div>
+                                    <motion.div variants={itemVariants}>
+                                        <ControlIcon label="Run" keys={['SHIFT']} />
+                                    </motion.div>
+                                    <motion.div variants={itemVariants}>
+                                        <ControlIcon label="Release Cursor" keys={['ESC']} />
+                                    </motion.div>
                                 </motion.div>
-                                <motion.div variants={itemVariants}>
-                                    <ControlIcon label="Look" keys={['MOUSE']} />
+                            )}
+
+                            {/* Controles para móviles */}
+                            {isMobileDevice && (
+                                <motion.div 
+                                    className="space-y-6"
+                                    variants={sectionVariants}
+                                >
+                                    <motion.div 
+                                        className="text-center space-y-4"
+                                        variants={itemVariants}
+                                    >
+                                        <div className="flex justify-center space-x-8">
+                                            <div className="flex flex-col items-center space-y-2">
+                                                <motion.div 
+                                                    className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
+                                                    whileHover={{ scale: 1.1, borderColor: "#8b5cf6" }}
+                                                >
+                                                    <span className="text-2xl">👆</span>
+                                                </motion.div>
+                                                <span className="text-gray-400 text-sm">Left Joystick</span>
+                                                <span className="text-white text-xs">Movement</span>
+                                            </div>
+                                            <div className="flex flex-col items-center space-y-2">
+                                                <motion.div 
+                                                    className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
+                                                    whileHover={{ scale: 1.1, borderColor: "#8b5cf6" }}
+                                                >
+                                                    <span className="text-2xl">👀</span>
+                                                </motion.div>
+                                                <span className="text-gray-400 text-sm">Right Area</span>
+                                                <span className="text-white text-xs">Look Around</span>
+                                            </div>
+                                        </div>
+                                        <motion.p 
+                                            className="text-gray-300 text-sm max-w-md mx-auto"
+                                            variants={itemVariants}
+                                        >
+                                            Use the left joystick to move and touch the right side to look around. 
+                                            Touch controls will appear automatically when you enter the gallery.
+                                        </motion.p>
+                                    </motion.div>
                                 </motion.div>
-                                <motion.div variants={itemVariants}>
-                                    <ControlIcon label="Run" keys={['SHIFT']} />
-                                </motion.div>
-                                <motion.div variants={itemVariants}>
-                                    <ControlIcon label="Release Cursor" keys={['ESC']} />
-                                </motion.div>
-                            </motion.div>
+                            )}
                         </motion.div>
                     </div>
                 </motion.section>

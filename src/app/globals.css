@@ -120,7 +120,8 @@ body {
 /* Optimización de rendimiento mejorada */
 .gpu-accelerated {
   transform: translateZ(0);
-  will-change: transform, opacity, filter;
+  -webkit-transform: translateZ(0);
+  will-change: transform;
   backface-visibility: hidden;
   perspective: 1000px;
 }
@@ -146,5 +147,56 @@ button, a, [role="button"] {
   
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Estilos para controles móviles */
+.mobile-controls {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-joystick {
+  touch-action: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Prevenir zoom en dispositivos móviles durante interacción */
+.no-zoom {
+  touch-action: manipulation;
+}
+
+/* Mejorar rendimiento de animaciones */
+.gpu-accelerated {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Estilos específicos para pantalla completa en móviles */
+@media screen and (max-width: 768px) {
+  body.fullscreen-mobile {
+    overflow: hidden;
+  }
+  
+  .mobile-ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  
+  .mobile-ui-overlay > * {
+    pointer-events: auto;
   }
 }

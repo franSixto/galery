@@ -11,3 +11,4 @@ export { default as RoofSide } from './RoofSide';
 export { default as Arch } from './Arch';
 export { default as GalleryCylinder } from './GalleryCylinder';
 export { default as SponsorshipBillboard } from './SponsorshipBillboard';
+export { default as MobileControls } from './MobileControls';
