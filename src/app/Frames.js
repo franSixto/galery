@@ -76,7 +76,7 @@ export default function Frames() {
   const frames = [
     // Cuadros estáticos
     { pos: [2, 1.05, -3.85], rot: [0, 0, 0], url: '/1.webp', width: 2.7, height: 2.7, frameColor: '#fff', name: 'Nacimiento de un neo espacio' },
-    { pos: [0, 1, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.webp', width: 1.8, height: 2, frameColor: 'black', name: 'Valentin Vidal' },
+    { pos: [0, 1, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.webp', width: 1.8, height: 2, frameColor: 'black', name: 'Valentin Vidal Herrera' },
     { pos: [120, 1.7, 13], rot: [0, -Math.PI / 2, 0], url: '/2.webp', width: 6, height: 4, frameColor: '#fff', name: 'La hora exacta del destino' },
     { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.webp', width: 3, height: 2, frameColor: '#fff', name: 'Entre la jungla y el que todo lo ve' },
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.webp', width: 3, height: 2, frameColor: '#fff', name: 'A través de la muerte no puedes estar solo' },

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ArtGallery from './ArtGallery';
 import { motion } from 'framer-motion';
+import { FaInstagram, FaTwitter, FaLinkedinIn, FaGlobeAmericas } from 'react-icons/fa';
+import { SiLinktree } from 'react-icons/si';
 
 // Artworks con títulos
 const artworks = [
@@ -160,12 +162,6 @@ const NavDots = () => {
         </>
     );
 };
-    const sections = [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'gallery', label: 'Gallery' },
-        { id: 'sponsors', label: 'Sponsors' }
-    ];
 
 export default function IntroScreen({ onEnter }) {
     const [isVisible, setIsVisible] = useState(false);
@@ -505,19 +501,7 @@ export default function IntroScreen({ onEnter }) {
                     className="py-32 px-4 relative overflow-hidden bg-black"
                     style={{ scrollMarginTop: '2rem' }}
                 >
-                    {/* Fondo de imágenes de la galería - sin animación */}
-                    <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-10">
-                        {backgroundImages.slice(0, 8).map((img, index) => (
-                            <div
-                                key={index}
-                                className="bg-cover bg-center"
-                                style={{ backgroundImage: `url('${img}')` }}
-                            />
-                        ))}
-                    </div>
-                    <div className="absolute inset-0 bg-black/80" />
-                    
-                    {/* Contenido animado */}
+                    {/* ...existing code... */}
                     <motion.div
                         className="relative z-10"
                         initial="hidden"
@@ -527,105 +511,104 @@ export default function IntroScreen({ onEnter }) {
                     >
                         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
                             <motion.div className="space-y-6" variants={itemVariants}>
-                            <motion.h2 
-                                className="text-5xl font-bold" 
-                                style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
-                                variants={itemVariants}
-                            >
-                                Explore without Limits
-                            </motion.h2>
-                            <motion.p 
-                                className="text-gray-300 text-xl leading-relaxed"
-                                variants={itemVariants}
-                            >
-                                Navigate freely through a unique architectural space, designed to highlight the beauty and mystery of each piece of art. 
-                                {isMobileDevice 
-                                    ? "Touch controls make exploration intuitive and immersive on any device." 
-                                    : "Keyboard and mouse controls provide precise navigation and interaction."
-                                }
-                            </motion.p>
-                        </motion.div>
-                        <motion.div 
-                            className="p-10 bg-gray-900/50 border border-gray-800 rounded-xl shadow-lg backdrop-blur-sm"
-                            variants={itemVariants}
-                            whileHover={{ 
-                                scale: 1.02,
-                                borderColor: "#6366f1",
-                                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
-                                transition: { duration: 0.3 }
-                            }}
-                        >
-                            <motion.h3 
-                                className="text-3xl font-bold mb-6 text-center"
-                                variants={itemVariants}
-                            >
-                                Controls
-                            </motion.h3>
-                            
-                            {/* Controles para desktop */}
-                            {!isMobileDevice && (
-                                <motion.div 
-                                    className="grid grid-cols-2 gap-x-8 gap-y-10"
-                                    variants={sectionVariants}
+                                <motion.h2 
+                                    className="text-5xl font-bold" 
+                                    style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
+                                    variants={itemVariants}
                                 >
-                                    <motion.div variants={itemVariants}>
-                                        <ControlIcon label="Movement" keys={['W', 'A', 'S', 'D']} />
-                                    </motion.div>
-                                    <motion.div variants={itemVariants}>
-                                        <ControlIcon label="Look" keys={['MOUSE']} />
-                                    </motion.div>
-                                    <motion.div variants={itemVariants}>
-                                        <ControlIcon label="Run" keys={['SHIFT']} />
-                                    </motion.div>
-                                    <motion.div variants={itemVariants}>
-                                        <ControlIcon label="Release Cursor" keys={['ESC']} />
-                                    </motion.div>
-                                </motion.div>
-                            )}
-
-                            {/* Controles para móviles */}
-                            {isMobileDevice && (
-                                <motion.div 
-                                    className="space-y-6"
-                                    variants={sectionVariants}
+                                    Explore without Limits
+                                </motion.h2>
+                                <motion.p 
+                                    className="text-gray-300 text-xl leading-relaxed"
+                                    variants={itemVariants}
                                 >
+                                    Navigate freely through a unique architectural space, designed to highlight the beauty and mystery of each piece of art. 
+                                    {isMobileDevice 
+                                        ? "Touch controls make exploration intuitive and immersive on any device." 
+                                        : "Keyboard and mouse controls provide precise navigation and interaction."
+                                    }
+                                </motion.p>
+                            </motion.div>
+                            <motion.div 
+                                className="p-10 bg-gray-900/50 border border-gray-800 rounded-xl shadow-lg backdrop-blur-sm"
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    scale: 1.02,
+                                    borderColor: "#6366f1",
+                                    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+                                    transition: { duration: 0.3 }
+                                }}
+                            >
+                                <motion.h3 
+                                    className="text-3xl font-bold mb-6 text-center"
+                                    variants={itemVariants}
+                                >
+                                    Controls
+                                </motion.h3>
+                                
+                                {/* ...existing controls code... */}
+                                {!isMobileDevice && (
                                     <motion.div 
-                                        className="text-center space-y-4"
-                                        variants={itemVariants}
+                                        className="grid grid-cols-2 gap-x-8 gap-y-10"
+                                        variants={sectionVariants}
                                     >
-                                        <div className="flex justify-center space-x-8">
-                                            <div className="flex flex-col items-center space-y-2">
-                                                <motion.div 
-                                                    className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
-                                                    whileHover={{ scale: 1.1, borderColor: "#dc2626" }}
-                                                >
-                                                    <span className="text-2xl">👆</span>
-                                                </motion.div>
-                                                <span className="text-gray-400 text-sm">Left Joystick</span>
-                                                <span className="text-white text-xs">Movement</span>
-                                            </div>
-                                            <div className="flex flex-col items-center space-y-2">
-                                                <motion.div 
-                                                    className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
-                                                    whileHover={{ scale: 1.1, borderColor: "#1e3a8a" }}
-                                                >
-                                                    <span className="text-2xl">👀</span>
-                                                </motion.div>
-                                                <span className="text-gray-400 text-sm">Right Area</span>
-                                                <span className="text-white text-xs">Look Around</span>
-                                            </div>
-                                        </div>
-                                        <motion.p 
-                                            className="text-gray-300 text-sm max-w-md mx-auto"
+                                        <motion.div variants={itemVariants}>
+                                            <ControlIcon label="Movement" keys={['W', 'A', 'S', 'D']} />
+                                        </motion.div>
+                                        <motion.div variants={itemVariants}>
+                                            <ControlIcon label="Look" keys={['MOUSE']} />
+                                        </motion.div>
+                                        <motion.div variants={itemVariants}>
+                                            <ControlIcon label="Run" keys={['SHIFT']} />
+                                        </motion.div>
+                                        <motion.div variants={itemVariants}>
+                                            <ControlIcon label="Release Cursor" keys={['ESC']} />
+                                        </motion.div>
+                                    </motion.div>
+                                )}
+
+                                {isMobileDevice && (
+                                    <motion.div 
+                                        className="space-y-6"
+                                        variants={sectionVariants}
+                                    >
+                                        <motion.div 
+                                            className="text-center space-y-4"
                                             variants={itemVariants}
                                         >
-                                            Use the left joystick to move and touch the right side to look around. 
-                                            Touch controls will appear automatically when you enter the gallery.
-                                        </motion.p>
+                                            <div className="flex justify-center space-x-8">
+                                                <div className="flex flex-col items-center space-y-2">
+                                                    <motion.div 
+                                                        className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
+                                                        whileHover={{ scale: 1.1, borderColor: "#dc2626" }}
+                                                    >
+                                                        <span className="text-2xl">👆</span>
+                                                    </motion.div>
+                                                    <span className="text-gray-400 text-sm">Left Joystick</span>
+                                                    <span className="text-white text-xs">Movement</span>
+                                                </div>
+                                                <div className="flex flex-col items-center space-y-2">
+                                                    <motion.div 
+                                                        className="w-16 h-16 bg-white/10 border border-white/30 rounded-full flex items-center justify-center"
+                                                        whileHover={{ scale: 1.1, borderColor: "#1e3a8a" }}
+                                                    >
+                                                        <span className="text-2xl">👀</span>
+                                                    </motion.div>
+                                                    <span className="text-gray-400 text-sm">Right Area</span>
+                                                    <span className="text-white text-xs">Look Around</span>
+                                                </div>
+                                            </div>
+                                            <motion.p 
+                                                className="text-gray-300 text-sm max-w-md mx-auto"
+                                                variants={itemVariants}
+                                            >
+                                                Use the left joystick to move and touch the right side to look around. 
+                                                Touch controls will appear automatically when you enter the gallery.
+                                            </motion.p>
+                                        </motion.div>
                                     </motion.div>
-                                </motion.div>
-                            )}
-                        </motion.div>
+                                )}
+                            </motion.div>
                         </div>
                     </motion.div>
                 </motion.section>
@@ -671,6 +654,7 @@ export default function IntroScreen({ onEnter }) {
                     />
                     
                     {/* Contenido animado */}
+                    
                     <motion.div
                         className="max-w-6xl mx-auto relative z-10"
                         initial="hidden"
@@ -747,12 +731,13 @@ export default function IntroScreen({ onEnter }) {
 
                             <motion.div 
                                 className="text-center p-8 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
-                                variants={itemVariants}                            whileHover={{ 
-                                scale: 1.05,
-                                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                                borderColor: "rgba(212, 175, 55, 0.5)",
-                                y: -10
-                            }}
+                                variants={itemVariants}
+                                whileHover={{ 
+                                    scale: 1.05,
+                                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                                    borderColor: "rgba(212, 175, 55, 0.5)",
+                                    y: -10
+                                }}
                                 transition={{ duration: 0.3 }}
                             >
                                 <motion.div 
@@ -789,6 +774,8 @@ export default function IntroScreen({ onEnter }) {
                             </motion.div>
                         </div>
 
+                        {/* ...existing sponsor benefits... */}
+
                         <motion.div 
                             className="text-center"
                             variants={itemVariants}
@@ -800,94 +787,8 @@ export default function IntroScreen({ onEnter }) {
                                 Ready to be part of the future of digital art galleries?
                             </motion.p>
                             
-                            <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                                <motion.a
-                                    href="https://vidalherrerav.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group relative px-8 py-4 font-bold text-lg rounded-full overflow-hidden text-white"
-                                    style={{
-                                        background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06))',
-                                        backdropFilter: 'blur(20px)',
-                                        border: '1px solid rgba(255,255,255,0.25)',
-                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(0,0,0,0.1)'
-                                    }}
-                                    whileHover={{ 
-                                        scale: 1.08,
-                                        backdropFilter: 'blur(30px)',
-                                        borderColor: 'rgba(255,255,255,0.4)',
-                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1)',
-                                        transition: { duration: 0.3 }
-                                    }}
-                                    whileTap={{ scale: 0.95 }}
-                                    variants={itemVariants}
-                                >
-                                    <motion.span 
-                                        className="relative z-10 flex items-center space-x-2"
-                                        whileHover={{ y: -2 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <span>Contact Valentin</span>
-                                        <motion.span
-                                            animate={{ x: [0, 5, 0] }}
-                                            transition={{ duration: 1.5, repeat: Infinity }}
-                                        >
-                                            →
-                                        </motion.span>
-                                    </motion.span>
-                                    <motion.div
-                                        className="absolute inset-0 bg-white"
-                                        initial={{ scale: 0, opacity: 0 }}
-                                        whileTap={{ scale: 1.5, opacity: 0.1 }}
-                                        transition={{ duration: 0.4 }}
-                                    />
-                                </motion.a>
-
-                                <motion.a
-                                    href="https://fransixto.com.ar/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group relative px-8 py-4 font-bold text-lg rounded-full overflow-hidden text-white"
-                                    style={{
-                                        background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06))',
-                                        backdropFilter: 'blur(20px)',
-                                        border: '1px solid rgba(255,255,255,0.25)',
-                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(0,0,0,0.1)'
-                                    }}
-                                    whileHover={{ 
-                                        scale: 1.08,
-                                        backdropFilter: 'blur(30px)',
-                                        borderColor: 'rgba(255,255,255,0.4)',
-                                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 32px rgba(0,0,0,0.2), 0 0 40px rgba(255,255,255,0.1)',
-                                        transition: { duration: 0.3 }
-                                    }}
-                                    whileTap={{ scale: 0.95 }}
-                                    variants={itemVariants}
-                                >
-                                    <motion.span 
-                                        className="relative z-10 flex items-center space-x-2"
-                                        whileHover={{ y: -2 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <span>Contact Fran</span>
-                                        <motion.span
-                                            animate={{ x: [0, 5, 0] }}
-                                            transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-                                        >
-                                            →
-                                        </motion.span>
-                                    </motion.span>
-                                    <motion.div
-                                        className="absolute inset-0 bg-white"
-                                        initial={{ scale: 0, opacity: 0 }}
-                                        whileTap={{ scale: 1.5, opacity: 0.1 }}
-                                        transition={{ duration: 0.4 }}
-                                    />
-                                </motion.a>
-                            </div>
-                            
                             <motion.p 
-                                className="text-sm text-gray-500 mt-6"
+                                className="text-sm text-gray-500 mt-8"
                                 variants={itemVariants}
                                 initial={{ opacity: 0 }}
                                 whileInView={{ opacity: 1 }}
@@ -899,7 +800,7 @@ export default function IntroScreen({ onEnter }) {
                     </motion.div>
                 </motion.section>
 
-                {/* Creators Section */}
+                {/* Creators Section - Combinado con el footer principal */}
                 <motion.footer 
                     className="py-24 px-4 text-center"
                     initial="hidden"
@@ -907,17 +808,96 @@ export default function IntroScreen({ onEnter }) {
                     viewport={{ once: true, amount: 0.8 }}
                     variants={sectionVariants}
                 >
-                    <p className="text-gray-400 mb-6 text-lg">An experience created by:</p>
-                    <div className="flex justify-center items-center space-x-8">
-                        <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
-                            Valentin Vidal
-                        </Link>
-                        <span className="text-gray-600 text-xl">&</span>
-                        <Link href="https://fransixto.com.ar/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
-                            Fran Sixto
-                        </Link>
+                    <p className="text-gray-400 mb-8 text-lg">An experience created by:</p>
+                    <div className="flex flex-col lg:flex-row justify-center items-center space-y-8 lg:space-y-0 lg:space-x-16">
+                        {/* Valentín Vidal Herrera */}
+                        <div className="flex flex-col items-center space-y-3">
+                            <Link href="https://vidalherrerav.com/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                                Valentín Vidal Herrera
+                            </Link>
+                            <p className="text-gray-500 text-sm max-w-xs text-center">Digital Artist</p>
+                            <div className="flex space-x-2">
+                                <motion.a
+                                    href="https://www.instagram.com/vidalherrerav"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-8 h-8 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all duration-300 text-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    title="Instagram"
+                                >
+                                    <FaInstagram size={14} />
+                                </motion.a>
+                                <motion.a
+                                    href="https://x.com/vidalherrerav"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-8 h-8 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all duration-300 text-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    title="X (Twitter)"
+                                >
+                                    <FaTwitter size={14} />
+                                </motion.a>
+                                <motion.a
+                                    href="https://linktr.ee/vidalherrera"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-8 h-8 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all duration-300 text-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    title="Linktree"
+                                >
+                                    <SiLinktree size={14} />
+                                </motion.a>
+                            </div>
+                        </div>
+                        
+                        <span className="text-gray-600 text-xl hidden lg:block">&</span>
+                        <span className="text-gray-600 text-xl lg:hidden">and</span>
+                        
+                        {/* Fran Sixto */}
+                        <div className="flex flex-col items-center space-y-3">
+                            <Link href="https://fransixto.com.ar/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:underline text-xl font-semibold hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                                Francisco Sixto
+                            </Link>
+                            <p className="text-gray-500 text-sm max-w-xs text-center">Project Architect & Developer</p>
+                            <div className="flex space-x-2">
+                                <motion.a
+                                    href="https://www.linkedin.com/in/sixtofrancisco/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-8 h-8 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all duration-300 text-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    title="LinkedIn"
+                                >
+                                    <FaLinkedinIn size={14} />
+                                </motion.a>
+                                <motion.a
+                                    href="https://fransixto.com.ar/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-8 h-8 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all duration-300 text-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    title="Website"
+                                >
+                                    <FaGlobeAmericas size={14} />
+                                </motion.a>
+                            </div>
+                        </div>
                     </div>
                 </motion.footer>
+                
+                {/* Traditional Footer */}
+                <footer className="py-6 px-4 bg-black/50 backdrop-blur-sm border-t border-white/10">
+                    <div className="text-center">
+                        <p className="text-gray-400 text-sm">
+                            © 2025 Officina Artis. All rights reserved.
+                        </p>
+                    </div>
+                </footer>
             </div>
         </div>
     );
