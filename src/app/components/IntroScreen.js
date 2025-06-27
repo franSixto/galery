@@ -177,8 +177,8 @@ export default function IntroScreen({ onEnter }) {
                             className="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mx-auto leading-relaxed"
                             variants={itemVariants}
                         >
-                            A three-dimensional art gallery where each work is an immersive experience waiting to be discovered. 
-                            {isMobileDevice ? " Optimized for touch controls." : " Navigate with keyboard and mouse."}
+                            A three-dimensional art gallery where each work is an immersive experience waiting to be discovered.<br/> 
+                            <span className='text-sm'>{isMobileDevice ? " Optimized for touch controls." : " Navigate with keyboard and mouse."}</span>
                         </motion.p>
                         <motion.div className="pt-8" variants={itemVariants}>
                             <motion.button
