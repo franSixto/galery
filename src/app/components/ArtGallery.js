@@ -141,13 +141,13 @@ export default function ArtGallery() {
 
     return (
         <motion.section 
-            className="py-32 bg-black relative overflow-hidden"
+            className="py-32 relative overflow-hidden"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
         >
             {/* Fondo de imágenes de la galería */}
-            <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 opacity-8">
+            <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 opacity-5">
                 {backgroundImages.map((img, index) => (
                     <motion.div
                         key={index}
@@ -163,7 +163,7 @@ export default function ArtGallery() {
                     />
                 ))}
             </div>
-            <div className="absolute inset-0 bg-black/70" />
+            <div className="absolute inset-0 bg-black/80" />
             
             {/* Efecto sutil de partículas */}
             <motion.div

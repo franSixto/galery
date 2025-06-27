@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ArtGallery from './ArtGallery';
 import { motion } from 'framer-motion';
-import Lenis from 'lenis';
 
 // Componente para íconos de controles
 const ControlIcon = ({ label, keys }) => (
@@ -55,6 +54,102 @@ const ControlIcon = ({ label, keys }) => (
         </motion.span>
     </motion.div>
 );
+
+// Componente simple de navegación con anchors tradicionales
+const NavDots = () => {
+    const sections = [
+        { id: 'home', label: 'Home' },
+        { id: 'about', label: 'About' },
+        { id: 'gallery', label: 'Gallery' },
+        { id: 'sponsors', label: 'Sponsors' }
+    ];
+
+    return (
+        <>
+            {/* Navegación con dots - Desktop */}
+            <motion.div 
+                className="fixed right-8 top-1/2 transform -translate-y-1/2 z-50 hidden md:flex flex-col space-y-4"
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 2, duration: 0.8 }}
+            >
+                {sections.map((section) => (
+                    <motion.a
+                        key={section.id}
+                        href={`#${section.id}`}
+                        className="group relative w-4 h-4 rounded-full transition-all duration-300 border border-white/40 hover:border-white block"
+                        style={{
+                            background: 'rgba(255,255,255,0.1)',
+                            backdropFilter: 'blur(10px)',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                        }}
+                        whileHover={{ 
+                            scale: 1.1,
+                            background: 'rgba(255,255,255,0.3)',
+                            backdropFilter: 'blur(15px)',
+                            boxShadow: '0 0 20px rgba(255,255,255,0.4)'
+                        }}
+                        whileTap={{ scale: 0.9 }}
+                        aria-label={`Navigate to ${section.label}`}
+                    >
+                        {/* Tooltip */}
+                        <motion.div
+                            className="absolute right-8 top-1/2 transform -translate-y-1/2 bg-black/80 text-white px-3 py-1 rounded-md text-sm font-medium opacity-0 pointer-events-none whitespace-nowrap group-hover:opacity-100"
+                            style={{
+                                backdropFilter: 'blur(10px)',
+                                border: '1px solid rgba(255,255,255,0.2)'
+                            }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            {section.label}
+                        </motion.div>
+                    </motion.a>
+                ))}
+            </motion.div>
+
+            {/* Navegación mini para Mobile */}
+            <motion.div 
+                className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50 flex md:hidden space-x-2 px-3 py-2 rounded-full"
+                style={{
+                    background: 'linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))',
+                    backdropFilter: 'blur(20px)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                }}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 2, duration: 0.8 }}
+            >
+                {sections.map((section) => (
+                    <motion.a
+                        key={section.id}
+                        href={`#${section.id}`}
+                        className="w-3 h-3 rounded-full border border-white/40 hover:border-white transition-all duration-300 block"
+                        style={{
+                            background: 'rgba(255,255,255,0.3)',
+                            backdropFilter: 'blur(10px)',
+                            boxShadow: '0 1px 4px rgba(0,0,0,0.2)',
+                            minWidth: '44px',
+                            minHeight: '44px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}
+                        whileTap={{ scale: 0.8 }}
+                        aria-label={`Navigate to ${section.label}`}
+                    >
+                        <div className="w-3 h-3 rounded-full bg-white/60" />
+                    </motion.a>
+                ))}
+            </motion.div>
+        </>
+    );
+};
+    const sections = [
+        { id: 'home', label: 'Home' },
+        { id: 'about', label: 'About' },
+        { id: 'gallery', label: 'Gallery' },
+        { id: 'sponsors', label: 'Sponsors' }
+    ];
 
 export default function IntroScreen({ onEnter }) {
     const [isVisible, setIsVisible] = useState(false);
@@ -127,6 +222,9 @@ export default function IntroScreen({ onEnter }) {
 
     return (
         <div className={`min-h-screen bg-black transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Navegación con dots */}
+            <NavDots />
+            
             {/* Mosaico de imágenes de la galería como fondo */}
             <div className="fixed inset-0 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 opacity-15 pointer-events-none">
                 {backgroundImages.map((img, index) => (
@@ -149,7 +247,9 @@ export default function IntroScreen({ onEnter }) {
             <div className="relative z-10 text-white">
                 {/* Hero Section */}
                 <motion.section 
+                    id="home"
                     className="min-h-screen flex flex-col items-center justify-center text-center px-4"
+                    style={{ scrollMarginTop: '2rem' }}
                     initial="hidden"
                     animate="visible"
                     variants={sectionVariants}
@@ -349,41 +449,36 @@ export default function IntroScreen({ onEnter }) {
 
                 {/* About Section */}
                 <motion.section 
-                    className="py-32 px-4 relative overflow-hidden"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.3 }}
-                    variants={sectionVariants}
+                    id="about"
+                    className="py-32 px-4 relative overflow-hidden bg-black"
+                    style={{ scrollMarginTop: '2rem' }}
                 >
-                    {/* Fondo de imágenes de la galería */}
+                    {/* Fondo de imágenes de la galería - sin animación */}
                     <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-10">
                         {backgroundImages.slice(0, 8).map((img, index) => (
-                            <motion.div
+                            <div
                                 key={index}
                                 className="bg-cover bg-center"
                                 style={{ backgroundImage: `url('${img}')` }}
-                                initial={{ opacity: 0, scale: 1.1 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ 
-                                    duration: 1.2, 
-                                    delay: index * 0.1,
-                                    ease: "easeOut" 
-                                }}
                             />
                         ))}
                     </div>
-                    <div className="absolute inset-0 bg-black/40" />
-                    <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center relative z-10">
-                        <motion.div className="space-y-6" variants={itemVariants}>
+                    <div className="absolute inset-0 bg-black/80" />
+                    
+                    {/* Contenido animado */}
+                    <motion.div
+                        className="relative z-10"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.3 }}
+                        variants={sectionVariants}
+                    >
+                        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+                            <motion.div className="space-y-6" variants={itemVariants}>
                             <motion.h2 
                                 className="text-5xl font-bold" 
                                 style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
                                 variants={itemVariants}
-                                whileHover={{ 
-                                    scale: 1.02,
-                                    color: "#dc2626",
-                                    transition: { duration: 0.3 }
-                                }}
                             >
                                 Explore without Limits
                             </motion.h2>
@@ -479,58 +574,58 @@ export default function IntroScreen({ onEnter }) {
                                 </motion.div>
                             )}
                         </motion.div>
-                    </div>
+                        </div>
+                    </motion.div>
                 </motion.section>
 
                 {/* Gallery Section */}
-                <ArtGallery />
+                <motion.section 
+                    id="gallery"
+                    className="min-h-screen bg-black"
+                    style={{ scrollMarginTop: '2rem' }}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.1 }}
+                    variants={sectionVariants}
+                >
+                    <ArtGallery />
+                </motion.section>
 
                 {/* Sponsors Section */}
                 <motion.section 
-                    className="py-32 px-4 relative overflow-hidden"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.3 }}
-                    variants={sectionVariants}
+                    id="sponsors"
+                    className="py-32 px-4 relative overflow-hidden bg-black"
+                    style={{ scrollMarginTop: '2rem' }}
                 >
-                    {/* Fondo de imágenes de la galería */}
-                    <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-12">
+                    {/* Fondo de imágenes de la galería - sin animación */}
+                    <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-4 opacity-5">
                         {backgroundImages.slice(3, 11).map((img, index) => (
-                            <motion.div
+                            <div
                                 key={index}
                                 className="bg-cover bg-center"
                                 style={{ backgroundImage: `url('${img}')` }}
-                                initial={{ opacity: 0, scale: 1.1 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ 
-                                    duration: 1.2, 
-                                    delay: index * 0.1,
-                                    ease: "easeOut" 
-                                }}
                             />
                         ))}
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-gray-800/60 to-black/80" />
+                    <div className="absolute inset-0 bg-black/85" />
                     
-                    {/* Elementos decorativos de partículas sutiles */}
-                    <motion.div
+                    {/* Elementos decorativos de partículas sutiles - sin animación */}
+                    <div
                         className="absolute inset-0 opacity-10"
-                        animate={{
-                            backgroundPosition: ["0% 0%", "100% 100%"],
-                        }}
-                        transition={{
-                            duration: 25,
-                            ease: "linear",
-                            repeat: Infinity,
-                            repeatType: "reverse"
-                        }}
                         style={{
                             backgroundImage: "radial-gradient(circle, rgba(251, 191, 36, 0.3) 1px, transparent 1px)",
                             backgroundSize: "60px 60px"
                         }}
                     />
                     
-                    <div className="max-w-6xl mx-auto relative z-10">
+                    {/* Contenido animado */}
+                    <motion.div
+                        className="max-w-6xl mx-auto relative z-10"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.3 }}
+                        variants={sectionVariants}
+                    >
                         <motion.div 
                             className="text-center mb-16"
                             variants={itemVariants}
@@ -562,13 +657,7 @@ export default function IntroScreen({ onEnter }) {
                             <motion.h2 
                                 className="text-5xl md:text-6xl font-bold text-white mb-6" 
                                 style={{ fontFamily: "'Pixelify Sans', sans-serif" }}
-                                variants={itemVariants}                                    whileHover={{ 
-                                        background: "linear-gradient(45deg, #d4af37, #faf7f2, #1e3a8a)",
-                                        backgroundClip: "text",
-                                        WebkitBackgroundClip: "text",
-                                        color: "transparent",
-                                        transition: { duration: 0.3 }
-                                    }}
+                                variants={itemVariants}
                             >
                                 Become a Sponsor
                             </motion.h2>
@@ -755,7 +844,7 @@ export default function IntroScreen({ onEnter }) {
                                 Partnership opportunities • Brand visibility • Technical collaboration
                             </motion.p>
                         </motion.div>
-                    </div>
+                    </motion.div>
                 </motion.section>
 
                 {/* Creators Section */}
