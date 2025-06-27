@@ -13,10 +13,17 @@ export default function ControlsWrapper({ onMobileHandlers }) {
   const direction = useRef(new THREE.Vector3());
   const move = useRef({ forward: false, backward: false, left: false, right: false });
   const controlsRef = useRef();
-  const normalSpeed = 6.5;
-  const fastSpeed = 13;
+  const normalSpeed = 4.5; // Reducida para ser más natural
+  const fastSpeed = 8.5; // Reducida para ser más natural
   const speed = useRef(normalSpeed);
   const [isLocked, setIsLocked] = useState(false);
+  
+  // Sistema de aceleración suave
+  const acceleration = useRef(new THREE.Vector3());
+  const targetVelocity = useRef(new THREE.Vector3());
+  const maxAcceleration = 15; // Aceleración gradual
+  const deceleration = 12; // Desaceleración gradual
+  const momentum = useRef(new THREE.Vector3()); // Para inercia
   
   // Estados para controles móviles
   const [isMobileDevice, setIsMobileDevice] = useState(false);
@@ -32,7 +39,7 @@ export default function ControlsWrapper({ onMobileHandlers }) {
   const standHeight = 1.2; // Altura normal
   const isCrouching = useRef(false);
   const crouchTransition = useRef(0); // 0: de pie, 1: agachado
-  const crouchSpeed = 6; // velocidad de transición
+  const crouchSpeed = 8; // velocidad de transición (aumentada para ser más responsiva)
   const crouchStartY = useRef(1.2); // Altura original antes de agacharse
   const crouchTargetY = useRef(0.7); // Altura objetivo al agacharse
   const crouchFromY = useRef(1.2); // Altura desde la que inicia la transición
@@ -60,14 +67,18 @@ export default function ControlsWrapper({ onMobileHandlers }) {
   };
 
   const handleMobileLook = (look) => {
-    // Ajustar sensibilidad
-    const sensitivity = 0.003;
+    // Ajustar sensibilidad con suavizado
+    const sensitivity = 0.002; // Reducida para ser más suave
+    
+    // Aplicar curva de suavizado para movimientos pequeños
+    const smoothX = Math.sign(look.x) * Math.pow(Math.abs(look.x), 0.8);
+    const smoothY = Math.sign(look.y) * Math.pow(Math.abs(look.y), 0.8);
     
     // Yaw (rotación horizontal): rotación alrededor del eje Y
-    cameraRotation.current.x += look.x * sensitivity;
+    cameraRotation.current.x += smoothX * sensitivity;
     
     // Pitch (rotación vertical): rotación alrededor del eje X
-    cameraRotation.current.y += look.y * sensitivity;
+    cameraRotation.current.y += smoothY * sensitivity;
     
     // Limitar el pitch para evitar gimbal lock
     const maxPitch = Math.PI / 2 - 0.1; // Pequeño margen para evitar el punto de gimbal lock
@@ -213,25 +224,44 @@ export default function ControlsWrapper({ onMobileHandlers }) {
       if (move.current.left) direction.current.x -= 1;
       if (move.current.right) direction.current.x += 1;
     } else {
-      // Movimiento para móviles (joystick) - Y invertido para movimiento natural
+      // Movimiento para móviles (joystick) - Arriba del joystick = adelante
       direction.current.x = mobileMovement.current.x;
-      direction.current.z = -mobileMovement.current.y; // Invertir Y para que arriba = adelante
+      direction.current.z = mobileMovement.current.y; // Arriba del joystick = hacia adelante (negativo en Z)
     }
     
+    // Normalizar dirección
     direction.current.normalize();
+    
+    // Calcular velocidad objetivo
     if (direction.current.length() > 0) {
-      velocity.current.copy(direction.current).applyQuaternion(camera.quaternion).multiplyScalar(speed.current * delta);
-      velocity.current.y = 0;
+      targetVelocity.current.copy(direction.current).applyQuaternion(camera.quaternion).multiplyScalar(speed.current);
+      targetVelocity.current.y = 0;
     } else {
-      velocity.current.set(0, 0, 0);
+      targetVelocity.current.set(0, 0, 0);
+    }
+    
+    // Aplicar aceleración suave (interpolación exponencial)
+    const smoothing = direction.current.length() > 0 ? maxAcceleration : deceleration;
+    const factor = 1 - Math.exp(-smoothing * delta);
+    
+    // Interpolar hacia la velocidad objetivo
+    velocity.current.lerp(targetVelocity.current, factor);
+    
+    // Agregar un poco de momentum/inercia cuando se detiene
+    if (direction.current.length() === 0) {
+      momentum.current.copy(velocity.current).multiplyScalar(0.95); // Inercia gradual
+      velocity.current.add(momentum.current.multiplyScalar(delta * 2));
+    } else {
+      momentum.current.set(0, 0, 0);
     }
 
     // Salto y gravedad
     camera.position.y += verticalVelocity.current * delta;
     verticalVelocity.current -= gravity * delta;
 
-    // Movimiento horizontal
-    const nextPos = camera.position.clone().add(velocity.current);
+    // Movimiento horizontal con velocidad suave
+    const horizontalMovement = velocity.current.clone().multiplyScalar(delta);
+    const nextPos = camera.position.clone().add(horizontalMovement);
     nextPos.y = camera.position.y; // Mantener la altura actual para la colisión
     if (isOnFloor(nextPos)) {
       camera.position.x = nextPos.x;
@@ -245,11 +275,21 @@ export default function ControlsWrapper({ onMobileHandlers }) {
       isJumping.current = false;
     }
 
-    // Agacharse
-    if (isCrouching.current) {
-      camera.position.y = crouchHeight;
-    } else if (camera.position.y < standHeight) {
-      camera.position.y += 5 * delta;
+    // Agacharse con transición suave
+    if (isCrouching.current && !crouchAnimating.current) {
+      const targetY = crouchHeight;
+      const currentY = camera.position.y;
+      const diff = targetY - currentY;
+      if (Math.abs(diff) > 0.01) {
+        camera.position.y += diff * crouchSpeed * delta;
+      } else {
+        camera.position.y = targetY;
+      }
+    } else if (!isCrouching.current && !crouchAnimating.current && camera.position.y < standHeight) {
+      const targetY = standHeight;
+      const currentY = camera.position.y;
+      const diff = targetY - currentY;
+      camera.position.y += diff * crouchSpeed * delta;
       if (camera.position.y > standHeight) camera.position.y = standHeight;
     }
   });

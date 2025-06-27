@@ -305,14 +305,12 @@ export default function Room() {
         scale={[3.5, 3.5, 3.5]} 
       />
 
-      
       {/* Cartel de sponsorship - fondo lejano */}
       <SponsorshipBillboard 
         position={[-20, 40, 0]} 
         rotation={[1, Math.PI / 3,  -1]} 
         scale={[3, 3, 3]} 
       />
-
      
       {/* Techo sobre la habitación 1 */}
       <RoofSide position={[0, 3.4, 17]} scale={[1, 1, 6]} rotation={[0, Math.PI / 2, 0]} />
@@ -352,7 +350,7 @@ export default function Room() {
       />
       <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
       {/* Arandela negra parada - Torus */}
-      <mesh position={[46, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
+      <mesh position={[44, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
         <torusGeometry args={[5, 1, 16, 100]} />
         <meshStandardMaterial color="white" />
       </mesh>

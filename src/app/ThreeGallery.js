@@ -63,6 +63,14 @@ export default function ThreeGallery() {
     state.camera.lookAt(0, 1.2, -1);
     // Hacemos que la cámara vea tanto la layer 0 (default) como la 1 (cueva)
     state.camera.layers.enable(1);
+    
+    // Configuraciones para movimiento más suave
+    state.gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    state.gl.shadowMap.enabled = true;
+    state.gl.shadowMap.type = require('three').PCFSoftShadowMap;
+    
+    // Optimizar renderizado para mejor fluidez
+    state.gl.outputColorSpace = require('three').SRGBColorSpace;
   }, []);
 
   // Handler para recibir los handlers móviles del ControlsWrapper
@@ -99,9 +107,13 @@ export default function ThreeGallery() {
           gl={{
             antialias: true,
             alpha: false,
-            powerPreference: "high-performance"
+            powerPreference: "high-performance",
+            stencil: false,
+            depth: true
           }}
           dpr={Math.min(window.devicePixelRatio, 2)}
+          frameloop="always"
+          performance={{ min: 0.2 }}
         >
           <Suspense fallback={<SceneFallback />}>
             <SkyStarsPlane />
