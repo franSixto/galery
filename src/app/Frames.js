@@ -101,41 +101,41 @@ export default function Frames() {
   // Define cada cuadro con sus propiedades
   const frames = [
     // Cuadros estaticos
-    { pos: [-0, 1.2, -3.85], rot: [0, 0, 0], url: '/1.webp', width: 2.5, height: 2.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
-    { pos: [0, 0.7, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.webp', width: 1, height: 1.3, frameColor: '#fff', name: 'Valentin Vidal', price: '0', buyUrl: 'https://ejemplo.com/compra/2', hideQR: true, hidePrice: true },
+    { pos: [2, 1.05, -3.5], rot: [0, 0, 0], url: '/1.webp', width: 2.7, height: 2.7, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
+    { pos: [0, 0.7, 25.02], rot: [0, -Math.PI / 1, 0], url: '/vidal.webp', width: 1, height: 1.4, frameColor: '#fff', name: 'Valentin Vidal', price: '0', buyUrl: 'https://ejemplo.com/compra/2', hideQR: true, hidePrice: true },
     { pos: [120, 1.7, 13], rot: [0, -Math.PI / 2, 0], url: '/2.webp', width: 6, height: 4, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
-    { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.webp', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
-    { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.webp', width: 1.7, height: 1.7, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
-    { pos: [5.95, 1, 0.6], rot: [0, -Math.PI / 2, 0], url: '/5.webp', width: 4.2, height: 2.2, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
+    { pos: [-5.95, 1.2, -2], rot: [0, Math.PI / 2, 0], url: '/3.webp', width: 3, height: 2, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
+    { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.webp', width: 3, height: 2, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
+    { pos: [5.95, 1, 0.6], rot: [0, -Math.PI / 2, 0], url: '/5.webp', width: 2.8, height: 2.8, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
     { pos: [-5.95, 1.5, 12.5], rot: [0, Math.PI / 2, 0], url: '/6.webp', width: 6, height: 3.6, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7' },
     // Cuadros pasillo
     { pos: [13, 1, 10], rot: [0, 0, 0], url: '/1.webp', width: 2.5, height: 2.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
     { pos: [19, 1.7, 10], rot: [Math.PI / 7, 0, 0], url: '/7.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
-    { pos: [25, 3.6, 11], rot: [Math.PI / 4, 0, 0], url: '/8.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
-    { pos: [32, 4, 12], rot: [Math.PI / 2.5, 0, 0], url: '/9.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
+    { pos: [25, 3.6, 11], rot: [Math.PI / 4, 0, 0], url: '/8.webp', width: 3, height: 3, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
+    { pos: [32, 4, 12], rot: [Math.PI / 2.5, 0, 0], url: '/9.webp', width: 3, height: 3, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
     { pos: [38, 4, 13], rot: [Math.PI / 2, 0, 0], url: '/10.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
     
     { pos: [14, 1, 16], rot: [0, Math.PI, 0], url: '/2.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1' },
     { pos: [19, 0, 16], rot: [Math.PI / 7, Math.PI, 0], url: '/4.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3' },
     { pos: [25, -1, 15], rot: [Math.PI / 4, Math.PI, 0], url: '/6.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4' },
-    { pos: [32, -2, 14], rot: [Math.PI / 2.5, Math.PI, 0], url: '/7.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
-    { pos: [38, -2, 13], rot: [Math.PI / 2, Math.PI, 0], url: '/9.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
+    { pos: [32, -2, 14], rot: [Math.PI / 2.5, Math.PI, 0], url: '/12.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5' },
+    { pos: [38, -2, 13], rot: [Math.PI / 2, Math.PI, 0], url: '/9.webp', width: 3, height: 3, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6' },
     // flotantes
-    { pos: [63, 1, 7], rot: [0, 0, 0], url: '/11.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1', floating: true },
+    { pos: [63, 1, 7], rot: [0, 0, 0], url: '/11.webp', width: 4.5, height: 4.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1', floating: true },
     { pos: [69, 1.2, 7], rot: [0 , 0, 0], url: '/10.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3', floating: true },
     { pos: [75, 1.4, 8], rot: [0 , 0, 0], url: '/3.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4', floating: true },
     { pos: [81, 1.6, 8], rot: [0, 0, 0], url: '/4.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5', floating: true },
-    { pos: [87, 1.4, 8], rot: [0 , 0, 0], url: '/5.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6', floating: true },
-    { pos: [95, 1.2, 9], rot: [0, 0, 0], url: '/8.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7', floating: true },
-    { pos: [103, 1, 9], rot: [0, 0, 0], url: '/9.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/9', floating: true },
+    { pos: [87, 1.4, 8], rot: [0 , 0, 0], url: '/5.webp', width: 4.5, height: 4.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6', floating: true },
+    { pos: [95, 1.2, 9], rot: [0, 0, 0], url: '/8.webp', width: 5, height: 5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7', floating: true },
+    { pos: [103, 1, 9], rot: [0, 0, 0], url: '/9.webp', width: 4.5, height: 4.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/9', floating: true },
     
     { pos: [63, 1, 18], rot: [0, Math.PI, 0], url: '/1.webp', width: 4.5, height: 4.5, frameColor: '#fff', name: 'Atardecer', price: '0.8', buyUrl: 'https://ejemplo.com/compra/1', floating: true },
     { pos: [69, 1.2, 18], rot: [0, Math.PI, 0], url: '/2.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Montañas', price: '0.1', buyUrl: 'https://ejemplo.com/compra/3', floating: true },
     { pos: [75, 1.4, 19], rot: [0, Math.PI, 0], url: '/3.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Ciudad', price: '0.15', buyUrl: 'https://ejemplo.com/compra/4', floating: true },
-    { pos: [81, 1.6, 19], rot: [0, Math.PI, 0], url: '/4.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5', floating: true },
-    { pos: [87, 1.4, 19], rot: [0, Math.PI, 0], url: '/5.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6', floating: true },
+    { pos: [81, 1.6, 19], rot: [0, Math.PI, 0], url: '/7.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Campo', price: '0.25', buyUrl: 'https://ejemplo.com/compra/5', floating: true },
+    { pos: [87, 1.4, 19], rot: [0, Math.PI, 0], url: '/5.webp', width: 4.5, height: 4.5, frameColor: '#fff', name: 'Marina', price: '0.3', buyUrl: 'https://ejemplo.com/compra/6', floating: true },
     { pos: [95, 1.2, 20], rot: [0, Math.PI, 0], url: '/6.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/7', floating: true },
-    { pos: [103, 1, 20], rot: [0, Math.PI, 0], url: '/9.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/9', floating: true },
+    { pos: [103, 1, 20], rot: [0, Math.PI, 0], url: '/12.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'Miniatura', price: '0.15', buyUrl: 'https://ejemplo.com/compra/9', floating: true },
   ];
   return (
     <group>

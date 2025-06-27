@@ -5,6 +5,22 @@ import Link from 'next/link';
 import ArtGallery from './ArtGallery';
 import { motion } from 'framer-motion';
 
+// Artworks con títulos
+const artworks = [
+    { id: 1, src: '/1.webp', title: 'Nacimiento de un neo espacio' },
+    { id: 2, src: '/2.webp', title: 'La hora exacta del destino' },
+    { id: 3, src: '/3.webp', title: 'Entre la jungla y el que todo lo ve' },
+    { id: 4, src: '/4.webp', title: 'A través de la muerte no puedes estar solo' },
+    { id: 5, src: '/5.webp', title: 'No hay fin para esta ilusión' },
+    { id: 6, src: '/6.webp', title: 'Dónde comienza la eternidad de la libertad del yo' },
+    { id: 7, src: '/7.webp', title: 'Todas mis emociones, un campo de investigación' },
+    { id: 8, src: '/8.webp', title: 'La oscuridad teme por su soledad' },
+    { id: 9, src: '/9.webp', title: 'Algunos frutos de la soledad' },
+    { id: 10, src: '/10.webp', title: 'Desechos espaciales a bordo' },
+    { id: 11, src: '/11.webp', title: 'La pesadilla del trastorno' },
+    { id: 12, src: '/12.webp', title: 'Sun and Moon (Yin-Yang)' },
+];
+
 // Componente para íconos de controles
 const ControlIcon = ({ label, keys }) => (
     <motion.div 
@@ -156,7 +172,7 @@ export default function IntroScreen({ onEnter }) {
     const [isMobileDevice, setIsMobileDevice] = useState(false);
     const [backgroundImages] = useState([
         '/1.webp', '/2.webp', '/3.webp', '/4.webp', '/5.webp', 
-        '/6.webp', '/7.webp', '/8.webp', '/9.webp', '/10.webp', '/11.webp'
+        '/6.webp', '/7.webp', '/8.webp', '/9.webp', '/10.webp', '/11.webp', '/12.webp'
     ]);
 
     useEffect(() => {
@@ -227,20 +243,56 @@ export default function IntroScreen({ onEnter }) {
             
             {/* Mosaico de imágenes de la galería como fondo */}
             <div className="fixed inset-0 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 opacity-15 pointer-events-none">
-                {backgroundImages.map((img, index) => (
-                    <motion.div
-                        key={index}
-                        className="bg-cover bg-center"
-                        style={{ backgroundImage: `url('${img}')` }}
-                        initial={{ opacity: 0, scale: 1.1 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ 
-                            duration: 1.5, 
-                            delay: index * 0.1,
-                            ease: "easeOut" 
-                        }}
-                    />
-                ))}
+                {backgroundImages.map((img, index) => {
+                    // Obtener el título correspondiente del array artworks
+                    const artwork = artworks.find(art => art.src === img);
+                    const title = artwork ? artwork.title : '';
+                    
+                    return (
+                        <motion.div
+                            key={index}
+                            className="relative bg-cover bg-center"
+                            style={{ backgroundImage: `url('${img}')` }}
+                            initial={{ opacity: 0, scale: 1.1 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ 
+                                duration: 1.5, 
+                                delay: index * 0.1,
+                                ease: "easeOut" 
+                            }}
+                        >
+                            {title && (
+                                <>
+                                    {/* Overlay sutil para el título */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                                    
+                                    {/* Título de la obra */}
+                                    <motion.div 
+                                        className="absolute bottom-0 left-0 right-0 p-1"
+                                        initial={{ opacity: 0, y: 5 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ 
+                                            duration: 0.8, 
+                                            delay: index * 0.1 + 0.5,
+                                            ease: "easeOut" 
+                                        }}
+                                    >
+                                        <p 
+                                            className="text-gray-300 text-xs font-light leading-tight text-center"
+                                            style={{ 
+                                                fontFamily: "'Pixelify Sans', sans-serif",
+                                                textShadow: '0 1px 2px rgba(0,0,0,0.8)',
+                                                fontSize: 'clamp(0.4rem, 0.6vw, 0.6rem)'
+                                            }}
+                                        >
+                                            {title}
+                                        </p>
+                                    </motion.div>
+                                </>
+                            )}
+                        </motion.div>
+                    );
+                })}
             </div>
             <div className="fixed inset-0 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none"></div>
 

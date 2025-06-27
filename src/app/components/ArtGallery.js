@@ -5,91 +5,133 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const artworks = [
-    { id: 1, src: '/1.webp', title: 'Artwork 1' },
-    { id: 2, src: '/2.webp', title: 'Artwork 2' },
-    { id: 3, src: '/3.webp', title: 'Artwork 3' },
-    { id: 4, src: '/4.webp', title: 'Artwork 4' },
-    { id: 5, src: '/5.webp', title: 'Artwork 5' },
-    { id: 6, src: '/6.webp', title: 'Artwork 6' },
-    { id: 7, src: '/7.webp', title: 'Artwork 7' },
-    { id: 8, src: '/8.webp', title: 'Artwork 8' },
-    { id: 9, src: '/9.webp', title: 'Artwork 9' },
-    { id: 10, src: '/10.webp', title: 'Artwork 10' },
-    { id: 11, src: '/11.webp', title: 'Artwork 11' },
+    { id: 1, src: '/1.webp', title: 'Nacimiento de un neo espacio' },
+    { id: 2, src: '/2.webp', title: 'La hora exacta del destino' },
+    { id: 3, src: '/3.webp', title: 'Entre la jungla y el que todo lo ve' },
+    { id: 4, src: '/4.webp', title: 'A través de la muerte no puedes estar solo' },
+    { id: 5, src: '/5.webp', title: 'No hay fin para esta ilusión' },
+    { id: 6, src: '/6.webp', title: 'Dónde comienza la eternidad de la libertad del yo' },
+    { id: 7, src: '/7.webp', title: 'Todas mis emociones, un campo de investigación' },
+    { id: 8, src: '/8.webp', title: 'La oscuridad teme por su soledad' },
+    { id: 9, src: '/9.webp', title: 'Algunos frutos de la soledad' },
+    { id: 10, src: '/10.webp', title: 'Desechos espaciales a bordo' },
+    { id: 11, src: '/11.webp', title: 'La pesadilla del trastorno' },
+    { id: 12, src: '/12.webp', title: 'Sun and Moon (Yin-Yang)' }
 ];
 
-const ArtworkCard = ({ src, title, onImageClick, index }) => (
-    <motion.div 
-        className="overflow-hidden rounded-xl shadow-lg cursor-pointer group relative"
-        onClick={() => onImageClick(src)}            
-        whileHover={{ 
-                scale: 1.08, 
-                y: -12,
-                rotateY: 5,
-                rotateX: 5,
-                transition: { duration: 0.4, ease: "easeOut" }
-            }}
-        whileTap={{ 
-            scale: 0.95,
-            transition: { duration: 0.1 }
-        }}
-        initial={{ 
-            opacity: 0, 
-            y: 60,
-            rotateX: 10,
-            filter: "blur(4px)"
-        }}
-        whileInView={{ 
-            opacity: 1, 
-            y: 0,
-            rotateX: 0,
-            filter: "blur(0px)",
-            transition: { 
-                delay: index * 0.1,
-                duration: 0.8,
-                ease: "easeOut"
-            }
-        }}
-        viewport={{ once: true, amount: 0.3 }}
-        style={{ transformStyle: "preserve-3d" }}
-    >
-        <motion.div
-            className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/10 opacity-0 z-10 rounded-xl backdrop-blur-sm flex items-center justify-center"
+const ArtworkCard = ({ src, title, onImageClick, index }) => {
+    const [isHovered, setIsHovered] = useState(false);
+
+    return (
+        <motion.div 
+            className="cursor-pointer group relative flex flex-col"
+            onClick={() => onImageClick(src)}
+            onHoverStart={() => setIsHovered(true)}
+            onHoverEnd={() => setIsHovered(false)}            
             whileHover={{ 
-                opacity: 1,
-                backdropFilter: "blur(8px)"
-            }}
-            transition={{ duration: 0.3 }}
-        >
-            <motion.span 
-                className="text-white font-semibold text-lg tracking-wide"
-                style={{
-                    textShadow: '0 2px 8px rgba(0,0,0,0.8)',
-                    fontFamily: "'Pixelify Sans', sans-serif"
+                    scale: 1.08, 
+                    y: -12,
+                    rotateY: 5,
+                    rotateX: 5,
+                    transition: { duration: 0.4, ease: "easeOut" }
                 }}
-                initial={{ opacity: 0, y: 10 }}
-                whileHover={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.2 }}
-            >
-                OPEN IN LIGHTBOX
-            </motion.span>
-        </motion.div>
-        <motion.div
-            className="w-100 h-75"
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            whileTap={{ 
+                scale: 0.95,
+                transition: { duration: 0.1 }
+            }}
+            initial={{ 
+                opacity: 0, 
+                y: 60,
+                rotateX: 10,
+                filter: "blur(4px)"
+            }}
+            whileInView={{ 
+                opacity: 1, 
+                y: 0,
+                rotateX: 0,
+                filter: "blur(0px)",
+                transition: { 
+                    delay: index * 0.1,
+                    duration: 0.8,
+                    ease: "easeOut"
+                }
+            }}
+            viewport={{ once: true, amount: 0.3 }}
+            style={{ transformStyle: "preserve-3d" }}
         >
-            <Image 
-                src={src} 
-                alt={title} 
-                width={500} 
-                height={500} 
-                className="h-75 object-cover object-center transition-all duration-500 group-hover:brightness-110" 
-               
-            />
+            {/* Contenedor de la imagen - completamente redondeada */}
+            <motion.div
+                className="relative w-full h-75 overflow-hidden rounded-xl shadow-lg mb-4"
+                whileHover={{ scale: 1.1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+            >
+                {/* Capa de blur para el fondo */}
+                <motion.div
+                    className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/10 z-10"
+                    animate={{ 
+                        opacity: isHovered ? 1 : 0,
+                        backdropFilter: isHovered ? "blur(8px)" : "blur(0px)"
+                    }}
+                    transition={{ duration: 0.3 }}
+                />
+                
+                {/* Texto "OPEN IN LIGHTBOX" sin blur */}
+                <motion.div
+                    className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
+                    animate={{ 
+                        opacity: isHovered ? 1 : 0
+                    }}
+                    transition={{ duration: 0.3 }}
+                >
+                    <motion.span 
+                        className="text-white font-semibold text-lg tracking-wide"
+                        style={{
+                            textShadow: '0 2px 8px rgba(0,0,0,0.8)',
+                            fontFamily: "'Pixelify Sans', sans-serif"
+                        }}
+                        animate={{ 
+                            opacity: isHovered ? 1 : 0, 
+                            y: isHovered ? 0 : 10 
+                        }}
+                        transition={{ delay: isHovered ? 0.1 : 0, duration: 0.2 }}
+                    >
+                        OPEN IN LIGHTBOX
+                    </motion.span>
+                </motion.div>
+                
+                <Image 
+                    src={src} 
+                    alt={title} 
+                    width={500} 
+                    height={500} 
+                    className="w-full h-full object-cover object-center transition-all duration-500 group-hover:brightness-110" 
+                />
+            </motion.div>
+            
+            {/* Título de la obra - separado completamente */}
+            <motion.div 
+                className="px-2"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ 
+                    delay: index * 0.1 + 0.3,
+                    duration: 0.6,
+                    ease: "easeOut"
+                }}
+            >
+                <h3 
+                    className="text-gray-300 text-sm font-medium text-center leading-relaxed"
+                    style={{ 
+                        fontFamily: "'Pixelify Sans', sans-serif",
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)'
+                    }}
+                >
+                    {title}
+                </h3>
+            </motion.div>
         </motion.div>
-    </motion.div>
-);
+    );
+};
 
 export default function ArtGallery() {
     const [selectedImage, setSelectedImage] = useState(null);
