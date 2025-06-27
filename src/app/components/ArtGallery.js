@@ -201,7 +201,7 @@ export default function ArtGallery() {
                             transition: { duration: 0.3 }
                         }}
                     >
-                        Our Collection
+                        The Artworks
                     </motion.h2>
                     <motion.p 
                         className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed"
@@ -209,7 +209,7 @@ export default function ArtGallery() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3, duration: 0.6 }}
                     >
-                        Textures used in the gallery, each with its own story and style. Explore our collection of three-dimensional works that will transport you to a world of creativity and art.
+                        Here you’ll find the pieces used in the making of the gallery. Original artworks by Valentín that inspired and shaped the space.
                     </motion.p>
                 </motion.div>
                 
