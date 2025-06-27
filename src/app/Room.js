@@ -350,8 +350,8 @@ export default function Room() {
       />
       <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
       {/* Arandela negra parada - Torus */}
-      <mesh position={[44, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
-        <torusGeometry args={[5, 1, 16, 100]} />
+      <mesh position={[44.5, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
+        <torusGeometry args={[5.4, 1, 16, 100]} />
         <meshStandardMaterial color="white" />
       </mesh>
       <mesh position={[49, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
