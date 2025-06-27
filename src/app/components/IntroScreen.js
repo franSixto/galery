@@ -190,6 +190,7 @@ export default function IntroScreen({ onEnter }) {
                                     border: '1px solid rgba(255,255,255,0.2)',
                                     boxShadow: `
                                         0 8px 32px rgba(0,0,0,0.3),
+                                        0 0 20px rgba(255,255,255,0.1),
                                         inset 0 1px 0 rgba(255,255,255,0.2),
                                         inset 0 -1px 0 rgba(0,0,0,0.1)
                                     `
@@ -199,10 +200,10 @@ export default function IntroScreen({ onEnter }) {
                                     backdropFilter: 'blur(30px)',
                                     boxShadow: `
                                         0 12px 48px rgba(0,0,0,0.4),
+                                        0 0 40px rgba(255,255,255,0.2),
                                         0 0 0 1px rgba(255,255,255,0.3),
                                         inset 0 2px 0 rgba(255,255,255,0.3),
-                                        inset 0 -2px 0 rgba(0,0,0,0.2),
-                                        0 0 60px rgba(255,255,255,0.1)
+                                        inset 0 -2px 0 rgba(0,0,0,0.2)
                                     `,
                                     transition: { duration: 0.3 }
                                 }}
@@ -224,62 +225,71 @@ export default function IntroScreen({ onEnter }) {
                                     }
                                 }}
                             >
-                                {/* Líneas geométricas que se desvanecen */}
-                                <div className="absolute inset-0 overflow-hidden rounded-full">
-                                    {[...Array(6)].map((_, i) => (
-                                        <motion.div
-                                            key={i}
-                                            className="absolute bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                                            style={{
-                                                width: '100%',
-                                                height: '1px',
-                                                top: `${20 + i * 15}%`,
-                                                left: 0,
-                                            }}
-                                            initial={{ 
-                                                scaleX: 0,
-                                                opacity: 0
-                                            }}
-                                            animate={{
-                                                scaleX: [0, 1, 0],
-                                                opacity: [0, 0.6, 0],
-                                            }}
-                                            transition={{
-                                                duration: 3 + i * 0.5,
-                                                repeat: Infinity,
-                                                ease: "easeInOut",
-                                                delay: i * 0.4
-                                            }}
-                                        />
-                                    ))}
-                                </div>
-
-                                {/* Resplandor central animado */}
+                                {/* Flash de iluminación sutil */}
                                 <motion.div 
-                                    className="absolute inset-0 rounded-full opacity-30"
+                                    className="absolute inset-0 rounded-full"
                                     style={{
-                                        background: 'radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%)'
+                                        background: 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 50%, transparent 80%)'
                                     }}
                                     animate={{
-                                        scale: [1, 1.2, 1],
-                                        opacity: [0.2, 0.4, 0.2],
+                                        opacity: [0, 0.6, 0],
+                                        scale: [0.8, 1.1, 0.8],
                                     }}
                                     transition={{
-                                        duration: 2,
+                                        duration: 4.5,
                                         repeat: Infinity,
                                         ease: "easeInOut"
                                     }}
                                 />
 
-                                {/* Ondas expansivas */}
-                                <motion.div 
-                                    className="absolute inset-0 rounded-full border-2 border-white/30"
+                                {/* Efecto de borde brillante */}
+                                <motion.div
+                                    className="absolute inset-0 rounded-full"
+                                    style={{
+                                        background: 'transparent',
+                                        border: '2px solid transparent',
+                                        backgroundImage: 'linear-gradient(45deg, rgba(255,255,255,0.4), transparent, rgba(255,255,255,0.4))',
+                                        backgroundOrigin: 'border-box',
+                                        backgroundClip: 'border-box',
+                                    }}
                                     animate={{
-                                        scale: [1, 1.5, 1],
-                                        opacity: [0.6, 0, 0.6],
+                                        opacity: [0.3, 1, 0.3],
                                     }}
                                     transition={{
-                                        duration: 1.5,
+                                        duration: 3,
+                                        repeat: Infinity,
+                                        ease: "easeInOut"
+                                    }}
+                                />
+
+                                {/* Destello lateral suavizado */}
+                                <motion.div
+                                    className="absolute top-0 left-0 w-full h-full rounded-full overflow-hidden"
+                                    style={{
+                                        background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
+                                        filter: 'blur(8px)',
+                                    }}
+                                    animate={{
+                                        x: ['-100%', '100%'],
+                                        opacity: [0, 0.8, 0],
+                                    }}
+                                    transition={{
+                                        duration: 3.5,
+                                        repeat: Infinity,
+                                        ease: "easeInOut",
+                                        repeatDelay: 3
+                                    }}
+                                />
+
+                                {/* Ondas de iluminación desde el centro */}
+                                <motion.div 
+                                    className="absolute inset-0 rounded-full border border-white/30"
+                                    animate={{
+                                        scale: [1, 1.3, 1],
+                                        opacity: [0.8, 0, 0.8],
+                                    }}
+                                    transition={{
+                                        duration: 2,
                                         repeat: Infinity,
                                         ease: "easeOut"
                                     }}
@@ -287,14 +297,12 @@ export default function IntroScreen({ onEnter }) {
 
                                 {/* Texto principal con efectos */}
                                 <motion.span 
-                                    className="relative z-20 text-white font-black drop-shadow-lg"
+                                    className="relative z-20 text-white font-black"
                                     style={{
-                                        textShadow: '0 0 20px rgba(255,255,255,0.3)',
                                         fontFamily: "'Pixelify Sans', sans-serif"
                                     }}
                                     whileHover={{ 
-                                        y: -3,
-                                        textShadow: '0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4)'
+                                        y: -3
                                     }}
                                     transition={{ duration: 0.2 }}
                                 >
