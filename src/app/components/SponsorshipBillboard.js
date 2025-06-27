@@ -106,31 +106,11 @@ export default function SponsorshipBillboard({ position = [0, 0, 0], rotation = 
 
       {/* LOGO DE EJEMPLO - ÁREA CENTRAL */}
       <group ref={logoRef}>
-        {/* Fondo del logo */}
-        <mesh position={[0, 0.4, 0.12]}>
-          <boxGeometry args={[3, 1.2, 0.02]} />
-          <meshStandardMaterial 
-            color="#ffffff"
-            metalness={0.1}
-            roughness={0.2}
-          />
-        </mesh>
-        
-        {/* Logo de ejemplo */}
-        <mesh position={[0, 0.4, 0.13]}>
-          <boxGeometry args={[2.6, 0.8, 0.01]} />
-          <meshStandardMaterial 
-            map={logoTexture}
-            transparent={true}
-            opacity={0.9}
-          />
-        </mesh>
-
         {/* Texto "EXAMPLE LOGO" */}
         <Text
-          position={[0, -0.1, 0.13]}
-          fontSize={0.15}
-          color="#666666"
+          position={[0, 0.5, 0.13]}
+          fontSize={0.9}
+          color="white"
           anchorX="center"
           anchorY="middle"
           font="/PixelifySans-Regular.ttf"

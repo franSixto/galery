@@ -291,7 +291,7 @@ export default function Room() {
           // { numero: '<', titulo: 'QR CODE', subtitulo: ' QR Código', position: [-5.8, 1.47, 8.9], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
           // Temporalmente oculto - NAME AND PRICE
           // { numero: '<', titulo: 'NAME AND PRICE', subtitulo: 'Nombre y precio', position: [-5.8, -0.7, 14.5], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
-          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo re loco', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
+          { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo imposible', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0], scale: [1,1,1] },
           { numero: 'HEY!', titulo: 'THANKS FOR YOUR VISIT', subtitulo: 'Gracias por tu visita', position: [1, 4.6, 15.9], rotation: [0, Math.PI, 0], scale: [1,1,1] },
@@ -300,16 +300,16 @@ export default function Room() {
       
       {/* Cartel de sponsorship principal - esquina derecha */}
       <SponsorshipBillboard 
-        position={[145, 25, 13]} 
+        position={[160, 35, 13]} 
         rotation={[0, -Math.PI / 2, 0]} 
-        scale={[3.5, 3.5, 3.5]} 
+        scale={[6, 6, 6]} 
       />
 
       {/* Cartel de sponsorship - fondo lejano */}
       <SponsorshipBillboard 
-        position={[-20, 40, 0]} 
-        rotation={[1, Math.PI / 3,  -1]} 
-        scale={[3, 3, 3]} 
+        position={[-19, 39, 0]} 
+        rotation={[1, Math.PI / 9,  -1]} 
+        scale={[4, 4, 4]} 
       />
      
       {/* Techo sobre la habitación 1 */}
