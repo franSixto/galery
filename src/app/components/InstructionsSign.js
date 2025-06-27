@@ -20,7 +20,7 @@ export default function InstructionsSign({ position = [0, 2, 17.5], scale = [1, 
         outlineColor="#000"
         outlineWidth={0.02}
       >
-        {`Bienvenido a la Galería de Valentin Vidal\n\n- Usa WASD para moverte\n\n- Mouse para mirar\n\n- Disfruta explorando las obras de arte en este espacio virtual\n\n- Hecho en colaboración con Fran Sixto. fransixto.com.ar`}
+        {`Welcome to Valentin Vidal's Gallery\n\n- Use WASD to move\n\n- Mouse to look around\n\n- Enjoy exploring the artworks in this virtual space\n\n- Made in collaboration with Fran Sixto. fransixto.com.ar`}
       </Text>
     </group>
   );
