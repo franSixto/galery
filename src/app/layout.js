@@ -12,10 +12,45 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Galería 3D - Experiencia Inmersiva",
-  description: "Explora una galería virtual única donde el arte cobra vida. Navegación libre en espacios tridimensionales.",
-  keywords: "galería, 3D, arte virtual, experiencia inmersiva, WebGL, Three.js",
-  author: "Galería Virtual",
+  title: "Officina Artis - 3D Immersive Gallery",
+  description: "Explore a unique virtual gallery where art comes to life. Navigate freely through three-dimensional spaces and discover Valentín Vidal's extraordinary digital artworks.",
+  keywords: "3D gallery, virtual art, immersive experience, WebGL, Three.js, digital art, interactive gallery, Valentin Vidal, virtual reality",
+  author: "Francisco Sixto & Valentín Vidal Herrera",
+  openGraph: {
+    title: "Officina Artis - 3D Immersive Gallery",
+    description: "Explore a unique virtual gallery where art comes to life. Navigate freely through three-dimensional spaces and discover extraordinary digital artworks.",
+    url: "https://officina-artis.com",
+    siteName: "Officina Artis",
+    images: [
+      {
+        url: "/meta-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Officina Artis - 3D Virtual Gallery Experience",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Officina Artis - 3D Immersive Gallery",
+    description: "Explore a unique virtual gallery where art comes to life. Navigate freely through three-dimensional spaces.",
+    images: ["/meta-image.jpg"],
+    creator: "@vidalherrerav",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  manifest: "/manifest.json",
 };
 
 export const viewport = {

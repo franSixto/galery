@@ -1,0 +1,24 @@
+{
+  "name": "Officina Artis - 3D Immersive Gallery",
+  "short_name": "Officina Artis",
+  "description": "Explore a unique virtual gallery where art comes to life. Navigate freely through three-dimensional spaces.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ffffff",
+  "orientation": "landscape-primary",
+  "icons": [
+    {
+      "src": "/meta-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/F-150x150.webp",
+      "sizes": "150x150",
+      "type": "image/webp"
+    }
+  ],
+  "categories": ["art", "gallery", "3d", "virtual", "immersive"]
+}

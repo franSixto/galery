@@ -5,17 +5,17 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const artworks = [
-    { id: 1, src: '/1.webp', title: 'Nacimiento de un neo espacio' },
-    { id: 2, src: '/2.webp', title: 'La hora exacta del destino' },
-    { id: 3, src: '/3.webp', title: 'Entre la jungla y el que todo lo ve' },
-    { id: 4, src: '/4.webp', title: 'A través de la muerte no puedes estar solo' },
-    { id: 5, src: '/5.webp', title: 'No hay fin para esta ilusión' },
-    { id: 6, src: '/6.webp', title: 'Dónde comienza la eternidad de la libertad del yo' },
-    { id: 7, src: '/7.webp', title: 'Todas mis emociones, un campo de investigación' },
-    { id: 8, src: '/8.webp', title: 'La oscuridad teme por su soledad' },
-    { id: 9, src: '/9.webp', title: 'Algunos frutos de la soledad' },
-    { id: 10, src: '/10.webp', title: 'Desechos espaciales a bordo' },
-    { id: 11, src: '/11.webp', title: 'La pesadilla del trastorno' },
+    { id: 1, src: '/1.webp', title: 'Birth of a Neo Space' },
+    { id: 2, src: '/2.webp', title: 'The Exact Hour of Destiny' },
+    { id: 3, src: '/3.webp', title: 'Between the Jungle and the All-Seeing' },
+    { id: 4, src: '/4.webp', title: 'Through Death You Cannot Be Alone' },
+    { id: 5, src: '/5.webp', title: 'There Is No End to This Illusion' },
+    { id: 6, src: '/6.webp', title: 'Where the Eternity of Self-Freedom Begins' },
+    { id: 7, src: '/7.webp', title: 'All My Emotions, a Field of Research' },
+    { id: 8, src: '/8.webp', title: 'Darkness Fears for Its Loneliness' },
+    { id: 9, src: '/9.webp', title: 'Some Fruits of Solitude' },
+    { id: 10, src: '/10.webp', title: 'Space Debris Aboard' },
+    { id: 11, src: '/11.webp', title: 'The Nightmare of Disorder' },
     { id: 12, src: '/12.webp', title: 'Sun and Moon (Yin-Yang)' }
 ];
 
