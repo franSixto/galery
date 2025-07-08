@@ -3,7 +3,6 @@ import React from 'react';
 import * as THREE from 'three';
 import {
   CyberpunkPlatform,
-  Curtain,
   Cave,
   Plant,
   PortalVideo,
@@ -65,13 +64,7 @@ export default function Room() {
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
         <Cave position={[0, 1, 26.8]} scale={[5, 5, 5]} />
       </group>
-      {/* Cortinas */}
-      <Curtain position={[5, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[3.5, 1, 16.1]} scale={[1.2, 1.5, 3]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[1.9, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[-2.1, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[-3.5, 1, 16.1]} scale={[2, 1.5, 3]} rotation={[0, Math.PI / 2, 0]} />
-      <Curtain position={[-5, 1, 16.1]} scale={[1.4, 1.5, 1.9]} rotation={[0, Math.PI / 2, 0]} />
+      
       {/* Pared fondo cuadro marmol */}
       <mesh receiveShadow position={[0.3, 0.5, 25.2]} rotation={[4.9, 0, 0]}>
         <boxGeometry args={[7, 0.2, 7]} />
@@ -123,7 +116,7 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.95}
+          opacity={0.65}
           metalness={1}
           envMapIntensity={0.1}
         />
@@ -145,7 +138,7 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.95}
+          opacity={0.65}
           metalness={1}
           envMapIntensity={0.7}
         />
@@ -167,7 +160,7 @@ export default function Room() {
           roughnessMap={wallRough}
           roughness={0.1}
           transparent={true}
-          opacity={0.99}
+          opacity={0.65}
           metalness={1}
           envMapIntensity={0.7}
         />
@@ -187,8 +180,8 @@ export default function Room() {
         />
       </mesh>
 
-      <mesh receiveShadow position={[-5.9, -6, 6.5]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[1, 10, 2]} />
+      <mesh receiveShadow position={[-4, 1.25, 16.7]} rotation={[0, Math.PI/2, 0]}>
+        <boxGeometry args={[1, 4.5, 3.5]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -200,8 +193,8 @@ export default function Room() {
           metalness={0}
         />
       </mesh>
-      <mesh receiveShadow position={[5.9, -6, 6.5]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[1, 10, 2]} />
+      <mesh receiveShadow position={[4, 1.25, 16.7]} rotation={[0, Math.PI/2, 0]}>
+        <boxGeometry args={[1, 4.5, 3.5]} />
         <meshStandardMaterial
           map={floorBase}
           aoMap={floorAO}
@@ -270,9 +263,7 @@ export default function Room() {
       {/* Plantas decorativas */}
 
       <Plant model={2} position={[-4, -1, -3]} scale={[1.5, 1.5, 1.5]} rotation={[0, Math.PI / 4, 0]} />
-      <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />
-      <Plant model={4} position={[-5.95, 0.2, 7]} scale={[0.8, 0.8, 0.8]} rotation={[0, Math.PI / 1, 0]} />
-      <Plant model={4} position={[5.95, 0.2, 6]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0, 0]} />
+      <Plant model={3} position={[5, -1, 12]} scale={[1.4, 1.4, 1.4]} rotation={[0, -Math.PI / 6, 0]} />      
       {/* Cartel de instrucciones */}
       <InstructionsSign position={[.9, .0, 18.139]} scale={[0.4, .47, 1]} rotation={[-.27, -Math.PI / 5.3, -.17]} />
       {/* Plantas adicionales */}
@@ -283,11 +274,6 @@ export default function Room() {
       <Señaletica
         señales={[
           { numero: 'A', titulo: 'THE GOAT ROOM', subtitulo: 'Salón de la cabra', position: [-4.1, 1, -3.8], scale: [1,1,1] },
-          // { numero: '!', titulo: 'INSTRUCTIONS', subtitulo: 'Instrucciones', position: [-6, 4.4, 14.5], rotation: [0, Math.PI / 2, 0], scale: [2,2,2] },
-          // Temporalmente oculto - QR CODE
-          // { numero: '<', titulo: 'QR CODE', subtitulo: ' QR Código', position: [-5.8, 1.47, 8.9], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
-          // Temporalmente oculto - NAME AND PRICE
-          // { numero: '<', titulo: 'NAME AND PRICE', subtitulo: 'Nombre y precio', position: [-5.8, -0.7, 14.5], rotation: [0, Math.PI / 2, 0], scale: [0.5,0.5,0.5] },
           { numero: 'B', titulo: 'IMPOSSIBLE HALL', subtitulo: 'Pasillo imposible', position: [5.9, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: 'C', titulo: 'OUTER SPACE', subtitulo: 'El espacio exterior', position: [56, 2.8, 12], rotation: [0, -Math.PI / 2, 0], scale: [1,1,1] },
           { numero: '<   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   <   ', titulo: 'AMAZING STUFF', subtitulo: 'Cosas increíbles', position: [11, 1, 9], rotation: [0, -Math.PI / 1, 0], scale: [1,1,1] },

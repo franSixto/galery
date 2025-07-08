@@ -82,6 +82,9 @@ export default function Frames() {
     { pos: [-5.95, 1.2, 2], rot: [0, Math.PI / 2, 0], url: '/4.webp', width: 3, height: 2, frameColor: '#fff', name: 'Through Death You Cannot Be Alone' },
     { pos: [5.95, 1, 0.6], rot: [0, -Math.PI / 2, 0], url: '/5.webp', width: 2.8, height: 2.8, frameColor: '#fff', name: 'There Is No End to This Illusion' },
     { pos: [-5.95, 1.5, 12.5], rot: [0, Math.PI / 2, 0], url: '/6.webp', width: 6, height: 3.6, frameColor: '#fff', name: 'Where the Eternity of Self-Freedom Begins' },
+    { pos: [4, 1.7, 16.17], rot: [0, -Math.PI / 1, 0], url: '/7.webp', width: 2.7, height: 2.7, frameColor: '#fff', name: 'All My Emotions, a Field of Research' },
+    { pos: [-4, 1.7, 16.17], rot: [0, -Math.PI / 1, 0], url: '/8.webp', width: 2.7, height: 2.7, frameColor: '#fff', name: 'Darkness Fears for Its Loneliness' },
+    
     // Cuadros pasillo
     { pos: [13, 1, 10], rot: [0, 0, 0], url: '/1.webp', width: 2.5, height: 2.5, frameColor: '#fff', name: 'Birth of a Neo Space' },
     { pos: [19, 1.7, 10], rot: [Math.PI / 7, 0, 0], url: '/7.webp', width: 4.5, height: 2.5, frameColor: '#fff', name: 'All My Emotions, a Field of Research' },
