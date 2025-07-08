@@ -495,6 +495,43 @@ export default function IntroScreen({ onEnter }) {
                             >
                                 🎨 Immerse yourself in interactive 3D art • Click to begin your journey
                             </motion.p>
+
+                            {/* Créditos de los creadores */}
+                            <motion.div
+                                className="mt-8 text-center"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ 
+                                    opacity: 1, 
+                                    y: 0,
+                                    transition: { delay: 2.2, duration: 0.6 }
+                                }}
+                            >
+                                <p className="text-gray-500 text-sm mb-3">Experience created by</p>
+                                <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-3">
+                                    <motion.a
+                                        href="https://vidalherrerav.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-gray-300 hover:text-white text-sm font-medium transition-all duration-300 hover:underline"
+                                        whileHover={{ scale: 1.05, y: -1 }}
+                                        onClick={() => trackGalleryEvent.socialClick('website', 'valentin')}
+                                    >
+                                        Valentín Vidal Herrera
+                                    </motion.a>
+                                    <span className="text-gray-600 text-sm hidden sm:inline">&</span>
+                                    <span className="text-gray-600 text-sm sm:hidden">and</span>
+                                    <motion.a
+                                        href="https://fransixto.com.ar/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-gray-300 hover:text-white text-sm font-medium transition-all duration-300 hover:underline"
+                                        whileHover={{ scale: 1.05, y: -1 }}
+                                        onClick={() => trackGalleryEvent.socialClick('website', 'francisco')}
+                                    >
+                                        Francisco Sixto
+                                    </motion.a>
+                                </div>
+                            </motion.div>
                         </motion.div>
                     </motion.div>
                 </motion.section>
