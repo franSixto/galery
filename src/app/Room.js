@@ -283,16 +283,16 @@ export default function Room() {
       
       {/* Logo de Vidal - esquina derecha */}
       <SponsorshipBillboard 
-        position={[160, 45, 13]} 
+        position={[160, 55, 13]} 
         rotation={[0, -Math.PI / 2, 0]} 
-        scale={[5, 5, 5]} 
+        scale={[9, 9, 9]} 
       />
 
       {/* Logo de Vidal - fondo lejano */}
       <SponsorshipBillboard 
         position={[-10, 9, 0]} 
         rotation={[1, Math.PI / 9,  -1]} 
-        scale={[1, 1, 1]} 
+        scale={[1.5, 1.5, 1.5]} 
       />
      
       {/* Techo sobre la habitación 1 */}
