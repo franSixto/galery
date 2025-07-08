@@ -6,6 +6,7 @@ import ArtGallery from './ArtGallery';
 import { motion } from 'framer-motion';
 import { FaInstagram, FaTwitter, FaLinkedinIn, FaGlobeAmericas } from 'react-icons/fa';
 import { SiLinktree } from 'react-icons/si';
+import { trackGalleryEvent } from './GoogleAnalytics';
 
 // Artworks con títulos
 const artworks = [
@@ -330,7 +331,10 @@ export default function IntroScreen({ onEnter }) {
                         </motion.p>
                         <motion.div className="pt-8" variants={itemVariants}>
                             <motion.button
-                                onClick={onEnter}
+                                onClick={() => {
+                                    trackGalleryEvent.enterGallery();
+                                    onEnter();
+                                }}
                                 className="group relative px-16 py-6 font-black text-xl rounded-full transition-all duration-500 focus:outline-none overflow-hidden cursor-pointer"
                                 style={{
                                     background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05), rgba(0,0,0,0.1))',
@@ -825,6 +829,7 @@ export default function IntroScreen({ onEnter }) {
                                     whileHover={{ scale: 1.1, y: -2 }}
                                     whileTap={{ scale: 0.9 }}
                                     title="Instagram"
+                                    onClick={() => trackGalleryEvent.socialClick('instagram', 'valentin')}
                                 >
                                     <FaInstagram size={14} />
                                 </motion.a>
@@ -836,6 +841,7 @@ export default function IntroScreen({ onEnter }) {
                                     whileHover={{ scale: 1.1, y: -2 }}
                                     whileTap={{ scale: 0.9 }}
                                     title="X (Twitter)"
+                                    onClick={() => trackGalleryEvent.socialClick('twitter', 'valentin')}
                                 >
                                     <FaTwitter size={14} />
                                 </motion.a>
@@ -847,6 +853,7 @@ export default function IntroScreen({ onEnter }) {
                                     whileHover={{ scale: 1.1, y: -2 }}
                                     whileTap={{ scale: 0.9 }}
                                     title="Linktree"
+                                    onClick={() => trackGalleryEvent.socialClick('linktree', 'valentin')}
                                 >
                                     <SiLinktree size={14} />
                                 </motion.a>
