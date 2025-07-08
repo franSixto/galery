@@ -118,13 +118,14 @@ export default function ThreeGallery() {
           <Suspense fallback={<SceneFallback />}>
             <SkyStarsPlane />
 
-            <SkyDome />
+            <SkyDome position={[-400, 0, 10]} scale={[150, 150, 150]} /> 
+            <SkyDome position={[400, 0, 10]} scale={[100, 100, 100]} />
             <SkyDome position={[100, 0, -100]} scale={[30, 30, 30]} />
             <SkyDome position={[-120, 80, 200]} scale={[-40, 40, 40]} />
             <SkyDome position={[0, -100, 300]} scale={[-160, 160, 160]} />
             <SkyDome position={[250, 200, -400]} scale={[-25, 25, 25]} />
             <SkyDome position={[-500, 450, 100]} scale={[-35, 35, 35]} />
-            <SkyDome position={[100, 300, 0]} scale={[155, 155, 155]} />
+            <SkyDome position={[0, 400, 0]} scale={[300, 300, 300]} />
             <SkyDome position={[100, -200, 0]} scale={[105, 105, 105]} />
 
             <ambientLight intensity={.3} color={"white"} position={[0, 0, 0]} />

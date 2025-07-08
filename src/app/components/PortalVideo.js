@@ -23,8 +23,8 @@ export default function PortalVideo({ position = [0, 0.8, 22.7], scale = [2, 2.5
   texture.format = THREE.RGBAFormat;
   return (
     <mesh position={position} scale={scale} rotation={rotation}>
-      <planeGeometry args={[1, 1]} />
-      <meshBasicMaterial map={texture} transparent opacity={0.85} side={THREE.DoubleSide} />
+      <circleGeometry args={[0.5, 32]} />
+      <meshBasicMaterial map={texture} transparent opacity={0.95} side={THREE.DoubleSide} />
     </mesh>
   );
 }

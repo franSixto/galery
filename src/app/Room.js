@@ -64,9 +64,6 @@ export default function Room() {
         <pointLight position={[0, 2, 18]} intensity={5} color="blue" distance={3} />
         <pointLight position={[0, 0.5, 18]} intensity={5} color="red" distance={3} />
         <Cave position={[0, 1, 26.8]} scale={[5, 5, 5]} />
-        {/* Portal de video frente a la cueva */}
-        <PortalVideo position={[0, 1, 17]} scale={[7, 7, 1]} />
-        <PortalVideo position={[0, 1, 16.5]} scale={[7, 7, 1]} />
       </group>
       {/* Cortinas */}
       <Curtain position={[5, 1, 16.1]} scale={[1.2, 1.5, 2]} rotation={[0, Math.PI / 2, 0]} />
@@ -298,18 +295,18 @@ export default function Room() {
         ]}
       />
       
-      {/* Cartel de sponsorship principal - esquina derecha */}
+      {/* Logo de Vidal - esquina derecha */}
       <SponsorshipBillboard 
-        position={[160, 35, 13]} 
+        position={[160, 45, 13]} 
         rotation={[0, -Math.PI / 2, 0]} 
-        scale={[6, 6, 6]} 
+        scale={[5, 5, 5]} 
       />
 
-      {/* Cartel de sponsorship - fondo lejano */}
+      {/* Logo de Vidal - fondo lejano */}
       <SponsorshipBillboard 
-        position={[-19, 39, 0]} 
+        position={[-10, 9, 0]} 
         rotation={[1, Math.PI / 9,  -1]} 
-        scale={[4, 4, 4]} 
+        scale={[1, 1, 1]} 
       />
      
       {/* Techo sobre la habitación 1 */}
@@ -348,7 +345,7 @@ export default function Room() {
         images={['/10.webp', '/11.webp', '/1.webp']} // otras obras
         direction={-1} // sentido inverso
       />
-      <PortalVideo position={[45, 1.3, 13.2]} scale={[9, 9, 1]} rotation={[0, Math.PI / 2, 0]}/>
+      <PortalVideo position={[500, 0, 7]} scale={[310, 310, 1]} rotation={[0, Math.PI / 2, 0]}/>
       {/* Arandela negra parada - Torus */}
       <mesh position={[44.5, 1.2, 13]} rotation={[ Math.PI / 2,  Math.PI / 2, Math.PI / 2]}>
         <torusGeometry args={[5.4, 1, 16, 100]} />
