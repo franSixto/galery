@@ -172,6 +172,34 @@ export default function ThreeGallery() {
           </button>
         </div>
       )}
+
+      {/* Instrucciones de movimiento para desktop */}
+      {!isMobileDevice && !isPointerLocked && (
+        <div className="fixed top-8 right-8 z-50 pointer-events-auto">
+          <div className="bg-black/50 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-white/70 text-sm max-w-xs">
+            <div className="flex items-center space-x-2 mb-2">
+              <span className="text-white/90 font-semibold">🎮 Controls</span>
+            </div>
+            <div className="space-y-1 text-xs">
+              <div className="flex justify-between">
+                <span>Move:</span>
+                <span className="font-mono text-white/90">W A S D</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Look:</span>
+                <span className="font-mono text-white/90">MOUSE</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Run:</span>
+                <span className="font-mono text-white/90">SHIFT</span>
+              </div>
+            </div>
+            <div className="mt-3 pt-2 border-t border-white/10 text-xs text-yellow-300">
+              💡 Click anywhere to start
+            </div>
+          </div>
+        </div>
+      )}
       
       {/* Controles móviles fuera del Canvas */}
       {isMobileDevice && mobileHandlers && (
