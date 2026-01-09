@@ -495,6 +495,37 @@ export default function IntroScreen({ onEnter }) {
                             >
                                 🎨 Immerse yourself in interactive 3D art • Click to begin your journey
                             </motion.p>
+                            
+                            {/* Windows 7 Desktop Link */}
+                            <motion.div
+                                className="mt-4"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ 
+                                    opacity: 1, 
+                                    y: 0,
+                                    transition: { delay: 2.2, duration: 0.5 }
+                                }}
+                            >
+                                <Link href="/win7">
+                                    <motion.button
+                                        className="px-8 py-3 font-semibold text-sm rounded-lg transition-all"
+                                        style={{
+                                            background: 'linear-gradient(135deg, rgba(30,87,153,0.3), rgba(30,87,153,0.15))',
+                                            backdropFilter: 'blur(15px)',
+                                            border: '1px solid rgba(58, 123, 200, 0.4)',
+                                            color: 'white',
+                                        }}
+                                        whileHover={{ 
+                                            scale: 1.05,
+                                            background: 'linear-gradient(135deg, rgba(30,87,153,0.5), rgba(30,87,153,0.3))',
+                                            borderColor: 'rgba(58, 123, 200, 0.6)',
+                                        }}
+                                        whileTap={{ scale: 0.95 }}
+                                    >
+                                        💻 Or try the Windows 7 Desktop Experience
+                                    </motion.button>
+                                </Link>
+                            </motion.div>
 
                             {/* Créditos de los creadores */}
                             <motion.div
